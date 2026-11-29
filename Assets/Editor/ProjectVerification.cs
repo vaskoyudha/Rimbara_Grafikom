@@ -28,9 +28,9 @@ namespace Rimbara.Editor
 
         public static void Run()
         {
-            UiKit kit = AssetDatabase.LoadAssetAtPath<UiKit>(FantasticThemeBuilder.AssetPath);
+            UiKit kit = AssetDatabase.LoadAssetAtPath<UiKit>("Assets/UI/FantasticUiKit.asset");
             if (kit == null || !kit.IsComplete)
-                throw new InvalidOperationException("Fantastic UiKit is missing or incomplete. Import the kit and run RIMBARA/UI/Build Fantastic theme.");
+                throw new InvalidOperationException("Fantastic UiKit is missing or incomplete: Assets/UI/FantasticUiKit.asset.");
             var checks = new List<string>();
             void Check(string name, bool passed)
             {

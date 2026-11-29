@@ -30,7 +30,7 @@ namespace Rimbara.Editor
             Canvas canvas = UnityEngine.Object.FindFirstObjectByType<Canvas>(FindObjectsInactive.Include);
             GameObject dialoguePanel = canvas == null ? null : canvas.GetComponentsInChildren<Transform>(true)
                 .FirstOrDefault(t => t.name == "Coordinator dialogue")?.gameObject;
-            UiKit kit = AssetDatabase.LoadAssetAtPath<UiKit>(FantasticThemeBuilder.AssetPath);
+            UiKit kit = AssetDatabase.LoadAssetAtPath<UiKit>("Assets/UI/FantasticUiKit.asset");
             if (coordinator == null || dialoguePanel == null || kit == null)
                 throw new InvalidOperationException("Missing CoordinatorDialogue, Coordinator dialogue panel, or UiKit.");
 
