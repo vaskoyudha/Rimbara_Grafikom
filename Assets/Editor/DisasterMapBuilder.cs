@@ -259,7 +259,7 @@ namespace Rimbara.Editor
         private static void BuildForest(Transform forest, Transform border)
         {
             var random = new System.Random(167010);
-            string[] trees = { "Prefabs/Nature/Tree/EA03_Nature_Tree_01b_PRE.prefab", "Prefabs/Nature/Tree/EA03_Nature_Tree_02b_PRE.prefab", "Prefabs/Nature/Tree/EA03_Nature_Tree_03b_PRE.prefab" };
+            string[] trees = { "Prefabs/Nature/Tree/EA03_Nature_Tree_01b_PRE.prefab", "Prefabs/Nature/Tree/EA03_Nature_Tree_02b_PRE.prefab", "Assets/Prefabs/Environment/EA03_Nature_Tree_03b_PRE.prefab" };
             // Intentional clear corridors: central walking route, fire approaches,
             // and cleanup patches. Scenery placement never blocks these reserves.
             for (int i = 0; i < 62; i++)
@@ -473,7 +473,7 @@ namespace Rimbara.Editor
 
         private static GameObject Place(string relative, Transform parent, string name, Vector3 position, float yaw, float width, bool solid)
         {
-            string path = KitRoot + relative;
+            string path = relative.StartsWith("Assets/", StringComparison.Ordinal) ? relative : KitRoot + relative;
             GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (source == null) throw new InvalidOperationException("Missing kit resource: " + path);
             GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source, parent);
@@ -550,7 +550,8 @@ namespace Rimbara.Editor
         }
         private static Material KitMaterial(string relative)
         {
-            GameObject go = AssetDatabase.LoadAssetAtPath<GameObject>(KitRoot + relative);
+            string path = relative.StartsWith("Assets/", StringComparison.Ordinal) ? relative : KitRoot + relative;
+            GameObject go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Material material = go.GetComponentsInChildren<Renderer>(true).SelectMany(r => r.sharedMaterials).First(m => m != null);
             resources.Add(AssetDatabase.GetAssetPath(material)); return material;
         }
