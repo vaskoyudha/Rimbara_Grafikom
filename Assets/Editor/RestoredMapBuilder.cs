@@ -224,7 +224,7 @@ namespace Rimbara.Editor
         private static GameObject Shape(PrimitiveType type, string name, Transform parent, Vector3 p, Vector3 scale, Material mat) { GameObject go = GameObject.CreatePrimitive(type); go.name = name; go.transform.SetParent(parent, true); go.transform.position = p; go.transform.localScale = scale; go.GetComponent<Renderer>().sharedMaterial = mat; UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>()); go.layer = 2; return go; }
         private static GameObject PlaceKit(string path, string name, Transform parent, Vector3 p, float height)
         {
-            GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(DisasterMapBuilder.KitRoot + path), parent); go.name = name;
+            GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(DisasterMapBuilder.KitPath(path)), parent); go.name = name;
             Renderer[] rs = go.GetComponentsInChildren<Renderer>(true); Bounds b = rs[0].bounds; foreach (Renderer r in rs) b.Encapsulate(r.bounds);
             go.transform.localScale *= height / Mathf.Max(b.size.y, 0.1f); b = rs[0].bounds; foreach (Renderer r in rs) b.Encapsulate(r.bounds);
             go.transform.position += p - new Vector3(b.center.x, b.min.y, b.center.z);

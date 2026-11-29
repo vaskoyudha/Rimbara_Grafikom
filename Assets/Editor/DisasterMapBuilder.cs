@@ -26,9 +26,18 @@ namespace Rimbara.Editor
         public const string LocalizedPostName = "02 - post misi";
         public const string LocalizedForestName = "03 - hutan kebakar";
         public const string KitRoot = "Assets/EmaceArt/Slavic World Free/";
+        public const string VendorPrefabRoot = "Assets/Prefabs/Vendor/";
         private const string MapFolder = "Assets/Settings/DisasterMap";
         private static readonly List<Bounds> occupied = new List<Bounds>();
         private static readonly List<string> resources = new List<string>();
+
+        public static string KitPath(string relative)
+        {
+            if (relative.StartsWith("Assets/", StringComparison.Ordinal)) return relative;
+            if (relative.StartsWith("Prefabs/", StringComparison.Ordinal)) return VendorPrefabRoot + relative.Substring("Prefabs/".Length);
+            return KitRoot + relative;
+        }
+
         private static Material charcoal;
 
         public static GameObject FindEnvironment(Scene scene)
@@ -168,7 +177,7 @@ namespace Rimbara.Editor
 
         private static Texture2D KitGroundTexture()
         {
-            GameObject field = AssetDatabase.LoadAssetAtPath<GameObject>(KitRoot + "Prefabs/Terrain/Field/EA03_Environment_Field_Comp_01a.prefab");
+            GameObject field = AssetDatabase.LoadAssetAtPath<GameObject>(KitPath("Prefabs/Terrain/Field/EA03_Environment_Field_Comp_01a.prefab"));
             foreach (Renderer renderer in field.GetComponentsInChildren<Renderer>(true))
                 foreach (Material material in renderer.sharedMaterials)
                     if (material != null)
@@ -473,7 +482,7 @@ namespace Rimbara.Editor
 
         private static GameObject Place(string relative, Transform parent, string name, Vector3 position, float yaw, float width, bool solid)
         {
-            string path = relative.StartsWith("Assets/", StringComparison.Ordinal) ? relative : KitRoot + relative;
+            string path = KitPath(relative);
             GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (source == null) throw new InvalidOperationException("Missing kit resource: " + path);
             GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source, parent);
@@ -550,7 +559,7 @@ namespace Rimbara.Editor
         }
         private static Material KitMaterial(string relative)
         {
-            string path = relative.StartsWith("Assets/", StringComparison.Ordinal) ? relative : KitRoot + relative;
+            string path = KitPath(relative);
             GameObject go = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Material material = go.GetComponentsInChildren<Renderer>(true).SelectMany(r => r.sharedMaterials).First(m => m != null);
             resources.Add(AssetDatabase.GetAssetPath(material)); return material;

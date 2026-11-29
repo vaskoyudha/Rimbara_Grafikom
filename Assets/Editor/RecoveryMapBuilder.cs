@@ -240,7 +240,7 @@ namespace Rimbara.Editor
         }
         private static GameObject PlaceKit(string path, string name, Transform parent, Vector3 position, float height, Material material = null)
         {
-            GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(DisasterMapBuilder.KitRoot + path);
+            GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(DisasterMapBuilder.KitPath(path));
             if (source == null) throw new InvalidOperationException("Missing kit resource " + path);
             GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(source, parent); go.name = name;
             Bounds bounds = Bounds(go); go.transform.localScale *= height / Mathf.Max(0.1f, bounds.size.y);

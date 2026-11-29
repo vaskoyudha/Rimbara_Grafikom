@@ -295,7 +295,7 @@ namespace Rimbara.Editor
         }
         private static void PlaceKit(string path, string name, Transform parent, Vector3 p, float width)
         {
-            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(DisasterMapBuilder.KitRoot + path);
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(DisasterMapBuilder.KitPath(path));
             GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent); go.name = name;
             Renderer[] renderers = go.GetComponentsInChildren<Renderer>(true); Bounds b = renderers[0].bounds; foreach (Renderer r in renderers) b.Encapsulate(r.bounds);
             go.transform.localScale *= width / Mathf.Max(b.size.x, b.size.z, 0.1f);
