@@ -66,6 +66,11 @@ namespace Rimbara.Editor
             Check("Interaction detector is configured", HasObject(rig.GetComponent<InteractionDetector>(), "input"));
             WaterSprayer water = rig.GetComponent<WaterSprayer>();
             Check("Water tool camera and nozzle", HasObject(water, "viewCamera") && HasObject(water, "nozzle") && HasObject(water, "spray"));
+            Transform hoseNozzle = transforms.FirstOrDefault(t => t.name == "Water jet nozzle");
+            Check("Fire hose nozzle model is attached", hoseNozzle != null
+                && hoseNozzle.GetComponentsInChildren<MeshRenderer>(true).Length >= 3
+                && hoseNozzle.GetComponentsInChildren<MeshRenderer>(true)
+                    .All(r => r.sharedMaterial != null && r.sharedMaterial.mainTexture != null));
             SeedlingPickup[] seeds = transforms.Select(t => t.GetComponent<SeedlingPickup>()).Where(c => c != null).ToArray();
             PlantingPoint[] beds = transforms.Select(t => t.GetComponent<PlantingPoint>()).Where(c => c != null).ToArray();
             FirePoint[] fires = transforms.Select(t => t.GetComponent<FirePoint>()).Where(c => c != null).ToArray();
@@ -89,6 +94,8 @@ namespace Rimbara.Editor
             Check("Cinemachine follows volunteer", gameplay != null && rig.ViewCamera.GetComponent<CinemachineBrain>() != null);
             Check("Third-person camera avoids world obstacles", gameplay.GetComponent<CinemachineThirdPersonFollow>() != null
                 && gameplay.GetComponent<CinemachineThirdPersonFollow>().AvoidObstacles.Enabled);
+            Check("Third-person aim extension covers world and fire layers", gameplay.GetComponent<CinemachineThirdPersonAim>() != null
+                && gameplay.GetComponent<CinemachineThirdPersonAim>().AimCollisionFilter == ((1 << 8) | (1 << 11)));
             Check("URP renderer assigned", GraphicsSettings.defaultRenderPipeline is UniversalRenderPipelineAsset);
             Check("Paintable terrain with three surface layers", transforms.Select(t => t.GetComponent<Terrain>())
                 .Any(t => t != null && t.terrainData != null && t.terrainData.terrainLayers.Length == 3));

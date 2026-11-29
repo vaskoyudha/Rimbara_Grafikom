@@ -1,0 +1,1996 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33665cd3601d8868e86fe14206d38ddb, type: 3}
+  m_Name: BurntForestLayout
+  m_EditorClassIdentifier: Rimbara.Editor::Rimbara.Editor.BurntForestLayout
+  entries:
+  - name: Distant horizon tree 151
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 82.12888, y: 4.7492075, z: -11.671559}
+    rotationEuler: {x: 0, y: 185.2607, z: 0}
+    scale: {x: 1.9794658, y: 1.9794658, z: 1.9794658}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 138
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 46.245766, y: 7.0245266, z: -38.461636}
+    rotationEuler: {x: -0, y: 129.1287, z: -0}
+    scale: {x: 1.4701014, y: 1.4701014, z: 1.4701014}
+    variant: 2
+    group: 3
+  - name: Fallen charred tree 1
+    prefab: {fileID: 2252501800500230972, guid: b8102b3aeef5ec40a909839d5227a72d, type: 3}
+    position: {x: 20.22, y: -0.26, z: 4.06}
+    rotationEuler: {x: 278.18033, y: 148.86597, z: 12.014174}
+    scale: {x: 1.0721443, y: 1.0721443, z: 1.0721443}
+    variant: 1
+    group: 1
+  - name: Damaged forest edge 7
+    prefab: {fileID: 1159645982259927929, guid: ecf434d1d89a139a88d7c328a27cd32b, type: 3}
+    position: {x: -12.869502, y: 4.7025347, z: 54.572945}
+    rotationEuler: {x: -0, y: 109.00002, z: -0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 15
+    prefab: {fileID: 3678326187531043106, guid: 24c7dc56d52188c95a30eaf7abec7fd6, type: 3}
+    position: {x: -34.21634, y: 0.077197865, z: -19.052988}
+    rotationEuler: {x: 0, y: 285.00003, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 010
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 73.26468, y: 1.7909904, z: 35.15178}
+    rotationEuler: {x: 0, y: 221.30783, z: 0}
+    scale: {x: 1.5882535, y: 1.5882535, z: 1.5882535}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 142
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 80.20335, y: 5.105714, z: -48.662228}
+    rotationEuler: {x: 0, y: 276.6301, z: 0}
+    scale: {x: 1.7368339, y: 1.7368339, z: 1.7368339}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 076
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -92.18195, y: 8.116415, z: 14.63208}
+    rotationEuler: {x: 0, y: 261.80844, z: 0}
+    scale: {x: 1.815734, y: 1.815734, z: 1.815734}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 29
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: -36.03284, y: 0.87414944, z: 15.187632}
+    rotationEuler: {x: -0, y: 27.49985, z: -0}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 111
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -13.8115425, y: 2.8380752, z: -54.83461}
+    rotationEuler: {x: -0, y: 78.27856, z: -0}
+    scale: {x: 1.4859874, y: 1.4859874, z: 1.4859874}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 144
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 60.46942, y: 3.090403, z: -27.877693}
+    rotationEuler: {x: 0, y: 218.01872, z: 0}
+    scale: {x: 1.4311484, y: 1.4311484, z: 1.4311484}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 22 (3)
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: -1.78, y: 0.1787076, z: 17.15}
+    rotationEuler: {x: -0, y: 145.00008, z: -0}
+    scale: {x: 1.2865732, y: 1.2865732, z: 1.2865732}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 063
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -53.64204, y: 7.109771, z: 40.32162}
+    rotationEuler: {x: -0, y: 129.06487, z: -0}
+    scale: {x: 1.2919424, y: 1.2919424, z: 1.2919424}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 39
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 14.633918, y: 0.024419326, z: 6.7236834}
+    rotationEuler: {x: 0, y: 322.49976, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 0
+  - name: Burnt branches 5
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 32.007, y: 0.631, z: 8.999}
+    rotationEuler: {x: 0.115802094, y: 9.122432, z: 7.3851304}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 031
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 27.135696, y: 3.2252727, z: 89.545}
+    rotationEuler: {x: 0, y: 198.65916, z: 0}
+    scale: {x: 1.352527, y: 1.352527, z: 1.352527}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 154
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 81.404854, y: 4.2990656, z: -3.0629184}
+    rotationEuler: {x: -0, y: 20.289974, z: -0}
+    scale: {x: 1.3369277, y: 1.3369277, z: 1.3369277}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 12 (1)
+    prefab: {fileID: 8031425552010806386, guid: 447ebd24ca0da1f6b95f7a28db5fca61, type: 3}
+    position: {x: -53.5, y: 3.9449072, z: 11.4}
+    rotationEuler: {x: -0, y: 83.999985, z: -0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 057
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -52.396446, y: 3.5110507, z: 62.601044}
+    rotationEuler: {x: -0, y: 135.37292, z: -0}
+    scale: {x: 1.5151682, y: 1.5151682, z: 1.5151682}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 056
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -69.01026, y: 4.4377184, z: 87.590096}
+    rotationEuler: {x: -0, y: 63.941883, z: -0}
+    scale: {x: 1.4435563, y: 1.4435563, z: 1.4435563}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 5
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -42.186817, y: 4.671544, z: 47.29015}
+    rotationEuler: {x: 2.5000005, y: 348.42847, z: 0.9999999}
+    scale: {x: 0.6861724, y: 0.68617237, z: 0.68617237}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 22 (5)
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 3.87, y: 0.18555965, z: 15.44}
+    rotationEuler: {x: -0, y: 145.00008, z: -0}
+    scale: {x: 1.2865732, y: 1.2865732, z: 1.2865732}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 22 (1)
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 11.67, y: 0.097270384, z: 10.31}
+    rotationEuler: {x: -0, y: 145.00008, z: -0}
+    scale: {x: 1.2865732, y: 1.2865732, z: 1.2865732}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 153
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 75.23975, y: 3.1913333, z: -3.9009824}
+    rotationEuler: {x: 0, y: 193.98814, z: 0}
+    scale: {x: 1.4007586, y: 1.4007586, z: 1.4007586}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 047
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -32.339508, y: 7.961273, z: 108.41957}
+    rotationEuler: {x: -0, y: 6.3353186, z: -0}
+    scale: {x: 1.99944, y: 1.99944, z: 1.99944}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 060
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -46.22248, y: 5.7496443, z: 43.98698}
+    rotationEuler: {x: 0, y: 352.12976, z: 0}
+    scale: {x: 1.9467859, y: 1.9467859, z: 1.9467859}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 061
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -59.127335, y: 3.5605931, z: 56.681957}
+    rotationEuler: {x: 0, y: 357.4142, z: 0}
+    scale: {x: 1.8177751, y: 1.8177751, z: 1.8177751}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 54
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 31.1058, y: 0.023852129, z: 3.0488675}
+    rotationEuler: {x: 0, y: 225.00008, z: 0}
+    scale: {x: 1.8353481, y: 1.8353481, z: 1.8353481}
+    variant: 1
+    group: 0
+  - name: Damaged forest edge 3
+    prefab: {fileID: 3678326187531043106, guid: 24c7dc56d52188c95a30eaf7abec7fd6, type: 3}
+    position: {x: 33.852966, y: 0.21333028, z: 42.845226}
+    rotationEuler: {x: 0, y: 201, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 19 (1)
+    prefab: {fileID: 7677751407403843407, guid: d837001453ebe8286ac21f928d3a2d8c, type: 3}
+    position: {x: 25.14, y: 0.37546328, z: -36.86}
+    rotationEuler: {x: 0, y: 192.99995, z: 0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 53
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: -19.01, y: 0.047408987, z: 21.86}
+    rotationEuler: {x: -0, y: 87.49974, z: -0}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 58
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: -37.101833, y: 3.1705983, z: 40.5642}
+    rotationEuler: {x: -0, y: 54.99969, z: -0}
+    scale: {x: 1.2865732, y: 1.2865732, z: 1.2865732}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 126
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 24.854769, y: 4.7057476, z: -67.07584}
+    rotationEuler: {x: -0, y: 163.75577, z: -0}
+    scale: {x: 1.6795825, y: 1.6795825, z: 1.6795825}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 112
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -15.806691, y: 4.849025, z: -85.947395}
+    rotationEuler: {x: 0, y: 341.13913, z: 0}
+    scale: {x: 1.7919891, y: 1.7919891, z: 1.7919891}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 13
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: 43.274666, y: 5.4160776, z: -35.234566}
+    rotationEuler: {x: 358, y: 121.564224, z: 1.0000002}
+    scale: {x: 0.750501, y: 0.750501, z: 0.75050104}
+    variant: 1
+    group: 0
+  - name: Burnt branches 7
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 32, y: 0.325, z: 14.199999}
+    rotationEuler: {x: -0, y: 151, z: -0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 127
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 32.553944, y: 8.657282, z: -75.54116}
+    rotationEuler: {x: 0, y: 254.44023, z: 0}
+    scale: {x: 1.8302784, y: 1.8302784, z: 1.8302784}
+    variant: 1
+    group: 3
+  - name: Fallen charred tree 2 (1)
+    prefab: {fileID: 8000532774021720115, guid: 618d213ec910b53829bed4fcc6220f79, type: 3}
+    position: {x: -0.01, y: -0.45, z: -19.4}
+    rotationEuler: {x: 325.67786, y: 107.50599, z: 80.29852}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 1
+  - name: Distant horizon tree 000
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 77.703514, y: 3.5632133, z: 7.108059}
+    rotationEuler: {x: 0, y: 328.87863, z: 0}
+    scale: {x: 1.2791874, y: 1.2791874, z: 1.2791874}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 099
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -42.69665, y: 3.8075876, z: -46.187218}
+    rotationEuler: {x: -0, y: 55.310917, z: -0}
+    scale: {x: 1.6855373, y: 1.6855373, z: 1.6855373}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 1
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 18.41843, y: 0.023764629, z: 32.62227}
+    rotationEuler: {x: -0, y: 137.5, z: -0}
+    scale: {x: 1.0721443, y: 1.0721443, z: 1.0721443}
+    variant: 1
+    group: 0
+  - name: Fallen charred tree 6 (2)
+    prefab: {fileID: 495243327067053685, guid: 371d34b9f9997186dad06e31bd0b7b9e, type: 3}
+    position: {x: -4.9848742, y: 0.25992507, z: -23.43572}
+    rotationEuler: {x: 74.059875, y: 217.80821, z: 81.014694}
+    scale: {x: 1.5294567, y: 1.5294567, z: 1.5294567}
+    variant: 1
+    group: 1
+  - name: Distant horizon tree 100
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -55.151775, y: 4.3366985, z: -67.47684}
+    rotationEuler: {x: -0, y: 101.32448, z: -0}
+    scale: {x: 1.5848385, y: 1.5848385, z: 1.5848385}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 007
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 94.31942, y: 4.920333, z: 31.705898}
+    rotationEuler: {x: 0, y: 239.4595, z: 0}
+    scale: {x: 1.6746676, y: 1.6746676, z: 1.6746676}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 22
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -49, y: 4.5016556, z: -54}
+    rotationEuler: {x: 359, y: 351.18588, z: 1}
+    scale: {x: 0.8148297, y: 0.8148296, z: 0.8148297}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 003
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 59.92478, y: 1.8669829, z: 12.403143}
+    rotationEuler: {x: 0, y: 197.9862, z: 0}
+    scale: {x: 1.8324898, y: 1.8324898, z: 1.8324898}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 017
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 92.039734, y: 6.94798, z: 81.69549}
+    rotationEuler: {x: -0, y: 179.08714, z: -0}
+    scale: {x: 2.0865502, y: 2.0865502, z: 2.0865502}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 16 (1)
+    prefab: {fileID: 7677751407403843407, guid: d837001453ebe8286ac21f928d3a2d8c, type: 3}
+    position: {x: -28.89, y: 0.07936026, z: -27.24}
+    rotationEuler: {x: 0, y: 351.99994, z: 0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 2
+    group: 3
+  - name: Damaged forest edge 0
+    prefab: {fileID: 8031425552010806386, guid: 447ebd24ca0da1f6b95f7a28db5fca61, type: 3}
+    position: {x: 47.986446, y: 3.1708333, z: 12.281298}
+    rotationEuler: {x: -0, y: 0, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 086
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -116.015434, y: 16.143497, z: -33.026302}
+    rotationEuler: {x: -0, y: 84.70481, z: -0}
+    scale: {x: 1.7418002, y: 1.7418002, z: 1.7418002}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 092
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -91.487755, y: 6.348424, z: -48.632282}
+    rotationEuler: {x: -0, y: 3.186419, z: -0}
+    scale: {x: 1.807027, y: 1.807027, z: 1.807027}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 4
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -43.59835, y: 5.6349397, z: 42.072613}
+    rotationEuler: {x: 1, y: 66.488365, z: 358}
+    scale: {x: 1.345922, y: 1.345922, z: 1.345922}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 030
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 25.029375, y: 0.7780938, z: 66.62795}
+    rotationEuler: {x: -0, y: 128.11539, z: -0}
+    scale: {x: 1.2119923, y: 1.2119923, z: 1.2119923}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 039
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -0.27131248, y: 2.6324792, z: 73.3966}
+    rotationEuler: {x: 0, y: 195.59775, z: 0}
+    scale: {x: 1.8558418, y: 1.8558418, z: 1.8558418}
+    variant: 2
+    group: 3
+  - name: Burnt branches 13
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 31.992, y: 4.312, z: 29.772}
+    rotationEuler: {x: 349.45007, y: 136.75705, z: 15.9838505}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Scorched standing tree 32
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: 24.486883, y: 0.020030517, z: 31.792887}
+    rotationEuler: {x: -0, y: 79.99999, z: -0}
+    scale: {x: 0.8208967, y: 0.8208967, z: 0.8208967}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 122
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 22.968754, y: 8.65453, z: -95.49193}
+    rotationEuler: {x: -0, y: 108.23463, z: -0}
+    scale: {x: 1.3523964, y: 1.3523964, z: 1.3523964}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 124
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 28.461699, y: 11.007446, z: -92.45802}
+    rotationEuler: {x: 0, y: 247.63812, z: 0}
+    scale: {x: 1.7545695, y: 1.7545695, z: 1.7545695}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 079
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -88.508255, y: 7.155545, z: 0.64655983}
+    rotationEuler: {x: 0, y: 194.98238, z: 0}
+    scale: {x: 1.455563, y: 1.455563, z: 1.455563}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 9
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 15.063811, y: 0.63020015, z: 18.722176}
+    rotationEuler: {x: -0, y: 157.50002, z: -0}
+    scale: {x: 1.5294567, y: 1.5294567, z: 1.5294567}
+    variant: 1
+    group: 0
+  - name: Burned fallen tree 1
+    prefab: {fileID: 8335729327407168228, guid: 3a459d4d93ae7c30c88a3d0ea794f351, type: 3}
+    position: {x: 35.12, y: 1.41, z: -27.42}
+    rotationEuler: {x: 81.76346, y: 352.2926, z: 315.43793}
+    scale: {x: 0.90060127, y: 0.90060115, z: 0.90060115}
+    variant: 1
+    group: 1
+  - name: Distant horizon tree 067
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -87.07559, y: 8.523441, z: 43.28521}
+    rotationEuler: {x: 0, y: 274.8508, z: 0}
+    scale: {x: 1.6881076, y: 1.6881076, z: 1.6881076}
+    variant: 1
+    group: 3
+  - name: Burnt branches 4
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -32.998, y: 1.904, z: 6.407}
+    rotationEuler: {x: 0.3226016, y: 286.42004, z: 355.60318}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 044
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -21.923979, y: 13.415405, z: 119.51081}
+    rotationEuler: {x: 0, y: 266.28952, z: 0}
+    scale: {x: 2.197766, y: 2.197766, z: 2.197766}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 26
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: -5.45, y: 0.55, z: 46.97}
+    rotationEuler: {x: 0, y: 334.9999, z: 0}
+    scale: {x: 1.231345, y: 1.231345, z: 1.231345}
+    variant: 1
+    group: 0
+  - name: Burned standing tree 11 (1)
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: 32.39, y: 7.641425, z: -47.63}
+    rotationEuler: {x: 2.0000007, y: 339.1957, z: 358.5}
+    scale: {x: 1.3153328, y: 1.315333, z: 1.315333}
+    variant: 1
+    group: 0
+  - name: Damaged forest edge 2
+    prefab: {fileID: 2628912675752110366, guid: 682c7074fc28c465f9c97ef334b69160, type: 3}
+    position: {x: 42.839035, y: 0.5155326, z: 35.220734}
+    rotationEuler: {x: -0, y: 134, z: -0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 134
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 66.01129, y: 4.0469513, z: -79.65704}
+    rotationEuler: {x: -0, y: 82.74168, z: -0}
+    scale: {x: 2.0002162, y: 2.0002162, z: 2.0002162}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 29
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -23.651478, y: 4.152816, z: -44.072586}
+    rotationEuler: {x: 2, y: 86.23331, z: 1.5}
+    scale: {x: 0.882464, y: 0.882464, z: 0.882464}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 28
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: -26.269054, y: 0.06700577, z: 22.27256}
+    rotationEuler: {x: 0, y: 249.99994, z: 0}
+    scale: {x: 0.8577154, y: 0.8577154, z: 0.8577154}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 39 (1)
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: -3.15, y: 0.667513, z: 3.34}
+    rotationEuler: {x: 0, y: 322.49976, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 0
+  - name: Burnt branches 12
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -33.056, y: 2.062, z: 27.208}
+    rotationEuler: {x: 12.264767, y: 166.90811, z: 28.857342}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 150
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 64.58345, y: 2.7442198, z: -11.584176}
+    rotationEuler: {x: 0, y: 220.54997, z: 0}
+    scale: {x: 1.4260106, y: 1.4260106, z: 1.4260106}
+    variant: 2
+    group: 3
+  - name: Burned standing tree 6
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -22.81318, y: 0.29707408, z: -6.290149}
+    rotationEuler: {x: 359, y: 125.94303, z: 2}
+    scale: {x: 0.7798518, y: 0.77985185, z: 0.77985185}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 36
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 38.76, y: 0.51, z: 47.54}
+    rotationEuler: {x: 0, y: 270.00006, z: 0}
+    scale: {x: 1.2235655, y: 1.2235655, z: 1.2235655}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 004
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 93.73502, y: 5.71159, z: 22.18304}
+    rotationEuler: {x: -0, y: 86.394455, z: -0}
+    scale: {x: 2.0249665, y: 2.0249665, z: 2.0249665}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 17
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -40.95, y: 3.8592553, z: -36.14}
+    rotationEuler: {x: 1.9999995, y: 333.83743, z: 1.5000002}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 140
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 97.4333, y: 7.6474104, z: -67.25176}
+    rotationEuler: {x: 0, y: 254.75783, z: 0}
+    scale: {x: 1.5088979, y: 1.5088979, z: 1.5088979}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 071
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -122.11042, y: 15.518232, z: 36.384842}
+    rotationEuler: {x: 0, y: 290.4098, z: 0}
+    scale: {x: 1.3923981, y: 1.3923981, z: 1.3923981}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 8
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -15.927388, y: 0.7960751, z: 45.59835}
+    rotationEuler: {x: 358, y: 352.48096, z: 357.5}
+    scale: {x: 0.9863728, y: 0.9863729, z: 0.9863728}
+    variant: 1
+    group: 0
+  - name: Burned standing tree 1
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: 40.38, y: 4.16, z: -34.61}
+    rotationEuler: {x: 356.1329, y: 190.76118, z: 355.49612}
+    scale: {x: 1.2541546, y: 1.2541547, z: 1.2541546}
+    variant: 1
+    group: 0
+  - name: Burned standing tree 9
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -16.274666, y: 2.3560593, z: 33.234566}
+    rotationEuler: {x: 1.0000002, y: 59.236782, z: 1}
+    scale: {x: 0.6772397, y: 0.6772397, z: 0.6772397}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 22
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 6.222115, y: 0.18467785, z: 22.74329}
+    rotationEuler: {x: -0, y: 145.00008, z: -0}
+    scale: {x: 1.2865732, y: 1.2865732, z: 1.2865732}
+    variant: 1
+    group: 0
+  - name: Burnt branches 15
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 31.996, y: 1.31, z: 34.94}
+    rotationEuler: {x: 358.13437, y: 98.77679, z: 21.814943}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 022
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 60.90212, y: 1.7902808, z: 75.204895}
+    rotationEuler: {x: -0, y: 6.6854563, z: -0}
+    scale: {x: 1.4366512, y: 1.4366512, z: 1.4366512}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 002
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 113.38813, y: 10.11047, z: 17.199694}
+    rotationEuler: {x: 0, y: 295.213, z: 0}
+    scale: {x: 1.6777321, y: 1.6777321, z: 1.6777321}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 109
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -32.929573, y: 8.366713, z: -90.30818}
+    rotationEuler: {x: 0, y: 218.48135, z: 0}
+    scale: {x: 1.7110823, y: 1.7110823, z: 1.7110823}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 050
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -43.66844, y: 5.627488, z: 101.661545}
+    rotationEuler: {x: -0, y: 60.599796, z: -0}
+    scale: {x: 1.5079154, y: 1.5079154, z: 1.5079154}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 011
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 98.26342, y: 5.903617, z: 51.925243}
+    rotationEuler: {x: -0, y: 123.089615, z: -0}
+    scale: {x: 1.3034611, y: 1.3034611, z: 1.3034611}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 064
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -84.126755, y: 6.499235, z: 56.396275}
+    rotationEuler: {x: 0, y: 307.36923, z: 0}
+    scale: {x: 1.5151328, y: 1.5151328, z: 1.5151328}
+    variant: 1
+    group: 3
+  - name: Burnt branches 11
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 32.002, y: 1.994, z: 24.609}
+    rotationEuler: {x: 356.99457, y: 96.86858, z: 327.3012}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 068
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -95.60956, y: 10.300743, z: 43.986126}
+    rotationEuler: {x: -0, y: 7.174477, z: -0}
+    scale: {x: 1.7591674, y: 1.7591674, z: 1.7591674}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 107
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -45.871216, y: 9.912487, z: -104.28626}
+    rotationEuler: {x: 0, y: 299.1372, z: 0}
+    scale: {x: 1.3162365, y: 1.3162365, z: 1.3162365}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 043
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -14.845771, y: 4.095664, z: 82.5034}
+    rotationEuler: {x: 0, y: 312.46442, z: 0}
+    scale: {x: 1.7143221, y: 1.7143221, z: 1.7143221}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 32
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -57, y: 4.928753, z: -50}
+    rotationEuler: {x: 358, y: 203.70164, z: 0.9999997}
+    scale: {x: 0.86194164, y: 0.8619416, z: 0.8619416}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 051
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -33.690228, y: 1.9035611, z: 67.29911}
+    rotationEuler: {x: 0, y: 337.85754, z: 0}
+    scale: {x: 1.7957227, y: 1.7957227, z: 1.7957227}
+    variant: 2
+    group: 3
+  - name: Burned standing tree 25
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -53, y: 6.4556704, z: -40}
+    rotationEuler: {x: 1.0000001, y: 10.709331, z: 359}
+    scale: {x: 0.7933869, y: 0.7933869, z: 0.7933869}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 21
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: -11.890231, y: 1.3486288, z: 39.447582}
+    rotationEuler: {x: -0, y: 7.499956, z: -0}
+    scale: {x: 1.5294567, y: 1.5294567, z: 1.5294567}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 020
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 84.378784, y: 7.5174236, z: 92.68541}
+    rotationEuler: {x: 0, y: 350.78317, z: 0}
+    scale: {x: 1.8647563, y: 1.8647563, z: 1.8647563}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 28
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -30.322844, y: 0.44771314, z: -31.731964}
+    rotationEuler: {x: 359, y: 139.82117, z: 358}
+    scale: {x: 0.8148297, y: 0.81482965, z: 0.81482965}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 105
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -33.400616, y: 4.2353277, z: -63.375748}
+    rotationEuler: {x: -0, y: 154.48067, z: -0}
+    scale: {x: 1.7265815, y: 1.7265815, z: 1.7265815}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 078
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -63.05987, y: 3.05971, z: 4.704231}
+    rotationEuler: {x: -0, y: 85.450005, z: -0}
+    scale: {x: 2.1627824, y: 2.1627824, z: 2.1627824}
+    variant: 2
+    group: 3
+  - name: Burnt branches 8
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -33.063, y: 1.196, z: 16.814}
+    rotationEuler: {x: 343.38007, y: 227.4642, z: 22.03006}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Burned standing tree 3
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -31.297417, y: 3.4754713, z: 55.44763}
+    rotationEuler: {x: 358, y: 257.76013, z: 1.5000001}
+    scale: {x: 0.80037427, y: 0.8003744, z: 0.8003744}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 128
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 47.101784, y: 15.790661, z: -96.55412}
+    rotationEuler: {x: 0, y: 206.40521, z: 0}
+    scale: {x: 1.7576565, y: 1.7576565, z: 1.7576565}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 30
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 33.444504, y: 0.095465794, z: 20.760456}
+    rotationEuler: {x: -0, y: 165.00018, z: -0}
+    scale: {x: 1.8353481, y: 1.8353481, z: 1.8353481}
+    variant: 1
+    group: 0
+  - name: Damaged forest edge 11
+    prefab: {fileID: 2628912675752110366, guid: 682c7074fc28c465f9c97ef334b69160, type: 3}
+    position: {x: -48.02861, y: 5.85, z: 23.965248}
+    rotationEuler: {x: -0, y: 16.999979, z: -0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 20
+    prefab: {fileID: 5229868691298316409, guid: 94e2b36d22caaaac69e66b740bb9efde, type: 3}
+    position: {x: 24.24121, y: 0.16508175, z: -27.849953}
+    rotationEuler: {x: 0, y: 259.99994, z: 0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 139
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 64.16342, y: 3.968463, z: -45.396896}
+    rotationEuler: {x: -0, y: 115.312065, z: -0}
+    scale: {x: 1.7845114, y: 1.7845114, z: 1.7845114}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 148
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 80.447624, y: 5.0388355, z: -19.46542}
+    rotationEuler: {x: -0, y: 71.21427, z: -0}
+    scale: {x: 1.4618757, y: 1.4618757, z: 1.4618757}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 38
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: -21.38169, y: 1.0663654, z: 35.53697}
+    rotationEuler: {x: 0, y: 184.99986, z: 0}
+    scale: {x: 1.231345, y: 1.231345, z: 1.231345}
+    variant: 1
+    group: 0
+  - name: Burnt branches 16
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -33.037, y: 3.518, z: 37.626}
+    rotationEuler: {x: 353.87146, y: 28.259502, z: 133.75673}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Scorched standing tree 22 (4)
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: -5.97, y: 0.03541851, z: 12.42}
+    rotationEuler: {x: -0, y: 145.00008, z: -0}
+    scale: {x: 1.2865732, y: 1.2865732, z: 1.2865732}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 085
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -76.35312, y: 5.2577686, z: -15.381846}
+    rotationEuler: {x: 0, y: 319.97113, z: 0}
+    scale: {x: 1.5846226, y: 1.5846226, z: 1.5846226}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 046
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -26.743269, y: 6.0854893, z: 98.08846}
+    rotationEuler: {x: 0, y: 348.47046, z: 0}
+    scale: {x: 1.6005137, y: 1.6005137, z: 1.6005137}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 10
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: 36, y: 0.34600568, z: 14}
+    rotationEuler: {x: 358.5, y: 324.2572, z: 2}
+    scale: {x: 1.131798, y: 1.1317979, z: 1.131798}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 029
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 45.201515, y: 6.6438513, z: 104.53054}
+    rotationEuler: {x: 0, y: 230.45892, z: 0}
+    scale: {x: 1.4245348, y: 1.4245348, z: 1.4245348}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 093
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -51.109386, y: 6.466653, z: -32.132107}
+    rotationEuler: {x: -0, y: 10.53227, z: -0}
+    scale: {x: 1.9208786, y: 1.9208786, z: 1.9208786}
+    variant: 2
+    group: 3
+  - name: Fallen charred tree 5
+    prefab: {fileID: 6338640878452423355, guid: f641038f2ae52732e945b90a96f499a1, type: 3}
+    position: {x: 29.202356, y: 1.2745136, z: 16.62944}
+    rotationEuler: {x: 0.00000085377366, y: 195, z: 82}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 1
+  - name: Distant horizon tree 101
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -65.99304, y: 6.0877533, z: -83.017975}
+    rotationEuler: {x: 0, y: 211.30522, z: 0}
+    scale: {x: 1.61041, y: 1.61041, z: 1.61041}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 14
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: 56, y: 4.8812575, z: -51}
+    rotationEuler: {x: 7.000002, y: 137.35027, z: 1.0000005}
+    scale: {x: 0.8577155, y: 0.8577155, z: 0.8577155}
+    variant: 1
+    group: 0
+  - name: Burned standing tree 21
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -27, y: 6.1058297, z: -54}
+    rotationEuler: {x: 1.5000004, y: 135.25291, z: 358.5}
+    scale: {x: 1.3459221, y: 1.345922, z: 1.3459221}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 47
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: 20.401941, y: 0.67329895, z: 47.602776}
+    rotationEuler: {x: 0, y: 342.49988, z: 0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 041
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -10.34741, y: 13.449968, z: 118.10025}
+    rotationEuler: {x: 0, y: 180.57687, z: 0}
+    scale: {x: 2.1239414, y: 2.1239414, z: 2.1239414}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 13
+    prefab: {fileID: 1159645982259927929, guid: ecf434d1d89a139a88d7c328a27cd32b, type: 3}
+    position: {x: -46.64223, y: 3.5364776, z: 0.9660598}
+    rotationEuler: {x: -0, y: 151, z: -0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 10
+    prefab: {fileID: 1159645982259927929, guid: ecf434d1d89a139a88d7c328a27cd32b, type: 3}
+    position: {x: -41.181477, y: 7.0804014, z: 33.771687}
+    rotationEuler: {x: 0, y: 309.99997, z: 0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 133
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 50.757256, y: 7.348606, z: -58.19089}
+    rotationEuler: {x: -0, y: 90.36445, z: -0}
+    scale: {x: 1.9751791, y: 1.9751791, z: 1.9751791}
+    variant: 1
+    group: 3
+  - name: Fallen charred tree 7
+    prefab: {fileID: 2252501800500230972, guid: b8102b3aeef5ec40a909839d5227a72d, type: 3}
+    position: {x: 22.83, y: -0.36, z: 26.02}
+    rotationEuler: {x: 306.40686, y: 292.51398, z: 349.16132}
+    scale: {x: 1.0721443, y: 1.0721443, z: 1.0721443}
+    variant: 1
+    group: 1
+  - name: Scorched standing tree 2
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: 24.930552, y: 0.020030517, z: 8.543977}
+    rotationEuler: {x: 0, y: 275, z: 0}
+    scale: {x: 1.231345, y: 1.231345, z: 1.231345}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 033
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 15.352853, y: 1.3943324, z: 73.06085}
+    rotationEuler: {x: 0, y: 286.05518, z: 0}
+    scale: {x: 1.7022794, y: 1.7022794, z: 1.7022794}
+    variant: 2
+    group: 3
+  - name: Burned standing tree 12
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: 31.268036, y: 7.6808743, z: -52.67716}
+    rotationEuler: {x: 1.4999998, y: 266.37823, z: 358}
+    scale: {x: 0.9440311, y: 0.94403136, z: 0.9440311}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 058
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -68.654305, y: 2.9502063, z: 77.29199}
+    rotationEuler: {x: 0, y: 251.86609, z: 0}
+    scale: {x: 1.5587434, y: 1.5587434, z: 1.5587434}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 036
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 9.903337, y: 1.7918978, z: 77.27307}
+    rotationEuler: {x: 0, y: 294.71695, z: 0}
+    scale: {x: 1.6716934, y: 1.6716934, z: 1.6716934}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 006
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 73.14948, y: 2.9132218, z: 20.364906}
+    rotationEuler: {x: 0, y: 329.49323, z: 0}
+    scale: {x: 1.6981771, y: 1.6981771, z: 1.6981771}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 062
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -100.12808, y: 8.294168, z: 81.65242}
+    rotationEuler: {x: -0, y: 21.327843, z: -0}
+    scale: {x: 1.5481501, y: 1.5481501, z: 1.5481501}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 24
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 35.152477, y: 0.093092576, z: 41.14186}
+    rotationEuler: {x: -0, y: 59.999886, z: -0}
+    scale: {x: 1.2235655, y: 1.2235655, z: 1.2235655}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 130
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 45.94952, y: 9.210794, z: -74.049164}
+    rotationEuler: {x: 0, y: 353.0983, z: 0}
+    scale: {x: 1.933779, y: 1.933779, z: 1.933779}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 070
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -86.32344, y: 7.6801405, z: 35.68762}
+    rotationEuler: {x: 0, y: 349.12326, z: 0}
+    scale: {x: 1.7789159, y: 1.7789159, z: 1.7789159}
+    variant: 1
+    group: 3
+  - name: Burnt branches 6
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -33, y: 0.66, z: 11.599999}
+    rotationEuler: {x: -0, y: 78.00001, z: -0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 021
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 43.921795, y: 0.7941444, z: 53.923286}
+    rotationEuler: {x: 0, y: 309.79327, z: 0}
+    scale: {x: 1.6804636, y: 1.6804636, z: 1.6804636}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 080
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -112.66071, y: 12.664209, z: -6.47334}
+    rotationEuler: {x: -0, y: 109.90826, z: -0}
+    scale: {x: 1.532157, y: 1.532157, z: 1.532157}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 0
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 35.36174, y: 0.74390125, z: 32.514492}
+    rotationEuler: {x: -0, y: 0, z: 0}
+    scale: {x: 1.2235655, y: 1.2235655, z: 1.2235655}
+    variant: 1
+    group: 0
+  - name: Burned standing tree 31
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -49, y: 7.522732, z: -44}
+    rotationEuler: {x: 0.9999999, y: 110.508316, z: 1.9999995}
+    scale: {x: 0.8577154, y: 0.8577154, z: 0.8577155}
+    variant: 1
+    group: 0
+  - name: Burnt branches 17
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 32, y: 0.33436182, z: 40.199997}
+    rotationEuler: {x: -0, y: 161.00002, z: -0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Damaged forest edge 4
+    prefab: {fileID: 7677751407403843407, guid: d837001453ebe8286ac21f928d3a2d8c, type: 3}
+    position: {x: 24.445051, y: 0.93548656, z: 50.189972}
+    rotationEuler: {x: 0, y: 267.99994, z: 0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 042
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -8.944263, y: 2.5339265, z: 76.3578}
+    rotationEuler: {x: 0, y: 347.086, z: 0}
+    scale: {x: 1.650381, y: 1.650381, z: 1.650381}
+    variant: 2
+    group: 3
+  - name: Burned standing tree 33
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -58, y: 4.819526, z: -43}
+    rotationEuler: {x: 1.5000004, y: 316.41818, z: 358}
+    scale: {x: 1.1012088, y: 1.1012087, z: 1.1012089}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 147
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 68.657845, y: 3.694201, z: -19.572916}
+    rotationEuler: {x: -0, y: 11.695152, z: -0}
+    scale: {x: 1.4434226, y: 1.4434226, z: 1.4434226}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 103
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -49.10437, y: 4.8770895, z: -70.7809}
+    rotationEuler: {x: -0, y: 171.498, z: -0}
+    scale: {x: 1.4133905, y: 1.4133905, z: 1.4133905}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 125
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 35.06078, y: 17.81299, z: -111.35487}
+    rotationEuler: {x: -0, y: 32.41724, z: -0}
+    scale: {x: 1.2816621, y: 1.2816621, z: 1.2816621}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 9
+    prefab: {fileID: 3678326187531043106, guid: 24c7dc56d52188c95a30eaf7abec7fd6, type: 3}
+    position: {x: -34.185608, y: 3.227978, z: 42.972916}
+    rotationEuler: {x: 0, y: 242.99997, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 040
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -2.1707847, y: 6.493001, z: 99.77543}
+    rotationEuler: {x: 0, y: 332.29407, z: 0}
+    scale: {x: 1.4603121, y: 1.4603121, z: 1.4603121}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 072
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -66.97119, y: 3.383936, z: 21.280626}
+    rotationEuler: {x: 0, y: 271.38763, z: 0}
+    scale: {x: 2.218627, y: 2.218627, z: 2.218627}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 084
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -62.600044, y: 4.2377186, z: -12.15415}
+    rotationEuler: {x: 0, y: 215.0148, z: 0}
+    scale: {x: 1.3808547, y: 1.3808547, z: 1.3808547}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 135
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 47.960365, y: 7.113722, z: -52.78376}
+    rotationEuler: {x: -0, y: 96.99232, z: -0}
+    scale: {x: 1.8163201, y: 1.8163201, z: 1.8163201}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 054
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -45.540417, y: 1.6028783, z: 67.95413}
+    rotationEuler: {x: 0, y: 322.05984, z: 0}
+    scale: {x: 1.6563665, y: 1.6563665, z: 1.6563665}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 21 (1)
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: -13.69, y: 0.043525953, z: 25.81}
+    rotationEuler: {x: -0, y: 7.499956, z: -0}
+    scale: {x: 1.5294567, y: 1.5294567, z: 1.5294567}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 56
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: 20.342821, y: 0.17502381, z: 43.55727}
+    rotationEuler: {x: -0, y: 139.99988, z: -0}
+    scale: {x: 0.8208967, y: 0.8208967, z: 0.8208967}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 094
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -75.966354, y: 3.9190617, z: -52.44888}
+    rotationEuler: {x: 0, y: 348.34976, z: 0}
+    scale: {x: 1.458329, y: 1.458329, z: 1.458329}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 137
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 77.34328, y: 3.6909337, z: -72.36056}
+    rotationEuler: {x: 0, y: 295.39322, z: 0}
+    scale: {x: 1.747233, y: 1.747233, z: 1.747233}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 034
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 20.97328, y: 4.39065, z: 99.04467}
+    rotationEuler: {x: -0, y: 136.49643, z: -0}
+    scale: {x: 1.6089759, y: 1.6089759, z: 1.6089759}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 141
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 57.438168, y: 5.700264, z: -33.09808}
+    rotationEuler: {x: 0, y: 356.0366, z: 0}
+    scale: {x: 1.7482089, y: 1.7482089, z: 1.7482089}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 097
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -60.33349, y: 3.5614672, z: -51.044136}
+    rotationEuler: {x: -0, y: 88.18086, z: -0}
+    scale: {x: 1.8017368, y: 1.8017368, z: 1.8017368}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 48
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: -22.051289, y: 0.9023379, z: 30.258099}
+    rotationEuler: {x: -0, y: 119.99977, z: -0}
+    scale: {x: 1.2235655, y: 1.2235655, z: 1.2235655}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 016
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 61.889816, y: 1.5272083, z: 53.559746}
+    rotationEuler: {x: -0, y: 114.99733, z: -0}
+    scale: {x: 1.5047878, y: 1.5047878, z: 1.5047878}
+    variant: 1
+    group: 3
+  - name: Burnt branches 10
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -33, y: 1.186, z: 22}
+    rotationEuler: {x: 0, y: 278.2572, z: 0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Burned standing tree 16
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -47, y: 7.235713, z: -40}
+    rotationEuler: {x: 359, y: 276.16415, z: 1.9999995}
+    scale: {x: 0.9006011, y: 0.90060115, z: 0.9006011}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 106
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -35.74221, y: 5.8989906, z: -76.28023}
+    rotationEuler: {x: 0, y: 253.50566, z: 0}
+    scale: {x: 1.5576223, y: 1.5576223, z: 1.5576223}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 026
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 63.161724, y: 7.979622, z: 110.420166}
+    rotationEuler: {x: 0, y: 280.84094, z: 0}
+    scale: {x: 1.7423865, y: 1.7423865, z: 1.7423865}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 025
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 50.73397, y: 4.24512, z: 91.05975}
+    rotationEuler: {x: 0, y: 185.4071, z: 0}
+    scale: {x: 1.544384, y: 1.544384, z: 1.544384}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 143
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 90.45366, y: 7.490423, z: -48.126465}
+    rotationEuler: {x: -0, y: 148.75908, z: -0}
+    scale: {x: 1.5870665, y: 1.5870665, z: 1.5870665}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 121
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 15.632385, y: 3.5326138, z: -83.50118}
+    rotationEuler: {x: -0, y: 139.76576, z: -0}
+    scale: {x: 1.5423236, y: 1.5423236, z: 1.5423236}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 24
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -54, y: 7.418766, z: -47}
+    rotationEuler: {x: 358.5, y: 322.12637, z: 1.4999995}
+    scale: {x: 1.3765111, y: 1.3765111, z: 1.3765111}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 087
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -64.37036, y: 3.7400455, z: -19.738607}
+    rotationEuler: {x: 0, y: 224.59023, z: 0}
+    scale: {x: 1.4179316, y: 1.4179316, z: 1.4179316}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 023
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 70.98633, y: 4.964075, z: 93.81353}
+    rotationEuler: {x: 0, y: 305.25513, z: 0}
+    scale: {x: 1.3082479, y: 1.3082479, z: 1.3082479}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 30
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -22, y: 5.231981, z: -47}
+    rotationEuler: {x: 358.5, y: 240.07509, z: 359}
+    scale: {x: 1.0706196, y: 1.0706198, z: 1.0706197}
+    variant: 1
+    group: 0
+  - name: Damaged forest edge 22
+    prefab: {fileID: 1159645982259927929, guid: ecf434d1d89a139a88d7c328a27cd32b, type: 3}
+    position: {x: 41.383274, y: 0.9970635, z: -10.410164}
+    rotationEuler: {x: -0, y: 33.99996, z: -0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 152
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 118.11424, y: 16.273733, z: -11.4749155}
+    rotationEuler: {x: -0, y: 82.05123, z: -0}
+    scale: {x: 1.6502235, y: 1.6502235, z: 1.6502235}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 18
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -35.93, y: 2.043094, z: -33.94}
+    rotationEuler: {x: 358.5, y: 271.33582, z: 358}
+    scale: {x: 1.1929765, y: 1.1929765, z: 1.1929764}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 014
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 91.42956, y: 5.6535273, z: 65.970314}
+    rotationEuler: {x: -0, y: 32.421227, z: -0}
+    scale: {x: 1.6030552, y: 1.6030552, z: 1.6030552}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 23
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -52, y: 6.193698, z: -54}
+    rotationEuler: {x: 2, y: 217.51566, z: 358}
+    scale: {x: 0.8208964, y: 0.8208967, z: 0.8208965}
+    variant: 1
+    group: 0
+  - name: Fallen charred tree 10
+    prefab: {fileID: 2252501800500230972, guid: b8102b3aeef5ec40a909839d5227a72d, type: 3}
+    position: {x: -30.45, y: 0.88, z: 31.22}
+    rotationEuler: {x: 308.47928, y: 97.66083, z: 339.9967}
+    scale: {x: 1.0721443, y: 1.0721443, z: 1.0721443}
+    variant: 1
+    group: 1
+  - name: Distant horizon tree 069
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -67.506775, y: 4.7016554, z: 32.91523}
+    rotationEuler: {x: -0, y: 104.644875, z: -0}
+    scale: {x: 1.765783, y: 1.765783, z: 1.765783}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 001
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 98.99501, y: 8.126827, z: 9.472518}
+    rotationEuler: {x: -0, y: 2.564549, z: -0}
+    scale: {x: 1.6631404, y: 1.6631404, z: 1.6631404}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 39
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 14.633918, y: 0.024419326, z: 6.7236834}
+    rotationEuler: {x: 0, y: 322.49976, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 0
+  - name: Burned standing tree 20
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -26, y: 5.7785935, z: -50}
+    rotationEuler: {x: 358, y: 19.14093, z: 1.0000001}
+    scale: {x: 0.7388071, y: 0.738807, z: 0.738807}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 013
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 77.14486, y: 2.7389164, z: 52.704353}
+    rotationEuler: {x: -0, y: 9.70178, z: -0}
+    scale: {x: 1.8226725, y: 1.8226725, z: 1.8226725}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 113
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -23.468523, y: 17.516972, z: -115.9063}
+    rotationEuler: {x: 0, y: 353.581, z: 0}
+    scale: {x: 1.5808359, y: 1.5808359, z: 1.5808359}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 035
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 17.27468, y: 8.009115, z: 114.93607}
+    rotationEuler: {x: -0, y: 25.245537, z: -0}
+    scale: {x: 1.6890634, y: 1.6890634, z: 1.6890634}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 009
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 58.294098, y: 2.3764138, z: 26.417051}
+    rotationEuler: {x: -0, y: 68.665886, z: -0}
+    scale: {x: 1.7617224, y: 1.7617224, z: 1.7617224}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 066
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -61.62214, y: 4.7494364, z: 39.268837}
+    rotationEuler: {x: 0, y: 207.50943, z: 0}
+    scale: {x: 1.7137345, y: 1.7137345, z: 1.7137345}
+    variant: 2
+    group: 3
+  - name: Damaged forest edge 23
+    prefab: {fileID: 2628912675752110366, guid: 682c7074fc28c465f9c97ef334b69160, type: 3}
+    position: {x: 46.76454, y: 1.9924903, z: 2.3273582}
+    rotationEuler: {x: -0, y: 100.99996, z: -0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 082
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -95.05152, y: 9.333366, z: -11.449642}
+    rotationEuler: {x: 0, y: 189.18341, z: 0}
+    scale: {x: 1.7005198, y: 1.7005198, z: 1.7005198}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 019
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 66.13595, y: 1.5488217, z: 68.21798}
+    rotationEuler: {x: -0, y: 26.830002, z: -0}
+    scale: {x: 1.6586331, y: 1.6586331, z: 1.6586331}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 16
+    prefab: {fileID: 7677751407403843407, guid: d837001453ebe8286ac21f928d3a2d8c, type: 3}
+    position: {x: -23.869057, y: 0.06437166, z: -26.537962}
+    rotationEuler: {x: 0, y: 351.99994, z: 0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 2
+    group: 3
+  - name: Burned standing tree 27
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -39.93, y: 3.3950272, z: -32.4}
+    rotationEuler: {x: 1.5, y: 211.9543, z: 0.99999976}
+    scale: {x: 1.4988676, y: 1.4988676, z: 1.4988676}
+    variant: 1
+    group: 0
+  - name: Fallen charred tree 11
+    prefab: {fileID: 6338640878452423355, guid: f641038f2ae52732e945b90a96f499a1, type: 3}
+    position: {x: 28.39, y: 0.98, z: 34.05}
+    rotationEuler: {x: -0.00000085377366, y: 20.999998, z: 92.886566}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 1
+  - name: Burnt branches 9
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 32, y: 0.33436182, z: 19.4}
+    rotationEuler: {x: 0, y: 296.99997, z: 0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Damaged forest edge 14
+    prefab: {fileID: 2628912675752110366, guid: 682c7074fc28c465f9c97ef334b69160, type: 3}
+    position: {x: -18.58, y: 2.162272, z: 1.48}
+    rotationEuler: {x: 0, y: 218.00003, z: 0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 136
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 59.135235, y: 1.6243792, z: -58.00798}
+    rotationEuler: {x: 0, y: 234.62866, z: 0}
+    scale: {x: 1.65221, y: 1.65221, z: 1.65221}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 34
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -55, y: 5.7479515, z: -34}
+    rotationEuler: {x: 359, y: 358.21555, z: 0.99999976}
+    scale: {x: 0.9434869, y: 0.94348687, z: 0.943487}
+    variant: 1
+    group: 0
+  - name: Burned fallen tree 2
+    prefab: {fileID: 5959628066124656850, guid: 311fc118eca4e014f81865efd9a8f662, type: 3}
+    position: {x: -18.06059, y: 2.923123, z: 43.498383}
+    rotationEuler: {x: 358.7329, y: 211.574, z: 95.84909}
+    scale: {x: 0.77985185, y: 0.7798518, z: 0.7798518}
+    variant: 1
+    group: 1
+  - name: Burnt branches 1
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 32, y: 0.33436182, z: -1.4000002}
+    rotationEuler: {x: -0, y: 73, z: -0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Burned standing tree 15
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: -50, y: 7.4445424, z: -48}
+    rotationEuler: {x: 1.5000004, y: 100.91011, z: 359}
+    scale: {x: 1.4682786, y: 1.4682786, z: 1.4682785}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 008
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 99.3361, y: 5.4734306, z: 37.801285}
+    rotationEuler: {x: -0, y: 154.70164, z: -0}
+    scale: {x: 1.7255985, y: 1.7255985, z: 1.7255985}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 045
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -18.550894, y: 3.076756, z: 77.39905}
+    rotationEuler: {x: 0, y: 318.34763, z: 0}
+    scale: {x: 1.6843944, y: 1.6843944, z: 1.6843944}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 090
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -65.34933, y: 3.2363605, z: -30.34873}
+    rotationEuler: {x: -0, y: 42.26617, z: -0}
+    scale: {x: 1.4473915, y: 1.4473915, z: 1.4473915}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 012
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 64.1632, y: 1.033143, z: 40.968975}
+    rotationEuler: {x: -0, y: 154.34308, z: -0}
+    scale: {x: 1.4340522, y: 1.4340522, z: 1.4340522}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 23
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: 14.519389, y: 0.054748494, z: 38.84765}
+    rotationEuler: {x: 0, y: 282.5, z: 0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 0
+  - name: Damaged forest edge 6
+    prefab: {fileID: 3678326187531043106, guid: 24c7dc56d52188c95a30eaf7abec7fd6, type: 3}
+    position: {x: 0.17815189, y: 4.9769187, z: 56.218113}
+    rotationEuler: {x: -0, y: 41.99999, z: -0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 027
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 28.461828, y: 0.67109823, z: 62.654625}
+    rotationEuler: {x: -0, y: 123.0297, z: -0}
+    scale: {x: 1.370088, y: 1.370088, z: 1.370088}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 077
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -126.717155, y: 13.82303, z: 12.28349}
+    rotationEuler: {x: -0, y: 36.173058, z: -0}
+    scale: {x: 1.704906, y: 1.704906, z: 1.704906}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 005
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 101.524055, y: 7.193434, z: 27.951468}
+    rotationEuler: {x: -0, y: 50.169952, z: -0}
+    scale: {x: 1.5072213, y: 1.5072213, z: 1.5072213}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 098
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -77.13713, y: 5.5156803, z: -76.57431}
+    rotationEuler: {x: 0, y: 231.49123, z: 0}
+    scale: {x: 1.4024521, y: 1.4024521, z: 1.4024521}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 5
+    prefab: {fileID: 2628912675752110366, guid: 682c7074fc28c465f9c97ef334b69160, type: 3}
+    position: {x: 10.800365, y: 2.1558778, z: 53.816143}
+    rotationEuler: {x: 0, y: 335, z: 0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 052
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -45.18945, y: 2.8103528, z: 83.67214}
+    rotationEuler: {x: -0, y: 80.84495, z: -0}
+    scale: {x: 1.9304203, y: 1.9304203, z: 1.9304203}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 8
+    prefab: {fileID: 5229868691298316409, guid: 94e2b36d22caaaac69e66b740bb9efde, type: 3}
+    position: {x: -22.239513, y: 3.370968, z: 50.16263}
+    rotationEuler: {x: -0, y: 175.99997, z: -0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 053
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -64.77616, y: 6.4206896, z: 103.49988}
+    rotationEuler: {x: -0, y: 67.66257, z: -0}
+    scale: {x: 1.52255, y: 1.52255, z: 1.52255}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 104
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -64.35361, y: 10.35433, z: -105.49986}
+    rotationEuler: {x: -0, y: 122.51819, z: -0}
+    scale: {x: 1.3985476, y: 1.3985476, z: 1.3985476}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 038
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 1.137269, y: 10.565924, z: 115.73872}
+    rotationEuler: {x: -0, y: 122.54586, z: -0}
+    scale: {x: 1.5053269, y: 1.5053269, z: 1.5053269}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 074
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -114.02633, y: 13.9318905, z: 20.476866}
+    rotationEuler: {x: 0, y: 195.09833, z: 0}
+    scale: {x: 1.6135387, y: 1.6135387, z: 1.6135387}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 11
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: 31.268036, y: 6.80234, z: -44.67716}
+    rotationEuler: {x: 2.0000007, y: 339.1957, z: 358.5}
+    scale: {x: 1.3153328, y: 1.315333, z: 1.315333}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 059
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -81.32913, y: 4.7526016, z: 81.38522}
+    rotationEuler: {x: -0, y: 94.13873, z: -0}
+    scale: {x: 2.1277323, y: 2.1277323, z: 2.1277323}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 028
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 38.510212, y: 2.971436, z: 82.33711}
+    rotationEuler: {x: -0, y: 91.462975, z: -0}
+    scale: {x: 1.6004249, y: 1.6004249, z: 1.6004249}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 088
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -77.564064, y: 4.473406, z: -31.047577}
+    rotationEuler: {x: 0, y: 221.43509, z: 0}
+    scale: {x: 1.2976184, y: 1.2976184, z: 1.2976184}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 43
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 9.5002, y: 0.025615174, z: 3.6271777}
+    rotationEuler: {x: -0, y: 152.49982, z: -0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 0
+  - name: Burned standing tree 26
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -48, y: 6.2051806, z: -33}
+    rotationEuler: {x: 358, y: 296.88086, z: 2}
+    scale: {x: 0.8414191, y: 0.8414191, z: 0.84141904}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 149
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 98.086876, y: 8.690905, z: -26.115082}
+    rotationEuler: {x: 0, y: 251.75555, z: 0}
+    scale: {x: 1.7882255, y: 1.7882255, z: 1.7882255}
+    variant: 1
+    group: 3
+  - name: Fallen charred tree 2
+    prefab: {fileID: 6338640878452423355, guid: f641038f2ae52732e945b90a96f499a1, type: 3}
+    position: {x: -27.67, y: 0.36, z: 7.14}
+    rotationEuler: {x: 359.83826, y: 149.863, z: 90.55789}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 1
+  - name: Fallen charred tree 3
+    prefab: {fileID: 1987666205479163058, guid: a67cf709b93901865bb9648950a02067, type: 3}
+    position: {x: 26.41, y: -0.21, z: 11.15}
+    rotationEuler: {x: 80.80061, y: 72.79827, z: 29.479448}
+    scale: {x: 1.5294567, y: 1.5294567, z: 1.5294567}
+    variant: 1
+    group: 1
+  - name: Scorched standing tree 3
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 26.491676, y: 0.024419326, z: 37.405178}
+    rotationEuler: {x: -0, y: 52.499985, z: -0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 132
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 45.782513, y: 7.403262, z: -58.123055}
+    rotationEuler: {x: 0, y: 217.97018, z: 0}
+    scale: {x: 1.2983472, y: 1.2983472, z: 1.2983472}
+    variant: 2
+    group: 3
+  - name: Burnt branches 0
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -32.997, y: 0.873, z: -4.0000005}
+    rotationEuler: {x: 359.66187, y: 359.56628, z: 5.2994304}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 095
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -90.5452, y: 6.2751303, z: -71.34545}
+    rotationEuler: {x: -0, y: 129.22496, z: -0}
+    scale: {x: 1.265157, y: 1.265157, z: 1.265157}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 16
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: -35.59073, y: 1.0148666, z: -0.486036}
+    rotationEuler: {x: -0, y: 40.000004, z: -0}
+    scale: {x: 0.8577154, y: 0.8577154, z: 0.8577154}
+    variant: 1
+    group: 0
+  - name: Damaged forest edge 17
+    prefab: {fileID: 2628912675752110366, guid: 682c7074fc28c465f9c97ef334b69160, type: 3}
+    position: {x: -13.273798, y: 0.07580085, z: -28.95824}
+    rotationEuler: {x: -0, y: 58.99994, z: -0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 3
+  - name: Burnt branches 3
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: 32, y: 0.317, z: 3.8}
+    rotationEuler: {x: 0, y: 219, z: 0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Distant horizon tree 110
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -34.627945, y: 15.141125, z: -114.755165}
+    rotationEuler: {x: 0, y: 215.71988, z: 0}
+    scale: {x: 1.4158629, y: 1.4158629, z: 1.4158629}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 145
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 82.7084, y: 6.0871515, z: -34.69043}
+    rotationEuler: {x: 0, y: 180.67737, z: 0}
+    scale: {x: 1.8176994, y: 1.8176994, z: 1.8176994}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 102
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -43.714817, y: 3.634704, z: -56.332382}
+    rotationEuler: {x: -0, y: 169.0654, z: -0}
+    scale: {x: 1.5115358, y: 1.5115358, z: 1.5115358}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 146
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 109.43023, y: 12.405508, z: -44.564137}
+    rotationEuler: {x: -0, y: 37.54094, z: -0}
+    scale: {x: 1.5717053, y: 1.5717053, z: 1.5717053}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 131
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 57.52339, y: 6.099962, z: -82.02507}
+    rotationEuler: {x: -0, y: 113.97607, z: -0}
+    scale: {x: 1.6591066, y: 1.6591066, z: 1.6591066}
+    variant: 1
+    group: 3
+  - name: Burnt branches 2
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -33, y: 1.208, z: 1.2}
+    rotationEuler: {x: -0, y: 146, z: -0}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Damaged forest edge 19
+    prefab: {fileID: 1159645982259927929, guid: ecf434d1d89a139a88d7c328a27cd32b, type: 3}
+    position: {x: 12.449638, y: 0.06349571, z: -30.048595}
+    rotationEuler: {x: 0, y: 192.99995, z: 0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 083
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -122.76792, y: 14.157846, z: -17.367258}
+    rotationEuler: {x: -0, y: 69.98165, z: -0}
+    scale: {x: 1.3626357, y: 1.3626357, z: 1.3626357}
+    variant: 1
+    group: 3
+  - name: Burnt branches 14
+    prefab: {fileID: 6156299178196820987, guid: 9d81e4f4af8849b16a63a8a87de2c28d, type: 3}
+    position: {x: -32.921, y: 2.158, z: 32.403}
+    rotationEuler: {x: 358.0206, y: 356.04446, z: 326.2948}
+    scale: {x: 1.162747, y: 1.162747, z: 1.162747}
+    variant: 1
+    group: 2
+  - name: Scorched standing tree 22 (2)
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 9.65, y: 0.23206474, z: 18.42}
+    rotationEuler: {x: -0, y: 145.00008, z: -0}
+    scale: {x: 1.2865732, y: 1.2865732, z: 1.2865732}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 40
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 23.320505, y: 0.023017425, z: 22.042885}
+    rotationEuler: {x: -0, y: 100.00011, z: -0}
+    scale: {x: 0.8577154, y: 0.8577154, z: 0.8577154}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 59
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: -31.072104, y: 0.9135232, z: 22.129671}
+    rotationEuler: {x: 0, y: 192.49959, z: 0}
+    scale: {x: 1.4365692, y: 1.4365692, z: 1.4365692}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 081
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -76.35991, y: 4.89194, z: -6.7747526}
+    rotationEuler: {x: 0, y: 335.85373, z: 0}
+    scale: {x: 1.7884288, y: 1.7884288, z: 1.7884288}
+    variant: 2
+    group: 3
+  - name: Damaged forest edge 1
+    prefab: {fileID: 1159645982259927929, guid: ecf434d1d89a139a88d7c328a27cd32b, type: 3}
+    position: {x: 45.982452, y: 3.1080074, z: 23.149221}
+    rotationEuler: {x: -0, y: 67, z: -0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 3
+  - name: Damaged forest edge 12
+    prefab: {fileID: 8031425552010806386, guid: 447ebd24ca0da1f6b95f7a28db5fca61, type: 3}
+    position: {x: -46.45, y: 3.602953, z: -0.03}
+    rotationEuler: {x: -0, y: 83.999985, z: -0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 091
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -78.699814, y: 4.1501827, z: -39.947975}
+    rotationEuler: {x: 0, y: 282.11234, z: 0}
+    scale: {x: 1.7304617, y: 1.7304617, z: 1.7304617}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 055
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -47.5506, y: 1.5699804, z: 68.48977}
+    rotationEuler: {x: -0, y: 156.85709, z: -0}
+    scale: {x: 1.44688, y: 1.44688, z: 1.44688}
+    variant: 1
+    group: 3
+  - name: Burned standing tree 7
+    prefab: {fileID: 1264804112844430082, guid: 78c8c406f83d1a5318bc3563b736d496, type: 3}
+    position: {x: 26.102362, y: 0.11425674, z: -5.8451004}
+    rotationEuler: {x: 1.5000001, y: 306.09763, z: 358.5}
+    scale: {x: 1.1012088, y: 1.1012088, z: 1.1012087}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 032
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 31.30396, y: 7.3740883, z: 115.3945}
+    rotationEuler: {x: 0, y: 225.4365, z: 0}
+    scale: {x: 1.6446, y: 1.6446, z: 1.6446}
+    variant: 1
+    group: 3
+  - name: Fallen charred tree 8
+    prefab: {fileID: 6338640878452423355, guid: f641038f2ae52732e945b90a96f499a1, type: 3}
+    position: {x: -24.82, y: 1.25, z: 17.84}
+    rotationEuler: {x: 355.37396, y: 320.627, z: 95.75646}
+    scale: {x: 1.0261209, y: 1.0261209, z: 1.0261209}
+    variant: 1
+    group: 1
+  - name: Burned standing tree 35
+    prefab: {fileID: 2141280920244867293, guid: d099e417c695abe30a52280436980dfd, type: 3}
+    position: {x: -45.10236, y: 4.099322, z: -23.1549}
+    rotationEuler: {x: 2.0000005, y: 115.60691, z: 358.5}
+    scale: {x: 0.80037427, y: 0.80037445, z: 0.80037427}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 089
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -98.28014, y: 9.082268, z: -44.50487}
+    rotationEuler: {x: 0, y: 251.76443, z: 0}
+    scale: {x: 1.4498757, y: 1.4498757, z: 1.4498757}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 048
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -23.42148, y: 2.4618502, z: 70.58637}
+    rotationEuler: {x: -0, y: 126.13648, z: -0}
+    scale: {x: 1.6677053, y: 1.6677053, z: 1.6677053}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 52
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: -21.183891, y: 3.1298685, z: 49.558224}
+    rotationEuler: {x: 0, y: 309.99982, z: 0}
+    scale: {x: 0.8577154, y: 0.8577154, z: 0.8577154}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 129
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 34.165295, y: 7.3873158, z: -57.06051}
+    rotationEuler: {x: 0, y: 324.08133, z: 0}
+    scale: {x: 1.4463232, y: 1.4463232, z: 1.4463232}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 096
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -46.47805, y: 5.7666435, z: -34.16121}
+    rotationEuler: {x: 0, y: 220.69475, z: 0}
+    scale: {x: 1.6574355, y: 1.6574355, z: 1.6574355}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 123
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 15.803866, y: 3.1075654, z: -67.18735}
+    rotationEuler: {x: -0, y: 83.59826, z: -0}
+    scale: {x: 1.9251692, y: 1.9251692, z: 1.9251692}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 024
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 41.16177, y: 1.1729677, z: 61.38136}
+    rotationEuler: {x: 0, y: 280.532, z: 0}
+    scale: {x: 1.7641667, y: 1.7641667, z: 1.7641667}
+    variant: 2
+    group: 3
+  - name: Burned standing tree 2
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: 30, y: 2.1269157, z: -38}
+    rotationEuler: {x: 1.5000002, y: 146.48839, z: 1.9999992}
+    scale: {x: 0.7290582, y: 0.72905815, z: 0.72905815}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 4
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: 29.875324, y: 0.026664872, z: 18.774136}
+    rotationEuler: {x: 0, y: 189.99998, z: 0}
+    scale: {x: 0.8577154, y: 0.8577154, z: 0.8577154}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 155
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: 108.71567, y: 9.848261, z: -0.0057309163}
+    rotationEuler: {x: -0, y: 172.48885, z: -0}
+    scale: {x: 1.7506589, y: 1.7506589, z: 1.7506589}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 015
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 49.555134, y: 1.6757197, z: 41.63584}
+    rotationEuler: {x: 0, y: 334.50085, z: 0}
+    scale: {x: 1.2896792, y: 1.2896792, z: 1.2896792}
+    variant: 2
+    group: 3
+  - name: Scorched standing tree 6
+    prefab: {fileID: 2782504794995446302, guid: 215412dc6a9acf190995c6aa444e8067, type: 3}
+    position: {x: 24.951765, y: 0.076938465, z: 13.654423}
+    rotationEuler: {x: -0, y: 104.99998, z: -0}
+    scale: {x: 1.8353481, y: 1.8353481, z: 1.8353481}
+    variant: 1
+    group: 0
+  - name: Scorched standing tree 19
+    prefab: {fileID: 4416967537191592529, guid: 28c8df7db09c25a8e91379d7c50447ac, type: 3}
+    position: {x: -28.240856, y: 1.2597361, z: 36.929302}
+    rotationEuler: {x: -0, y: 92.49993, z: -0}
+    scale: {x: 1.5010021, y: 1.5010021, z: 1.5010021}
+    variant: 1
+    group: 0
+  - name: Damaged forest edge 21
+    prefab: {fileID: 3678326187531043106, guid: 24c7dc56d52188c95a30eaf7abec7fd6, type: 3}
+    position: {x: 33.776566, y: 0.23115696, z: -18.884153}
+    rotationEuler: {x: 0, y: 326.99994, z: 0}
+    scale: {x: 2.1412394, y: 2.1412394, z: 2.1412394}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 108
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -21.15187, y: 5.372904, z: -51.545486}
+    rotationEuler: {x: -0, y: 71.23825, z: -0}
+    scale: {x: 1.4331752, y: 1.4331752, z: 1.4331752}
+    variant: 2
+    group: 3
+  - name: Burned standing tree 19
+    prefab: {fileID: 7719915786112239761, guid: 5a6bc42ba6ad7862b9e57faeac5fb256, type: 3}
+    position: {x: -27, y: 2.124216, z: -42}
+    rotationEuler: {x: 1.0000005, y: 164.82396, z: 2}
+    scale: {x: 0.98637277, y: 0.98637277, z: 0.9863729}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 018
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: 50.15997, y: 2.1130652, z: 49.626015}
+    rotationEuler: {x: 0, y: 243.2155, z: 0}
+    scale: {x: 1.6644357, y: 1.6644357, z: 1.6644357}
+    variant: 2
+    group: 3
+  - name: Distant horizon tree 037
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: 9.495716, y: 5.0015182, z: 97.91218}
+    rotationEuler: {x: -0, y: 7.7251234, z: -0}
+    scale: {x: 1.8682334, y: 1.8682334, z: 1.8682334}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 065
+    prefab: {fileID: 4726741989200382588, guid: 8bae86e29fd0064a899a7747f5fc2e83, type: 3}
+    position: {x: -101.53793, y: 8.57287, z: 64.14758}
+    rotationEuler: {x: -0, y: 73.086, z: -0}
+    scale: {x: 1.6202794, y: 1.6202794, z: 1.6202794}
+    variant: 1
+    group: 3
+  - name: Distant horizon tree 073
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -95.267914, y: 9.855408, z: 24.348438}
+    rotationEuler: {x: -0, y: 144.60098, z: -0}
+    scale: {x: 1.4008777, y: 1.4008777, z: 1.4008777}
+    variant: 1
+    group: 3
+  - name: Scorched standing tree 8
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: -35.66246, y: 0.37360492, z: 2.6929913}
+    rotationEuler: {x: -0, y: 20.000002, z: -0}
+    scale: {x: 0.8208967, y: 0.8208967, z: 0.8208967}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 075
+    prefab: {fileID: 8342536053359466715, guid: a1419a7740917b4f592ae8e8e0a8c20f, type: 3}
+    position: {x: -61.21901, y: 2.6483088, z: 12.669586}
+    rotationEuler: {x: 0, y: 251.54745, z: 0}
+    scale: {x: 1.7146176, y: 1.7146176, z: 1.7146176}
+    variant: 2
+    group: 3
+  - name: Burned fallen tree 3
+    prefab: {fileID: 8335729327407168228, guid: 3a459d4d93ae7c30c88a3d0ea794f351, type: 3}
+    position: {x: 53.82, y: 7.66, z: -46.07}
+    rotationEuler: {x: 273.56696, y: 106.03316, z: 296.5229}
+    scale: {x: 0.9649298, y: 0.9649299, z: 0.96493}
+    variant: 1
+    group: 1
+  - name: Scorched standing tree 50
+    prefab: {fileID: 6590049744157821448, guid: 9cca72cdb2d71343495eb097840d0b7a, type: 3}
+    position: {x: 28.73093, y: 0.40373173, z: 45.794384}
+    rotationEuler: {x: -0, y: 35.000023, z: -0}
+    scale: {x: 1.231345, y: 1.231345, z: 1.231345}
+    variant: 1
+    group: 0
+  - name: Distant horizon tree 049
+    prefab: {fileID: 7392709883857329318, guid: a98a1bd1c9a021a5abfdeab1be847b16, type: 3}
+    position: {x: -36.817963, y: 4.958659, z: 92.5329}
+    rotationEuler: {x: -0, y: 51.158905, z: -0}
+    scale: {x: 1.7078, y: 1.7078, z: 1.7078}
+    variant: 1
+    group: 3

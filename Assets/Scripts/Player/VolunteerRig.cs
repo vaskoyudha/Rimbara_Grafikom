@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using StarterAssets;
 using Rimbara.Mission;
 using Unity.Cinemachine;
@@ -14,6 +13,9 @@ namespace Rimbara.Player
     [RequireComponent(typeof(CharacterController))]
     public sealed class VolunteerRig : MonoBehaviour
     {
+        public const string SensitivityPrefKey = "Rimbara_LookSensitivity";
+        private const float MouseLookScale = 0.12f;
+
         [SerializeField] private VolunteerInput controls;
         [SerializeField] private ThirdPersonController starterController;
         [SerializeField] private StarterAssetsInputs starterInputs;
@@ -26,8 +28,26 @@ namespace Rimbara.Player
         [SerializeField] private Vector3 spawnPosition = new Vector3(0f, 0.1f, -21f);
         [SerializeField] private float recoveryRadius = 60f;
         [SerializeField] private float recoveryFloor = -8f;
+        [SerializeField, Range(0.25f, 2f)] private float lookSensitivity = 1f;
+        [SerializeField, Min(1f)] private float gamepadLookDegreesPerSecond = 180f;
+        [SerializeField] private bool invertLookY;
+        [SerializeField, Min(0.5f)] private float aimCameraDistance = 2.4f;
+        [SerializeField, Range(-1f, 1f)] private float aimShoulderX = 0.62f;
+        [SerializeField, Range(20f, 80f)] private float aimFieldOfView = 48f;
+        [SerializeField, Min(0.5f)] private float aimBlendSpeed = 6f;
+        [SerializeField] private LayerMask aimCollisionLayers = (1 << 8) | (1 << 11);
+        private CinemachineThirdPersonFollow gameplayFollow;
+        private CinemachineThirdPersonAim aimExtension;
+        private bool hasBasePose;
+        private float baseCameraDistance;
+        private Vector3 baseShoulderOffset;
+        private float baseFieldOfView;
+        private float aimBlend;
         private CharacterController capsule;
         public bool ControlsEnabled { get; private set; }
+        public float LookSensitivity => lookSensitivity;
+        public bool AimHeld => ControlsEnabled && controls != null && controls.AimHeld;
+        public CinemachineThirdPersonAim AimExtension => aimExtension;
         public Camera ViewCamera => viewCamera;
         public Transform CameraTarget => cameraTarget;
         public Animator Animator => animator;
@@ -51,6 +71,7 @@ namespace Rimbara.Player
             gameplayCamera = gameplay;
             overviewCamera = overview;
             spawnPosition = spawn;
+            ResolveCameraRig();
         }
 
         private void Awake()
@@ -63,6 +84,8 @@ namespace Rimbara.Player
             if (starterPlayerInput != null) starterPlayerInput.DeactivateInput();
             starterInputs.cursorInputForLook = false;
             starterInputs.lookFromTouch = false;
+            lookSensitivity = Mathf.Clamp(PlayerPrefs.GetFloat(SensitivityPrefKey, 1f), 0.25f, 2f);
+            ResolveCameraRig();
             SetControlsEnabled(false);
         }
 
@@ -71,9 +94,16 @@ namespace Rimbara.Player
             if (!ControlsEnabled) return;
             starterInputs.MoveInput(controls.Move);
             Vector2 look = controls.Look;
-            starterInputs.LookInput(new Vector2(look.x, -look.y) * 0.12f);
+            // Mouse delta is a displacement: apply it directly. A stick is a
+            // rate: multiply by deltaTime. Never mix the two.
+            float lookScale = controls.LookIsGamepad
+                ? gamepadLookDegreesPerSecond * Time.deltaTime * lookSensitivity
+                : MouseLookScale * lookSensitivity;
+            float pitchSign = invertLookY ? 1f : -1f;
+            starterInputs.LookInput(new Vector2(look.x, look.y * pitchSign) * lookScale);
             starterInputs.SprintInput(controls.SprintHeld);
             starterInputs.JumpInput(controls.JumpPressed);
+            UpdateAimPose();
         }
 
         private void Start()
@@ -87,7 +117,7 @@ namespace Rimbara.Player
         private void LateUpdate()
         {
             if (!ControlsEnabled) return;
-            if (controls.SprayHeld && viewCamera != null)
+            if ((controls.SprayHeld || controls.AimHeld) && viewCamera != null)
                 transform.rotation = Quaternion.Euler(0f, viewCamera.transform.eulerAngles.y, 0f);
             // Recovery, not a fail condition. Counters and mission state are untouched.
             // Bound the play space around the spawn so moved restoration grounds stay valid.
@@ -98,6 +128,11 @@ namespace Rimbara.Player
         public void SetControlsEnabled(bool enabled, bool freezeAnimation = false)
         {
             ControlsEnabled = enabled;
+            if (!enabled)
+            {
+                aimBlend = 0f;
+                ApplyAimPose(0f);
+            }
             if (starterInputs != null)
             {
                 starterInputs.MoveInput(Vector2.zero);
@@ -119,6 +154,57 @@ namespace Rimbara.Player
         {
             if (gameplayCamera != null) gameplayCamera.enabled = gameplay;
             if (overviewCamera != null) overviewCamera.enabled = !gameplay;
+            if (!gameplay)
+            {
+                aimBlend = 0f;
+                ApplyAimPose(0f);
+            }
+        }
+
+        public void SetLookSensitivity(float value)
+        {
+            lookSensitivity = Mathf.Clamp(value, 0.25f, 2f);
+            PlayerPrefs.SetFloat(SensitivityPrefKey, lookSensitivity);
+            PlayerPrefs.Save();
+        }
+
+        private void ResolveCameraRig()
+        {
+            if (gameplayCamera == null) return;
+            if (gameplayFollow == null) gameplayFollow = gameplayCamera.GetComponent<CinemachineThirdPersonFollow>();
+            if (gameplayFollow != null && !hasBasePose)
+            {
+                baseCameraDistance = gameplayFollow.CameraDistance;
+                baseShoulderOffset = gameplayFollow.ShoulderOffset;
+                baseFieldOfView = gameplayCamera.Lens.FieldOfView;
+                hasBasePose = true;
+            }
+            aimExtension = gameplayCamera.GetComponent<CinemachineThirdPersonAim>();
+            if (aimExtension == null) aimExtension = gameplayCamera.gameObject.AddComponent<CinemachineThirdPersonAim>();
+            aimExtension.AimCollisionFilter = aimCollisionLayers;
+            aimExtension.IgnoreTag = "Player";
+            aimExtension.AimDistance = 100f;
+            aimExtension.NoiseCancellation = false;
+        }
+
+        private void UpdateAimPose()
+        {
+            if (gameplayFollow == null || !hasBasePose) return;
+            bool wantAim = controls != null && controls.AimHeld && gameplayCamera != null && gameplayCamera.enabled;
+            aimBlend = Mathf.MoveTowards(aimBlend, wantAim ? 1f : 0f, Time.deltaTime * aimBlendSpeed);
+            ApplyAimPose(aimBlend);
+        }
+
+        private void ApplyAimPose(float blend)
+        {
+            if (gameplayFollow == null || !hasBasePose) return;
+            gameplayFollow.CameraDistance = Mathf.Lerp(baseCameraDistance, aimCameraDistance, blend);
+            gameplayFollow.ShoulderOffset = new Vector3(
+                Mathf.Lerp(baseShoulderOffset.x, aimShoulderX, blend), baseShoulderOffset.y, baseShoulderOffset.z);
+            if (gameplayCamera == null) return;
+            LensSettings lens = gameplayCamera.Lens;
+            lens.FieldOfView = Mathf.Lerp(baseFieldOfView, aimFieldOfView, blend);
+            gameplayCamera.Lens = lens;
         }
 
         public void Teleport(Vector3 position)
@@ -134,10 +220,7 @@ namespace Rimbara.Player
         // Useful when placing a scene camera and for opt-in runtime verification.
         public void SetCameraOrbit(float yaw, float pitch)
         {
-            cameraTarget.rotation = Quaternion.Euler(pitch, yaw, 0f);
-            Type type = starterController.GetType();
-            type.GetField("_cinemachineTargetYaw", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(starterController, yaw);
-            type.GetField("_cinemachineTargetPitch", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(starterController, pitch);
+            StarterCameraOrbit.Set(starterController, cameraTarget, yaw, pitch);
         }
     }
 }

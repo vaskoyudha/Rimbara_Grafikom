@@ -23,7 +23,8 @@ namespace Rimbara.Editor
             if (canvas == null)
                 throw new InvalidOperationException("Open a scene that contains the UI - RIMBARA canvas.");
 
-            HudTheme.Apply(canvas, kit);
+            HudCardCatalog.Tag(canvas);
+            HudThemeBuilder.Apply(canvas, kit);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Debug.Log($"Fantastic theme applied to {scene.name}.");
@@ -67,6 +68,14 @@ namespace Rimbara.Editor
         {
             Rimbara.Mission.GameSaveSystem.Clear();
             Debug.Log("Cleared saved RIMBARA progress.");
+        }
+
+        [MenuItem("RIMBARA/UI/Preview Briefing Screen")]
+        public static void PreviewBriefingScreen()
+        {
+            if (!Application.isPlaying) return;
+            var flow = UnityEngine.Object.FindFirstObjectByType<Rimbara.Mission.GameFlow>();
+            if (flow != null) flow.ShowBriefing();
         }
     }
 }

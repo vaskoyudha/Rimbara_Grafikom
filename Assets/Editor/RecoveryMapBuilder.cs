@@ -42,7 +42,7 @@ namespace Rimbara.Editor
             wood = Material("Recovery timber", new Color(0.28f, 0.17f, 0.08f));
             soil = Material("Prepared planting soil", new Color(0.29f, 0.20f, 0.12f));
             moist = Material("Watered planting soil", new Color(0.14f, 0.17f, 0.08f));
-            Material ash = AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/DisasterMap/Charred timber.mat");
+            Material ash = AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/DisasterMap/CharredTimber.mat");
             Material dullWater = Material("Ash-affected recovery water", new Color(0.22f, 0.25f, 0.18f));
             Material cleanWater = Material("Cleaner recovery water", new Color(0.25f, 0.46f, 0.40f));
             Transform nursery = Group("01 - Nursery and forest ranger", root.transform);
@@ -267,7 +267,9 @@ namespace Rimbara.Editor
         private static GameObject Beacon(string text, Transform parent, float height)
         {
             GameObject go = Group("Recovery beacon - " + text, parent).gameObject;
-            TMP_Text label = EnvironmentFactory.WorldText(text, go.transform, Vector3.up * height, EnvironmentFactory.Amber, 1.6f, 4.5f); label.font = font; return go;
+            WorldMarkerFactory.Build(go, MarkerStyles.Resolve(text), height);
+            foreach (TMP_Text label in go.GetComponentsInChildren<TMP_Text>(true)) label.font = font;
+            return go;
         }
         private static void Inscription(string text, Transform surface, float width)
         {

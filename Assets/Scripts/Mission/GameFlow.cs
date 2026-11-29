@@ -1,12 +1,13 @@
 using System;
 using Rimbara.Player;
 using Rimbara.UI;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Rimbara.Mission
 {
-    public enum ScreenMode { Menu, ZoneSelect, Settings, Achievements, Briefing, Controls, Playing, Paused, Victory, Transition, Cinematic, Inventory }
+    public enum ScreenMode { Menu, NameEntry, ZoneSelect, Settings, Achievements, Briefing, Controls, Playing, Paused, Victory, Transition, Cinematic, Inventory }
 
     [DefaultExecutionOrder(-40)]
     public sealed class GameFlow : MonoBehaviour
@@ -17,6 +18,8 @@ namespace Rimbara.Mission
         [SerializeField] private VolunteerInput input;
         [SerializeField] private GameObject inventoryPanel;
         [SerializeField] private OpeningDirector opening;
+        private CinemachineBrain cameraBrain;
+        private DisasterAtmosphere atmosphere;
         private static ScreenMode nextLaunchMode = ScreenMode.Menu;
         private ScreenMode resumeMode = ScreenMode.Playing;
         private bool sessionStarted;
@@ -43,10 +46,21 @@ namespace Rimbara.Mission
 
         private void Start()
         {
+            EnsureHudActive();
             SubscribeChapters();
+            cameraBrain = FindFirstObjectByType<CinemachineBrain>();
+            atmosphere = missions != null && missions.DisasterChapter != null
+                ? missions.DisasterChapter.GetComponent<DisasterAtmosphere>()
+                : FindFirstObjectByType<DisasterAtmosphere>(FindObjectsInactive.Include);
             ScreenMode initial = nextLaunchMode;
             nextLaunchMode = ScreenMode.Menu;
             SetMode(initial);
+        }
+
+        private static void EnsureHudActive()
+        {
+            RimbaraHud hud = FindFirstObjectByType<RimbaraHud>(FindObjectsInactive.Include);
+            if (hud != null && !hud.gameObject.activeSelf) hud.gameObject.SetActive(true);
         }
 
         private void SubscribeChapters()
@@ -86,12 +100,37 @@ namespace Rimbara.Mission
                 else if (Mode == ScreenMode.Paused) Resume();
                 else if (Mode == ScreenMode.Briefing || Mode == ScreenMode.Controls
                     || Mode == ScreenMode.ZoneSelect || Mode == ScreenMode.Settings
-                    || Mode == ScreenMode.Achievements) ShowMenu();
+                    || Mode == ScreenMode.Achievements || Mode == ScreenMode.NameEntry) ShowMenu();
             }
         }
 
         public void ShowMenu() { SetMode(ScreenMode.Menu); }
         public void ShowZoneSelect() { SetMode(ScreenMode.ZoneSelect); }
+
+        /// <summary>
+        /// Starts a fresh run. The first new game asks for the volunteer's
+        /// name; later runs reuse the saved one.
+        /// </summary>
+        public void StartNewGame()
+        {
+            if (Mode != ScreenMode.Menu) return;
+            if (!DiagnosticMode && !PlayerProfile.HasName)
+            {
+                SetMode(ScreenMode.NameEntry);
+                return;
+            }
+            ShowZoneSelect();
+        }
+
+        /// <summary>Stores the chosen name and moves on to zone selection.</summary>
+        public bool ConfirmName(string value)
+        {
+            if (Mode != ScreenMode.NameEntry) return false;
+            if (!PlayerProfile.TrySave(value)) return false;
+            ShowZoneSelect();
+            return true;
+        }
+
         public void ShowSettings() { SetMode(ScreenMode.Settings); }
         public void ShowAchievements() { SetMode(ScreenMode.Achievements); }
         public void ShowBriefing() { SetMode(ScreenMode.Briefing); }
@@ -239,6 +278,21 @@ namespace Rimbara.Mission
             Cursor.visible = !playing || DiagnosticMode;
 
             ModeChanged?.Invoke(mode);
+
+            // Single authority for the Cinemachine brain. The menu backdrop and
+            // the opening cinematic move the camera directly, so the brain must
+            // be off while either owns the view; gameplay must get it back.
+            if (cameraBrain != null)
+            {
+                bool scripted = mode == ScreenMode.Cinematic || (opening != null && opening.IsOpening);
+                cameraBrain.enabled = !scripted && !MenuBackdropDirector.IsBackdropMode(mode);
+            }
+
+            // Gameplay uses a near-field Linear haze so the close third-person
+            // camera reads like the wide menu shot; the front-end keeps the
+            // authored exponential disaster baseline.
+            if (atmosphere != null)
+                atmosphere.ApplyGameplayFog(!MenuBackdropDirector.IsBackdropMode(mode));
 
             if (inventoryPanel != null)
             {

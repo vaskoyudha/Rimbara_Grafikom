@@ -29,7 +29,6 @@ namespace Rimbara.Editor
         private const string MapFolder = "Assets/Settings/DisasterMap";
         private static readonly List<Bounds> occupied = new List<Bounds>();
         private static readonly List<string> resources = new List<string>();
-        private static Material charcoal;
 
         public static GameObject FindEnvironment(Scene scene)
         {
@@ -62,7 +61,8 @@ namespace Rimbara.Editor
                     || root.name.StartsWith("RIMBARA_") || root.name == "Sun - static late morning" || root.name == "Atmosphere - static grading")
                     UnityEngine.Object.DestroyImmediate(root);
             EnsureFolder(MapFolder);
-            charcoal = CreateMaterial("Charred timber", new Color(0.075f, 0.065f, 0.055f));
+            CreateMaterial("CharredTimber", new Color(0.075f, 0.065f, 0.055f));
+            CharredMaterialBuilder.EnsureAssets();
             occupied.Clear(); resources.Clear();
             var environment = new GameObject(EnvironmentName);
             Transform village = Group("01 - Quiet emergency village", environment.transform);
@@ -86,48 +86,52 @@ namespace Rimbara.Editor
         private static void CreateTerrain(Transform parent)
         {
             const string path = MapFolder + "/DisasterTerrain.asset";
-            var data = new TerrainData { heightmapResolution = 129, size = new Vector3(120f, 8f, 120f) };
-            float[,] heights = new float[129, 129];
-            for (int z = 0; z < 129; z++)
-                for (int x = 0; x < 129; x++)
-                {
-                    float wx = -60f + x * 120f / 128f, wz = -55f + z * 120f / 128f;
-                    float edge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((Mathf.Max(Mathf.Abs(wx) / 50f, Mathf.Abs(wz - 5f) / 52f) - 0.65f) / 0.35f));
-                    if (Mathf.Abs(wx) < 8f && wz < 0f) edge = 0f;
-                    heights[z, x] = edge * (0.08f + Mathf.PerlinNoise(wx * 0.04f + 4f, wz * 0.04f + 2f) * 0.2f);
-                }
-            data.SetHeights(0, 0, heights);
-            // The kit supplies a palette atlas, not a repeating ground texture.
-            // Derive coherent soil/ash from its earth swatch instead of tiling
-            // the whole multicolour atlas across terrain.
-            Texture2D source = KitGroundTexture();
-            Texture2D texture = DerivedSoil(source, "Village-soil", false);
-            Texture2D burntTexture = DerivedSoil(source, "Burnt-soil", true);
-            var villageLayer = new TerrainLayer { diffuseTexture = texture, tileSize = new Vector2(8f, 8f),
-                diffuseRemapMin = Vector4.zero, diffuseRemapMax = Vector4.one };
-            var burntLayer = new TerrainLayer { diffuseTexture = burntTexture, tileSize = new Vector2(6f, 6f),
-                diffuseRemapMin = Vector4.zero, diffuseRemapMax = Vector4.one };
-            AssetDatabase.CreateAsset(villageLayer, MapFolder + "/VillageSoil.terrainlayer");
-            AssetDatabase.CreateAsset(burntLayer, MapFolder + "/BurntSoil.terrainlayer");
-            data.terrainLayers = new[] { villageLayer, burntLayer };
-            data.alphamapResolution = 128;
-            float[,,] map = new float[128, 128, 2];
-            for (int z = 0; z < 128; z++)
-                for (int x = 0; x < 128; x++)
-                {
-                    float worldZ = -55f + z * 120f / 127f;
-                    float burnt = Mathf.SmoothStep(0.15f, 1f, Mathf.Clamp01((worldZ + 12f) / 16f));
-                    map[z, x, 0] = 1f - burnt; map[z, x, 1] = burnt;
-                }
-            data.SetAlphamaps(0, 0, map);
-            AssetDatabase.CreateAsset(data, path);
+            TerrainData data = AssetDatabase.LoadAssetAtPath<TerrainData>(path);
+            if (data == null)
+            {
+                data = new TerrainData { heightmapResolution = 129, size = new Vector3(120f, 8f, 120f) };
+                data.SetHeights(0, 0, new float[129, 129]);
+                // The kit supplies a palette atlas, not a repeating ground texture.
+                // Derive coherent soil/ash from its earth swatch instead of tiling
+                // the whole multicolour atlas across terrain.
+                Texture2D source = KitGroundTexture();
+                Texture2D texture = DerivedSoil(source, "Village-soil", false);
+                Texture2D burntTexture = DerivedSoil(source, "Burnt-soil", true);
+                var villageLayer = new TerrainLayer { diffuseTexture = texture, tileSize = new Vector2(8f, 8f),
+                    diffuseRemapMin = Vector4.zero, diffuseRemapMax = Vector4.one };
+                var burntLayer = new TerrainLayer { diffuseTexture = burntTexture, tileSize = new Vector2(6f, 6f),
+                    diffuseRemapMin = Vector4.zero, diffuseRemapMax = Vector4.one };
+                GroundTextureUpgrader.ApplyMaps(villageLayer, MapFolder + "/Village-soil.png", 1f, 0.12f);
+                GroundTextureUpgrader.ApplyMaps(burntLayer, MapFolder + "/Burnt-soil.png", 1f, 0.05f);
+                AssetDatabase.CreateAsset(villageLayer, MapFolder + "/VillageSoil.terrainlayer");
+                AssetDatabase.CreateAsset(burntLayer, MapFolder + "/BurntSoil.terrainlayer");
+                data.terrainLayers = new[] { villageLayer, burntLayer };
+                data.alphamapResolution = 128;
+                float[,,] map = new float[128, 128, 2];
+                for (int z = 0; z < 128; z++)
+                    for (int x = 0; x < 128; x++)
+                    {
+                        float worldZ = -55f + z * 120f / 127f;
+                        float burnt = Mathf.SmoothStep(0.15f, 1f, Mathf.Clamp01((worldZ + 12f) / 16f));
+                        map[z, x, 0] = 1f - burnt; map[z, x, 1] = burnt;
+                    }
+                data.SetAlphamaps(0, 0, map);
+                AssetDatabase.CreateAsset(data, path);
+                resources.Add(AssetDatabase.GetAssetPath(source));
+            }
+
             GameObject ground = Terrain.CreateTerrainGameObject(data);
             ground.name = "RIMBARA authored terrain - ash and emergency village soil";
             ground.transform.SetParent(parent); ground.transform.position = new Vector3(-60f, 0f, -55f); ground.layer = 8;
             Terrain terrain = ground.GetComponent<Terrain>(); terrain.drawInstanced = true;
-            terrain.materialTemplate = new Material(Shader.Find("Universal Render Pipeline/Terrain/Lit"));
-            AssetDatabase.CreateAsset(terrain.materialTemplate, MapFolder + "/DisasterTerrain.mat");
-            resources.Add(AssetDatabase.GetAssetPath(source));
+            const string templatePath = MapFolder + "/DisasterTerrain.mat";
+            Material template = AssetDatabase.LoadAssetAtPath<Material>(templatePath);
+            if (template == null)
+            {
+                template = new Material(Shader.Find("Universal Render Pipeline/Terrain/Lit"));
+                AssetDatabase.CreateAsset(template, templatePath);
+            }
+            terrain.materialTemplate = template;
         }
 
         private static Texture2D DerivedSoil(Texture2D atlas, string name, bool burnt)
@@ -141,15 +145,11 @@ namespace Rimbara.Editor
             Color earth = readable.GetPixels().Where(c => c.r > c.g * 1.05f && c.g > c.b * 1.08f && c.r < 0.6f && c.r > 0.12f)
                 .OrderBy(c => Mathf.Abs(c.r - 0.28f)).First();
             RenderTexture.active = previous; RenderTexture.ReleaseTemporary(temporary); UnityEngine.Object.DestroyImmediate(readable);
-            var image = new Texture2D(128, 128, TextureFormat.RGBA32, false);
-            for (int z = 0; z < 128; z++) for (int x = 0; x < 128; x++)
-            {
-                float n = Mathf.PerlinNoise(x * 0.17f + 2f, z * 0.17f + 6f);
-                Color color = burnt ? Color.Lerp(new Color(0.065f, 0.06f, 0.05f), new Color(0.17f, 0.15f, 0.12f), n) : earth * Mathf.Lerp(0.8f, 1.2f, n);
-                color.a = 1f; image.SetPixel(x, z, color);
-            }
-            image.Apply(); string path = MapFolder + "/" + name + ".png"; File.WriteAllBytes(path, image.EncodeToPNG());
-            UnityEngine.Object.DestroyImmediate(image); AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            string path = MapFolder + "/" + name + ".png";
+            Color mean = burnt ? new Color(0.1175f, 0.105f, 0.085f) : earth;
+            GroundTextureUpgrader.GenerateSoilTexture(path, mean, burnt ? 0.045f : 0.09f,
+                burnt ? 0.05f : 0.12f, burnt ? 8f : 10f, burnt ? 23 : 11);
+            GroundTextureUpgrader.ConfigureSoilImporters(path);
             return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         }
 
@@ -159,8 +159,10 @@ namespace Rimbara.Editor
             Texture2D source = KitGroundTexture();
             var village = AssetDatabase.LoadAssetAtPath<TerrainLayer>(MapFolder + "/VillageSoil.terrainlayer");
             var burnt = AssetDatabase.LoadAssetAtPath<TerrainLayer>(MapFolder + "/BurntSoil.terrainlayer");
-            village.diffuseTexture = DerivedSoil(source, "Village-soil", false);
-            burnt.diffuseTexture = DerivedSoil(source, "Burnt-soil", true);
+            DerivedSoil(source, "Village-soil", false);
+            DerivedSoil(source, "Burnt-soil", true);
+            GroundTextureUpgrader.ApplyMaps(village, MapFolder + "/Village-soil.png", 1f, 0.12f);
+            GroundTextureUpgrader.ApplyMaps(burnt, MapFolder + "/Burnt-soil.png", 1f, 0.05f);
             village.diffuseRemapMax = burnt.diffuseRemapMax = Vector4.one;
             EditorUtility.SetDirty(village); EditorUtility.SetDirty(burnt); AssetDatabase.SaveAssets();
             EditorSceneManager.SaveScene(scene);
@@ -258,47 +260,10 @@ namespace Rimbara.Editor
 
         private static void BuildForest(Transform forest, Transform border)
         {
-            var random = new System.Random(167010);
-            string[] trees = { "Prefabs/Nature/Tree/EA03_Nature_Tree_01b_PRE.prefab", "Prefabs/Nature/Tree/EA03_Nature_Tree_02b_PRE.prefab", "Prefabs/Nature/Tree/EA03_Nature_Tree_03b_PRE.prefab" };
-            // Intentional clear corridors: central walking route, fire approaches,
-            // and cleanup patches. Scenery placement never blocks these reserves.
-            for (int i = 0; i < 62; i++)
-            {
-                float x = -37f + (float)random.NextDouble() * 74f, z = -2f + (float)random.NextDouble() * 52f;
-                if (Mathf.Abs(x) < 5.5f || NearObjective(x, z) || occupied.Any(b => b.Contains(new Vector3(x, b.center.y, z)))) continue;
-                GameObject tree = Place(trees[i % trees.Length], forest, "Scorched standing tree " + i, new Vector3(x, 0f, z), i * 137.5f, 4f + i % 4, true);
-                Tint(tree, charcoal);
-            }
-            for (int i = 0; i < 14; i++)
-            {
-                float x = i % 2 == 0 ? -24f - i % 5 : 23f + i % 6;
-                float z = 2f + i * 3f;
-                GameObject fallen = Place(trees[i % trees.Length], forest, "Fallen charred tree " + i,
-                    new Vector3(x, 0.15f, z), 40f + i * 31f, 5f, false);
-                fallen.transform.rotation *= Quaternion.Euler(0f, 0f, 82f);
-                Tint(fallen, charcoal);
-                GroundFallenTree(fallen);
-                AddTrunkCollider(fallen);
-            }
-            for (int i = 0; i < 18; i++)
-            {
-                float x = i % 2 == 0 ? -33f : 32f, z = -4f + i * 2.6f;
-                GameObject brush = Place("Prefabs/Prop/Carpentry/EA03_Prop_Brushwood_03a_PRE.prefab", forest, "Burnt branches " + i,
-                    new Vector3(x, 0f, z), i * 73f, 2f, false);
-                Tint(brush, charcoal);
-            }
-            for (int i = 0; i < 24; i++)
-            {
-                float angle = i * Mathf.PI * 2f / 24f;
-                Vector3 pos = new Vector3(Mathf.Cos(angle) * 48f, 0f, 12f + Mathf.Sin(angle) * 44f);
-                if (Mathf.Abs(pos.x) < 6f && pos.z < 0f) continue;
-                GameObject tree = Place(trees[i % trees.Length], border, "Damaged forest edge " + i, pos, i * 67f, 7f, true);
-                Tint(tree, i % 4 == 0 ? CreateMaterial("Smoke-dulled foliage", new Color(0.14f, 0.16f, 0.1f)) : charcoal);
-            }
-            // Kit rocks/planks are resources, not its showcase cliff composition.
-            for (int i = 0; i < 10; i++)
-                Place("Prefabs/Environment/Rock/EA03_EnvRock_01a_PRE.prefab", border, "Forest boundary rock " + i,
-                    new Vector3(i % 2 == 0 ? -43f : 43f, 0f, -28f + i * 8f), i * 37f, 4f, true);
+            var layout = AssetDatabase.LoadAssetAtPath<BurntForestLayout>(MapFolder + "/BurntForestLayout.asset");
+            if (layout == null)
+                throw new InvalidOperationException("Missing hand-authored layout at " + MapFolder + "/BurntForestLayout.asset.");
+            BurntForestLayoutApplier.Apply(layout, forest);
         }
 
         private static bool NearObjective(float x, float z)

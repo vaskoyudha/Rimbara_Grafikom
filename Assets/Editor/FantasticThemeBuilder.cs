@@ -49,17 +49,21 @@ namespace Rimbara.Editor
             Sprite externalDivider = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Dividers/ElegantDivider_Ornate.png");
             kit.Divider = externalDivider != null ? externalDivider : FindSprite(root, "Divider_Gold");
             kit.Ribbon = FindSprite(root, "Ornament_Horizontal");
+            kit.CardSurface = FindSprite(root, "Tile_Wood") ?? kit.Window;
 
-            kit.ButtonPrimaryNormal = FindSprite(root, "Button_Crimson_Gilded") ?? FindSprite(root, "Button_Crimson");
-            kit.ButtonPrimaryHover = FindSprite(root, "Button_Crimson_Gilded") ?? kit.ButtonPrimaryNormal;
-            kit.ButtonPrimaryPressed = FindSprite(root, "Button_Crimson") ?? kit.ButtonPrimaryNormal;
+            // Olive reads as growth/restoration and sits better on the wood frame
+            // than the old crimson plate. Keep the gilded variant as the resting
+            // plate so the gold border stays visible; hover/press use scale feedback.
+            kit.ButtonPrimaryNormal = FindSprite(root, "Button_Olive_Gilded") ?? FindSprite(root, "Button_Olive");
+            kit.ButtonPrimaryHover = FindSprite(root, "Button_Olive_Gilded") ?? kit.ButtonPrimaryNormal;
+            kit.ButtonPrimaryPressed = FindSprite(root, "Button_Olive") ?? kit.ButtonPrimaryNormal;
             kit.ButtonPrimaryDisabled = FindSprite(root, "Button_Wood_Dark") ?? kit.ButtonPrimaryNormal;
-            kit.ButtonSecondaryNormal = FindSprite(root, "Button_Wood") ?? kit.ButtonPrimaryNormal;
+            kit.ButtonSecondaryNormal = FindSprite(root, "Button_Leather") ?? FindSprite(root, "Button_Wood");
             kit.ButtonSecondaryHover = FindSprite(root, "Button_Leather") ?? kit.ButtonSecondaryNormal;
             kit.ButtonSecondaryPressed = FindSprite(root, "Button_Wood_Dark") ?? kit.ButtonSecondaryNormal;
-            kit.ButtonSecondaryDisabled = FindSprite(root, "Button_Leather") ?? kit.ButtonSecondaryNormal;
-            kit.ButtonAccentNormal = FindSprite(root, "Button_Olive_Gilded") ?? kit.ButtonPrimaryNormal;
-            kit.ButtonAccentPressed = FindSprite(root, "Button_Olive") ?? kit.ButtonAccentNormal;
+            kit.ButtonSecondaryDisabled = FindSprite(root, "Button_Wood_Dark") ?? kit.ButtonSecondaryNormal;
+            kit.ButtonAccentNormal = FindSprite(root, "Button_Crimson_Gilded") ?? kit.ButtonPrimaryNormal;
+            kit.ButtonAccentPressed = FindSprite(root, "Button_Crimson") ?? kit.ButtonAccentNormal;
             kit.ButtonTertiaryNormal = FindSprite(root, "Slot_Emerald") ?? kit.SlotSelected;
             kit.ButtonTertiaryHover = FindSprite(root, "Slot_Emerald_Glow") ?? kit.ButtonTertiaryNormal;
 
@@ -82,6 +86,7 @@ namespace Rimbara.Editor
             kit.InputField = FindSprite(root, "Tile_Parchment");
 
             kit.SlotEmpty = FindSprite(root, "Slot_Bone");
+            kit.SlotFramed = FindSprite(root, "Slot_Bone_Framed") ?? kit.SlotEmpty;
             kit.SlotSelected = FindSprite(root, "Slot_Emerald_Glow");
             kit.SlotLocked = FindSprite(root, "Slot_Obsidian_Deep");
 
@@ -96,6 +101,9 @@ namespace Rimbara.Editor
             kit.IconSeedling = LoadIcon("Icon_Seedling");
             kit.IconZone = LoadIcon("Icon_Zone");
             kit.IconTree = LoadIcon("Icon_Tree");
+            kit.IconHand = LoadIcon("Icon_Hand");
+            kit.IconWater = LoadIcon("Icon_Water");
+            kit.VolunteerPortrait = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/VolunteerPortrait.png");
 
             kit.WorldMap = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.MapPath);
             kit.RadarBezel = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.BezelPath);

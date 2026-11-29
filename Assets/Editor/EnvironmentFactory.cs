@@ -181,16 +181,12 @@ namespace Rimbara.Editor
             TerrainLayer existing = AssetDatabase.LoadAssetAtPath<TerrainLayer>(path);
             if (existing != null) return existing;
             string texturePath = AssetCatalog.Art + "/Textures/" + name + ".png";
-            Texture2D texture = AssetCatalog.EnsureTexture(texturePath, (x, y) =>
-            {
-                float grain = Mathf.PerlinNoise(x * 0.2f + 2.6f, y * 0.2f + 8.4f) * 0.18f - 0.09f;
-                return new Color(color.r + grain, color.g + grain, color.b + grain, 1f);
-            });
-            var importer = (TextureImporter)AssetImporter.GetAtPath(texturePath);
-            importer.wrapMode = TextureWrapMode.Repeat;
-            importer.mipmapEnabled = true;
-            importer.SaveAndReimport();
-            var layer = new TerrainLayer { diffuseTexture = texture, tileSize = new Vector2(5f, 5f), smoothness = 0f };
+            float smoothness = name == "NewGrowth" ? 0.10f : name == "BurntEarth" ? 0.05f : 0.06f;
+            GroundTextureUpgrader.GenerateSoilTexture(texturePath, color, 0.09f, smoothness, 10f, 17 + name.Length);
+            GroundTextureUpgrader.ConfigureSoilImporters(texturePath);
+            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            var layer = new TerrainLayer { diffuseTexture = texture, tileSize = new Vector2(5f, 5f), smoothness = smoothness };
+            GroundTextureUpgrader.ApplyMaps(layer, texturePath, 1f, smoothness);
             AssetDatabase.CreateAsset(layer, path);
             return layer;
         }
@@ -242,12 +238,7 @@ namespace Rimbara.Editor
         {
             var root = new GameObject("Beacon - " + label);
             root.transform.SetParent(parent, false);
-            Material glow = AssetCatalog.Material(color == Amber ? "Amber marker" : "Green marker", color, true);
-            GameObject diamond = Shape(PrimitiveType.Cube, "Floating diamond", root.transform, new Vector3(0f, height, 0f), Vector3.one * 0.25f, glow, false, 2);
-            diamond.transform.localRotation = Quaternion.Euler(35f, 45f, 45f);
-            diamond.AddComponent<BeaconPulse>();
-            WorldText(label, root.transform, new Vector3(0f, height + 0.45f, 0f), color, 2.6f, 7f);
-            return root;
+            return WorldMarkerFactory.Build(root, MarkerStyles.Resolve(label), height);
         }
 
         public static TMP_Text WorldText(string text, Transform parent, Vector3 position, Color color, float size, float width)
@@ -313,7 +304,7 @@ namespace Rimbara.Editor
             GameObject stump = AssetCatalog.NaturePrefab("stump_roundDetailed", 0.75f);
             Vector2[] stumps = { new Vector2(-13f, -21f), new Vector2(13f, -18f), new Vector2(-18f, -3f), new Vector2(21f, 1f), new Vector2(-24f, 18f), new Vector2(20f, 32f), new Vector2(-21f, 38f) };
             foreach (Vector2 point in stumps) Instance(stump, root, Ground(point.x, point.y), point.x * 13f).isStatic = true;
-            Material burnt = AssetCatalog.Material("Charred bark", new Color(0.15f, 0.14f, 0.105f));
+            Material burnt = AssetCatalog.Material("CharredBark", new Color(0.15f, 0.14f, 0.105f));
             for (int i = 0; i < 11; i++)
             {
                 Vector3 position = Ground((i % 2 == 0 ? -1f : 1f) * (19f + (i % 3) * 4f), 40f + i * 3.1f);

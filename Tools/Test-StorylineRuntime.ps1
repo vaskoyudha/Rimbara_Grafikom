@@ -1,5 +1,5 @@
 param(
-    [string]$Executable = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Builds\Storyline-Windows\RIMBARA-FromAshes.exe'),
+    [string]$Executable = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Builds\Smoke-Storyline\RIMBARA-FromAshes-smoke.exe'),
     [int]$TimeoutSeconds = 600,
     [switch]$SkipEnding
 )

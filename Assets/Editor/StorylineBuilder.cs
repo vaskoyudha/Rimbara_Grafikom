@@ -46,7 +46,7 @@ namespace Rimbara.Editor
             foreach (Terrain terrain in UnityEngine.Object.FindObjectsByType<Terrain>(FindObjectsSortMode.None)) terrain.gameObject.layer = 8;
 
             var root = new GameObject("Storyline - Disaster chapter (editable)");
-            Material wood = MaterialAsset("Assets/Art/Materials/Charred bark.mat");
+            Material wood = MaterialAsset("Assets/Art/Materials/CharredBark.mat");
             Material ground = MaterialAsset("Assets/Art/Materials/Planting soil.mat", "Assets/Art/Materials/Dry earth.mat");
             var coordinator = new GameObject("Mission coordinator - emergency post");
             coordinator.transform.SetParent(root.transform);
@@ -185,7 +185,7 @@ namespace Rimbara.Editor
             UiKit kit = AssetDatabase.LoadAssetAtPath<UiKit>(FantasticThemeBuilder.AssetPath);
             if (kit != null)
             {
-                HudTheme.ApplyPanel(background, kit, HudSurface.Window);
+                HudThemeBuilder.ApplyPanel(background, kit, HudSurface.Window);
                 background.raycastTarget = true;
             }
             text = new GameObject("Dialogue text", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TMP_Text>();
@@ -198,7 +198,7 @@ namespace Rimbara.Editor
             if (kit != null)
             {
                 Image nextImage = next.GetComponent<Image>();
-                if (nextImage != null) HudTheme.ApplyButton(next, nextImage, kit, true);
+                if (nextImage != null) HudThemeBuilder.ApplyButton(next, nextImage, kit, true);
             }
             RectTransform button = next.GetComponent<RectTransform>(); button.anchorMin = button.anchorMax = new Vector2(1f, 0f);
             button.pivot = new Vector2(0.5f, 0.5f); button.anchoredPosition = new Vector2(-152f, 52f); button.sizeDelta = new Vector2(240f, 56f);

@@ -1,0 +1,250 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 788a9ffadd299940b8a6c00a6bc5c81b, type: 3}
+  m_Name: UiTextCatalog
+  m_EditorClassIdentifier: Rimbara::Rimbara.UI.UiTextCatalog
+  entries:
+  - Key: Menu eyebrow
+    Value: ARUNIKA  <sprite name="diamond" tint=1>  PROGRAM RELAWAN PEMULIHAN HUTAN
+  - Key: RIMBARA title
+    Value: RIMBARA
+  - Key: Game subtitle
+    Value: DARI ABU MENUJU KEHIDUPAN
+  - Key: Menu story
+    Value: "\u201CKetika kebakaran besar menghabiskan Hutan Arunika, seorang pemuda
+      datang ke desa yang tinggal abu\u2014bukan sebagai tentara, melainkan sebagai
+      relawan terakhir.\nIa memadamkan bara yang masih menyala, menanam bibit asli
+      di tanah yang hangus, membersihkan sungai yang tersumbat, dan mengembalikan
+      tempat berlindung bagi satwa. Lima bab perjalanan, satu janji: bahwa dari abu,
+      kehidupan bisa tumbuh lagi.\u201D"
+  - Key: Menu scope
+    Value: 5 BAB  <sprite name="diamond" tint=1>  3 ZONA  <sprite name="diamond"
+      tint=1>  TANPA BATAS WAKTU
+  - Key: Menu footer
+    Value: 'Setiap Pohon Menyimpan Cerita.
+
+      RIMBARA  <sprite name="diamond"
+      tint=1>  VERSI TIGA ZONA'
+  - Key: Start restoration label
+    Value: MULAI PEMULIHAN
+  - Key: Name entry eyebrow
+    Value: IDENTITAS RELAWAN
+  - Key: Name entry title
+    Value: SIAPA NAMAMU?
+  - Key: Name entry description
+    Value: Tulis nama relawan yang akan bertugas di Arunika. Nama ini tampil di kartu
+      relawan.
+  - Key: Name entry placeholder
+    Value: Tulis namamu...
+  - Key: Name entry confirm label
+    Value: LANJUTKAN
+  - Key: Name entry back label
+    Value: KEMBALI
+  - Key: Continue button label
+    Value: LANJUTKAN
+  - Key: Controls button label
+    Value: CARA BERMAIN
+  - Key: Menu quit label
+    Value: KELUAR
+  - Key: Settings button label
+    Value: PENGATURAN
+  - Key: Achievements button label
+    Value: PENCAPAIAN
+  - Key: Achievements eyebrow
+    Value: REKAM JEJAK RELAWAN
+  - Key: Achievements title
+    Value: PENCAPAIAN & LENCANA
+  - Key: Achievements back label
+    Value: KEMBALI
+  - Key: Badge unlocked label
+    Value: TERBUKA
+  - Key: Badge locked label
+    Value: TERKUNCI
+  - Key: Zone select eyebrow
+    Value: PILIH ZONA OPERASI
+  - Key: Zone select title
+    Value: ZONA PEMULIHAN
+  - Key: Zone A name
+    Value: HUTAN TERDAMPAK
+  - Key: Zone A desc
+    Value: Zona awal. Periksa kerusakan dan kumpulkan bibit untuk memulai pemulihan.
+  - Key: Zone B name
+    Value: PEMULIHAN
+  - Key: Zone B desc
+    Value: Tanam bibit dan pulihkan ekosistem hutan yang rusak.
+  - Key: Zone C name
+    Value: TITIK API
+  - Key: Zone C desc
+    Value: Padamkan sisa api dan selamatkan area terakhir yang terdampak.
+  - Key: Zone locked label
+    Value: TERKUNCI
+  - Key: Zone progress label
+    Value: PROGRES
+  - Key: Zone select back label
+    Value: KEMBALI
+  - Key: Zone begin label
+    Value: MASUK ZONA
+  - Key: Settings eyebrow
+    Value: PENGATURAN  <sprite name="diamond" tint=1>  PERMAINAN
+  - Key: Settings title
+    Value: PENGATURAN
+  - Key: Settings volume label
+    Value: VOLUME UTAMA
+  - Key: Settings ambience label
+    Value: VOLUME AMBIENS
+  - Key: Settings quality label
+    Value: KUALITAS GRAFIS
+  - Key: Settings quality low
+    Value: RENDAH
+  - Key: Settings quality med
+    Value: SEDANG
+  - Key: Settings quality high
+    Value: TINGGI
+  - Key: Settings controls header
+    Value: KONTROL
+  - Key: Settings back label
+    Value: KEMBALI
+  - Key: Briefing title
+    Value: HARI PERTAMAMU
+  - Key: Briefing story
+    Value: Api sudah lewat, tetapi hutan belum pulih. Dari posko ini, ikuti penanda
+      amber untuk memeriksa kerusakan. Lalu bawa bibit asli kembali ke lahan tanam
+      dan padamkan sisa api.
+  - Key: Briefing steps
+    Value: '01  KEDATANGAN  /  Periksa hutan
+
+      02  TANAM MASA DEPAN  /  Kumpulkan
+      dan tanam bibit
+
+      03  PADAMKAN API  /  Bidik dan tahan klik kiri
+
+      04 
+      KEMBALIKAN KEHIDUPAN  /  Bersihkan sungai dan habitat
+
+      05  JANJI UNTUK
+      HUTAN  /  Bibit terakhir dan titik pandang'
+  - Key: Briefing targets
+    Value: 5 BIBIT ASLI  <sprite name="diamond" tint=1>  5 POHON  <sprite name="diamond"
+      tint=1>  10 TITIK API
+  - Key: Enter Arunika label
+    Value: MASUK KE ARUNIKA
+  - Key: Briefing back label
+    Value: KEMBALI
+  - Key: Help eyebrow
+    Value: PANDUAN LAPANGAN
+  - Key: Help title
+    Value: CARA BERMAIN
+  - Key: Control list
+    Value: 'WASD  Bergerak
+
+      MOUSE  Putar kamera
+
+      SHIFT  Berlari
+
+      SPASI 
+      Melompat
+
+      E  Bicara, ambil, gali, tanam, bersihkan
+
+      KLIK KIRI 
+      Tahan untuk menyiram api atau bibit
+
+      ESC  Jeda atau tutup dialog'
+  - Key: Help tip
+    Value: Ikuti penanda amber dan peta. Dekati objek untuk berinteraksi. Bidik api
+      atau bibit sebelum menyiram; penghalang bisa menahan air.
+  - Key: Help back label
+    Value: KEMBALI KE MENU
+  - Key: Controls text
+    Value: WASD gerak  /  SHIFT lari  /  SPASI lompat  /  E interaksi  /  KLIK KIRI
+      air  /  ESC jeda
+  - Key: Map title
+    Value: ARUNIKA  <sprite name="diamond" tint=1>  PETA
+  - Key: Pause eyebrow
+    Value: MENU
+  - Key: Pause title
+    Value: PERMAINAN DIJEDA
+  - Key: Pause description
+    Value: Progresmu aman. Lanjutkan saat kamu siap.
+  - Key: Volume label
+    Value: VOLUME UTAMA
+  - Key: Ambience label
+    Value: VOLUME AMBIENS
+  - Key: Pause settings header
+    Value: PENGATURAN
+  - Key: Sensitivity label
+    Value: SENSITIVITAS KAMERA
+  - Key: Resume mission label
+    Value: LANJUTKAN MISI
+  - Key: Pause return menu label
+    Value: KEMBALI KE MENU
+  - Key: Pause quit label
+    Value: KELUAR
+  - Key: Volunteer name
+    Value: RELAWAN ARUNIKA
+  - Key: Volunteer role
+    Value: PEMULIH HUTAN
+  - Key: Quick slots label
+    Value: PERLENGKAPAN
+  - Key: Quick slot 0 label
+    Value: TANGAN
+  - Key: Quick slot 1 label
+    Value: PEMADAM AIR
+  - Key: Quick slot 2 label
+    Value: BIBIT
+  - Key: Victory eyebrow
+    Value: ZONA BENCANA  <sprite name="diamond" tint=1>  BAB SELESAI
+  - Key: Victory title
+    Value: AWAL YANG BERSIH
+  - Key: Victory story
+    Value: 'Api telah padam. Lahan telah dibersihkan.
+
+      Bencana berhasil diatasi.
+      Perjalanan pemulihan dimulai.'
+  - Key: Play again label
+    Value: MAIN LAGI
+  - Key: Victory return menu label
+    Value: MENU
+  - Key: Victory quit label
+    Value: KELUAR
+  - Key: Dialogue next label
+    Value: BERIKUTNYA
+  - Key: Mission number
+    Value: PROLOG  <sprite name="diamond" tint=1>  POSKO DARURAT
+  - Key: Mission title
+    Value: KEDATANGAN
+  - Key: Mission description
+    Value: Datangi posko darurat. Tekan E untuk berbicara dengan koordinator.
+  - Key: Seedling counter
+    Value: PERLENGKAPAN   BELUM DIAMBIL
+  - Key: Tree counter
+    Value: PUING DIBERSIHKAN   0 / 4
+  - Key: Fire counter
+    Value: API PADAM   0 / 10
+  - Key: Restoration percent
+    Value: 0% BAB BENCANA
+  - Key: Waypoint instruction
+    Value: POSKO DARURAT
+  - Key: Interaction text
+    Value: '[E]  Berinteraksi'
+  - Key: Feedback text
+    Value: 
+  - Key: Mission results
+    Value: Zona Hutan Pulih masih dalam pengembangan.
+  - Key: Dialogue text
+    Value: KOORDINATOR MISI
+  - Key: Ending subtitle
+    Value: 
+  - Key: Skip cinematic label
+    Value: LEWATI SINEMATIK
+  - Key: Skip opening cinematic label
+    Value: LEWATI SINEMATIK

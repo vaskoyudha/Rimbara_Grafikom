@@ -1,0 +1,9 @@
+Fire Extinguishing Nozzle
+Author: Lite (Sketchfab @L1kePotato)
+Source: https://sketchfab.com/3d-models/fire-extinguishing-nozzle-a651174308754528aaf2194c8e6f2616
+Licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/
+
+Used in RIMBARA as the volunteer's water-jet firefighting nozzle.
+Modifications: imported the original FBX, downscaled the base-colour texture
+from 2048 px to 1024 px, and assigned a URP/Lit material in Unity.

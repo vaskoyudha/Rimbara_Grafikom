@@ -1,0 +1,24 @@
+# File produced by Open Asset Import Library (http://www.assimp.sf.net)
+# (assimp v6.0.0)
+
+newmtl ash
+Kd 0.600000024 0.579999983 0.550000012
+Ke 0 0 0
+d 1
+illum 1
+map_Kd *0
+
+newmtl basalt
+Kd 0.219999999 0.219999999 0.234999999
+Ke 0 0 0
+d 1
+Ns 6.39999723
+illum 2
+map_Kd *0
+
+newmtl $Material_2
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+

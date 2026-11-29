@@ -51,6 +51,7 @@ namespace Rimbara.UI
         private GameObject waypointRoot;
         private GameObject crosshairH;
         private GameObject crosshairV;
+        private GameObject equipmentCard;
         private readonly Button[] choiceButtons = new Button[2];
         private readonly TMP_Text[] choiceLabels = new TMP_Text[2];
         private RectTransform dialogueDivider;
@@ -73,7 +74,7 @@ namespace Rimbara.UI
         private Quaternion camStartRot;
         private Quaternion camTargetRot;
         private float stageBlend;
-        private GtaRadarController radar;
+        private MapController radar;
         [SerializeField] private Vector2 mapCenter = new Vector2(0f, 22f);
         [SerializeField] private Vector2 mapHalfSize = new Vector2(60f, 65f);
         public void ConfigureMap(Vector2 center, Vector2 halfSize) { mapCenter = center; mapHalfSize = halfSize; }
@@ -116,30 +117,26 @@ namespace Rimbara.UI
             dialogueSurface.transition = Selectable.Transition.None;
             dialogueSurface.targetGraphic = dialoguePanel.GetComponent<Image>();
             dialogueSurface.onClick.AddListener(OnDialogueSurfaceClicked);
-            Transform portrait = dialoguePanel.transform.Find("Dialogue portrait frame");
-            if (portrait != null) portraitFrame = portrait.gameObject;
-            Transform div = dialoguePanel.transform.Find("Dialogue divider");
-            if (div != null) dialogueDivider = div as RectTransform;
+            if (view != null)
+            {
+                if (view.DialoguePortraitFrame != null) portraitFrame = view.DialoguePortraitFrame.gameObject;
+                dialogueDivider = view.DialogueDivider;
+            }
             InitializeChoiceButtons();
             if (view != null && view.Waypoint != null && view.Waypoint.transform.parent != null)
             {
                 waypointRoot = view.Waypoint.transform.parent.gameObject;
                 HudTheme.ApplyReadableShadow(view.Waypoint, 0.25f);
                 waypointArrow = view.Waypoint.transform.parent.GetComponentInChildren<WaypointArrow3D>(true);
-                Transform dist = view.Waypoint.transform.parent.Find("Waypoint distance");
-                if (dist != null)
-                {
-                    waypointDistance = dist.GetComponent<TMP_Text>();
-                    HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
-                }
+                waypointDistance = view.WaypointDistance;
+                if (waypointDistance != null) HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
             }
             if (view != null && view.Gameplay != null)
             {
-                Transform ch = view.Gameplay.transform.Find("Crosshair horizontal");
-                Transform cv = view.Gameplay.transform.Find("Crosshair vertical");
-                if (ch != null) crosshairH = ch.gameObject;
-                if (cv != null) crosshairV = cv.gameObject;
-                radar = view.Gameplay.GetComponentInChildren<GtaRadarController>(true);
+                if (view.CrosshairHorizontal != null) crosshairH = view.CrosshairHorizontal.gameObject;
+                if (view.CrosshairVertical != null) crosshairV = view.CrosshairVertical.gameObject;
+                if (view.EquipmentCard != null) equipmentCard = view.EquipmentCard.gameObject;
+                radar = view.Gameplay.GetComponentInChildren<MapController>(true);
             }
         }
 
@@ -153,18 +150,18 @@ namespace Rimbara.UI
                 else { view.Pause.SetActive(false); UpdateDialogue(); }
             }
             if (flow.Mode != ScreenMode.Playing && flow.Mode != ScreenMode.Paused) return;
-            bool useGtaRadar = radar != null && radar.HasWorldMap;
-            if (!useGtaRadar) view.PlayerDot.anchoredPosition = MapPosition(rig.transform.position);
+            bool useMap = radar != null && radar.HasWorldMap;
+            if (!useMap) view.PlayerDot.anchoredPosition = MapPosition(rig.transform.position);
             bool recovering = recovery != null && recovery.Active;
             Transform target = recovering ? recovery.Destination(rig.transform.position) : chapter.Destination(rig.transform.position);
-            if (!useGtaRadar) view.TargetDot.gameObject.SetActive(target != null);
+            if (!useMap) view.TargetDot.gameObject.SetActive(target != null);
             string destination = target == null ? (recovering ? recovery.Title : chapter.Title)
                 : (recovering ? recovery.DestinationLabel(target) : chapter.DestinationLabel(target));
             view.Waypoint.text = destination.ToUpperInvariant();
             if (waypointDistance != null)
                 waypointDistance.text = target == null ? string.Empty
                     : Vector3.Distance(rig.transform.position, target.position).ToString("0") + " M";
-            if (target != null && !useGtaRadar)
+            if (target != null && !useMap)
                 view.TargetDot.anchoredPosition = MapPosition(target.position);
             if (restored != null && restored.Active)
             {
@@ -172,7 +169,7 @@ namespace Rimbara.UI
                 view.Waypoint.text = restored.DestinationLabel.ToUpperInvariant();
                 if (waypointDistance != null)
                     waypointDistance.text = Vector3.Distance(rig.transform.position, target.position).ToString("0") + " M";
-                if (!useGtaRadar) view.TargetDot.anchoredPosition = MapPosition(target.position);
+                if (!useMap) view.TargetDot.anchoredPosition = MapPosition(target.position);
             }
             if (waypointArrow != null)
                 waypointArrow.UpdateDirection(rig.transform.position, rig.ViewCamera != null ? rig.ViewCamera.transform : null, target);
@@ -408,6 +405,7 @@ namespace Rimbara.UI
             if (waypointRoot != null) waypointRoot.SetActive(false);
             if (crosshairH != null) crosshairH.SetActive(false);
             if (crosshairV != null) crosshairV.SetActive(false);
+            if (equipmentCard != null) equipmentCard.SetActive(false);
             dialoguePanel.SetActive(true);
         }
 
@@ -417,6 +415,7 @@ namespace Rimbara.UI
             if (waypointRoot != null) waypointRoot.SetActive(true);
             if (crosshairH != null) crosshairH.SetActive(true);
             if (crosshairV != null) crosshairV.SetActive(true);
+            if (equipmentCard != null) equipmentCard.SetActive(true);
             reactionOverride = null;
             optionGroups = null;
             SetChoiceButtonsActive(false);
@@ -502,8 +501,12 @@ namespace Rimbara.UI
             for (int i = 0; i < 2; i++)
             {
                 int index = i;
-                Transform existing = dialoguePanel.transform.Find("Dialogue choice " + i);
-                GameObject go = existing != null ? existing.gameObject : Instantiate(dialogueNext.gameObject, dialoguePanel.transform);
+                Button wired = view != null && view.DialogueChoices != null && i < view.DialogueChoices.Length
+                    ? view.DialogueChoices[i]
+                    : null;
+                GameObject go = wired != null
+                    ? wired.gameObject
+                    : Instantiate(dialogueNext.gameObject, dialoguePanel.transform);
                 go.name = "Dialogue choice " + i;
                 var btn = go.GetComponent<Button>();
                 btn.onClick = new Button.ButtonClickedEvent();

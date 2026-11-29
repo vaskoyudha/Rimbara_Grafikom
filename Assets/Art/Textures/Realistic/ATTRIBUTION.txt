@@ -1,0 +1,16 @@
+Realistic village surface textures
+==================================
+
+These PBR textures are applied to the Slavic village kit through
+Assets/Art/Shaders/VillageSurface.shader (world-space triplanar, so the kit's
+tangentless meshes still get proper normal/roughness detail).
+
+Source: ambientCG (https://ambientcg.com) — all CC0 1.0 (public domain).
+
+  Wood/    Planks037A  (wooden roof planks, timber beams)
+  Plaster/ Plaster001  (white plaster wall infill)
+  Stone/   Rock051     (stone foundations)
+
+Files copied: *_Color.jpg (sRGB), *_NormalGL.jpg (normal map), *_Roughness.jpg (linear).
+
+CC0 requires no attribution, this note is kept for provenance.

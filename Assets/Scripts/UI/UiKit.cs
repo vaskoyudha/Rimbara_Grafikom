@@ -33,6 +33,7 @@ namespace Rimbara.UI
         public Sprite RowInset;
         public Sprite Divider;
         public Sprite Ribbon;
+        public Sprite CardSurface;
 
         [Header("Radar Map")]
         public Sprite WorldMap;
@@ -83,8 +84,12 @@ namespace Rimbara.UI
         public Sprite Dropdown;
         public Sprite InputField;
 
+        [Header("Portraits")]
+        public Sprite VolunteerPortrait;
+
         [Header("Slots")]
         public Sprite SlotEmpty;
+        public Sprite SlotFramed;
         public Sprite SlotSelected;
         public Sprite SlotLocked;
 
@@ -99,6 +104,8 @@ namespace Rimbara.UI
         public Sprite IconSeedling;
         public Sprite IconZone;
         public Sprite IconTree;
+        public Sprite IconHand;
+        public Sprite IconWater;
 
         public bool IsComplete => MissingRoles().Count == 0;
 

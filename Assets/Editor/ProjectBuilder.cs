@@ -198,6 +198,8 @@ namespace Rimbara.Editor
                 Path.Combine(licences, "Unity-Companion-License.txt"), true);
             File.Copy(Path.Combine(Root, "Assets", "Art", "Environment", "KenneyNature", "License.txt"),
                 Path.Combine(licences, "Kenney-Nature-CC0.txt"), true);
+            File.Copy(Path.Combine(Root, "Assets", "RIMBARA", "Licenses", "FireHoseNozzle_Sketchfab_CC-BY.txt"),
+                Path.Combine(licences, "FireHoseNozzle_Sketchfab_CC-BY.txt"), true);
             string fonts = Path.Combine(Root, "Assets", "TextMesh Pro", "Fonts");
             if (Directory.Exists(fonts))
                 foreach (string fontNotice in Directory.GetFiles(fonts, "*.txt"))
@@ -331,6 +333,11 @@ namespace Rimbara.Editor
                 Enabled = true, CollisionFilter = 1 << 8, IgnoreTag = "Player", CameraRadius = 0.18f,
                 DampingIntoCollision = 0f, DampingFromCollision = 0.45f
             };
+            CinemachineThirdPersonAim aim = gameplay.gameObject.AddComponent<CinemachineThirdPersonAim>();
+            aim.AimCollisionFilter = (1 << 8) | (1 << 11);
+            aim.IgnoreTag = "Player";
+            aim.AimDistance = 100f;
+            aim.NoiseCancellation = false;
             overview = new GameObject("Cinemachine - Arunika overview").AddComponent<CinemachineCamera>();
             overview.transform.position = new Vector3(29f, 23f, -9f);
             overview.transform.rotation = Quaternion.LookRotation(new Vector3(0f, 1f, 24f) - overview.transform.position);
@@ -442,7 +449,7 @@ namespace Rimbara.Editor
             EnvironmentFactory.Beacon("REMAINING FIRE", root, EnvironmentFactory.Amber, 2.7f);
             FirePoint fire = root.gameObject.AddComponent<FirePoint>();
             fire.Configure("fire-template", 0, null, null, new[] { flame, smoke }, glow, steam);
-            AudioSource source = AudioSource(root.gameObject, AudioFactory.Clip("FireCrackle"), true, 0.45f, true);
+            AudioSource source = AudioSource(root.gameObject, AudioFactory.FireLoop(), true, 0.45f, true);
             fire.ConfigureAudio(source);
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root.gameObject, "Assets/Prefabs/Interaction/RemainingFire.prefab");
             UnityEngine.Object.DestroyImmediate(root.gameObject);

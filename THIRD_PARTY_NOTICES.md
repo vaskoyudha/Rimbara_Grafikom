@@ -121,6 +121,18 @@ single white silhouette so the UI can tint them. The originals remain under the
 authors' CC BY 3.0 terms; attribution above is the required credit.
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 
+## Fire hose nozzle (Sketchfab)
+
+- **Fire Extinguishing Nozzle** by **Lite** (@L1kePotato), Sketchfab.
+- Source mesh: `Assets/Art/Characters/Equipment/FireHoseNozzle.fbx`; base-colour
+  texture `Assets/Art/Textures/FireHoseNozzle_BaseColor.png` (downscaled from the
+  original 2048 px map).
+- Licence: **Creative Commons Attribution 4.0 (CC BY 4.0)**. Commercial use is
+  allowed; the author must be credited. Full notice:
+  `Assets/RIMBARA/Licenses/FireHoseNozzle_Sketchfab_CC-BY.txt`.
+- [Model page](https://sketchfab.com/3d-models/fire-extinguishing-nozzle-a651174308754528aaf2194c8e6f2616)
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ## Original project content
 
 RIMBARA's gameplay scripts, mission/profile setup, scene/UI/effect generators,
@@ -130,3 +142,12 @@ does not relicense any third-party code, mesh, animation, font, or texture.
 Before making this repository public or redistributing source separately,
 review the relevant asset terms or replace assets whose source cannot be
 redistributed in the intended manner.
+
+## game-icons.net icons (CC BY 3.0)
+
+The following UI icons are from game-icons.net, licensed CC BY 3.0:
+
+| File | Icon | Author | Source |
+| :--- | :--- | :--- | :--- |
+| `Assets/Art/UI/Icons/Icon_Hand.png` | hand | Lorc | https://game-icons.net/1x1/lorc/hand.html |
+| `Assets/Art/UI/Icons/Icon_Water.png` | water-drop | Lorc | https://game-icons.net/1x1/lorc/water-drop.html |

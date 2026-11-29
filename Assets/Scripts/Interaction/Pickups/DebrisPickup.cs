@@ -11,7 +11,7 @@ namespace Rimbara.Interaction
         [SerializeField] private GameObject preparedGround;
         [SerializeField] private GameObject clearDust;
         public bool Cleared { get; private set; }
-        public override bool Available => !Cleared && gameObject.activeInHierarchy;
+        public override bool Available => chapter != null && chapter.Progress != null && !Cleared && gameObject.activeInHierarchy;
 
         public void Configure(string id, DisasterChapter owner, GameObject visual, GameObject ground, GameObject ring, GameObject dust = null)
         {
@@ -22,8 +22,11 @@ namespace Rimbara.Interaction
             clearDust = dust;
         }
 
-        public override string GetPrompt(VolunteerActor actor) => chapter.Progress.Stage == DisasterStage.CleanTheWasteland
-            ? "[E]  Bersihkan puing sisa kebakaran" : "Padamkan api sebelum membersihkan area ini";
+        public override string GetPrompt(VolunteerActor actor) => chapter == null || chapter.Progress == null
+            ? "Jalan ini belum bisa dibersihkan."
+            : chapter.Progress.Stage == DisasterStage.CleanTheWasteland
+                ? "[E]  Bersihkan puing sisa kebakaran"
+                : "Padamkan api sebelum membersihkan area ini";
 
         public override InteractionResult Interact(VolunteerActor actor)
         {

@@ -6,7 +6,8 @@
     "Unity.InputSystem",
     "Unity.StarterAssets",
     "Unity.TextMeshPro",
-    "UnityEngine.UI"
+    "UnityEngine.UI",
+    "Unity.RenderPipelines.Core.Runtime"
   ],
   "autoReferenced": true
 }

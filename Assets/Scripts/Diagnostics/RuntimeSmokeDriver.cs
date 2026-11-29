@@ -1,3 +1,4 @@
+#if UNITY_EDITOR || RIMBARA_SMOKE
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -201,6 +202,7 @@ namespace Rimbara.Diagnostics
             Check("Idle, walk and run clips are present", rig.Animator.runtimeAnimatorController.animationClips.Length >= 3);
 
             rig.SetCameraOrbit(0f, 15f);
+            rig.SetLookSensitivity(1f);
             yield return new WaitForSecondsRealtime(0.3f);
             Vector3 before = rig.transform.position;
             QueueKeys(Key.W);
@@ -1333,3 +1335,4 @@ namespace Rimbara.Diagnostics
         }
     }
 }
+#endif

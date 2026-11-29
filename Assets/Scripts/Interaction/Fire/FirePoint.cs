@@ -1,3 +1,4 @@
+using Rimbara.Audio;
 using Rimbara.Mission;
 using UnityEngine;
 
@@ -16,6 +17,8 @@ namespace Rimbara.Interaction
         private FireSuppression suppression;
         private bool recorded;
         private float glowBaseIntensity;
+        private float crackleBase;
+        private float lastAmbience = -1f;
         public int Slot => slot;
         public string ObjectId => objectId;
         public bool Extinguished => recorded;
@@ -39,6 +42,16 @@ namespace Rimbara.Interaction
         {
             suppression = new FireSuppression(state.Profile.ExtinguishSeconds);
             if (slot >= state.Profile.Fires) gameObject.SetActive(false);
+            if (crackle != null) crackleBase = crackle.volume;
+        }
+
+        private void Update()
+        {
+            if (crackle == null) return;
+            float level = GameAudio.AmbienceLevel;
+            if (Mathf.Approximately(level, lastAmbience)) return;
+            lastAmbience = level;
+            crackle.volume = crackleBase * level;
         }
 
         public bool ReceiveWater(float deltaTime)
@@ -64,6 +77,24 @@ namespace Rimbara.Interaction
         }
 
         public void ConfigureAudio(AudioSource source) { crackle = source; }
+
+        /// <summary>Turns the fire visuals on/off for the menu backdrop without changing progress.</summary>
+        public void SetPreviewSuppressed(bool suppressed)
+        {
+            if (fireAndSmoke != null)
+                foreach (ParticleSystem particles in fireAndSmoke)
+                    if (particles != null)
+                    {
+                        if (suppressed) particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                        else if (!recorded) particles.Play();
+                    }
+            if (glow != null) glow.enabled = !suppressed && !recorded;
+            if (crackle != null)
+            {
+                if (suppressed) crackle.Stop();
+                else if (!recorded) crackle.Play();
+            }
+        }
 
         /// <summary>Applies extinguished visuals when loading a saved game.</summary>
         public void RestoreExtinguished()

@@ -17,10 +17,15 @@ namespace Rimbara.Audio
         [SerializeField] private AudioClip plant;
         [SerializeField] private AudioClip extinguish;
         [SerializeField] private AudioClip complete;
+        private const string AmbiencePrefKey = "Rimbara.AmbienceVolume";
         private float birdTarget;
+        private float windBase = 0.25f;
+        private float birdsBase = 0.04f;
         private RecoveryChapter recovery;
         private RestoredChapter restored;
         public float Volume { get; private set; } = 0.65f;
+        public float AmbienceVolume { get; private set; } = 1f;
+        public static float AmbienceLevel { get; private set; } = 1f;
 
         public void Configure(GameState gameState, MissionSystem system, WaterSprayer tool, AudioSource windSource,
             AudioSource birdSource, AudioSource waterSource, AudioSource feedbackSource,
@@ -43,6 +48,11 @@ namespace Rimbara.Audio
         {
             Volume = PlayerPrefs.GetFloat("Rimbara.MasterVolume", 0.65f);
             AudioListener.volume = Volume;
+            AmbienceVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(AmbiencePrefKey, 1f));
+            AmbienceLevel = AmbienceVolume;
+            if (wind != null) windBase = wind.volume;
+            if (birds != null) birdsBase = birds.volume;
+            ApplyAmbience();
             state.SeedlingCollected += PlayCollect;
             state.TreePlanted += PlayPlant;
             state.FireExtinguished += PlayOut;
@@ -57,7 +67,7 @@ namespace Rimbara.Audio
         private void Start()
         {
             wind.Play();
-            birds.volume = 0.04f;
+            birds.volume = birdsBase * AmbienceVolume;
             birds.Play();
             RefreshBirds(state.Snapshot);
         }
@@ -66,7 +76,7 @@ namespace Rimbara.Audio
         {
             if (sprayer.Spraying && !water.isPlaying) water.Play();
             else if (!sprayer.Spraying && water.isPlaying) water.Stop();
-            birds.volume = Mathf.MoveTowards(birds.volume, birdTarget, Time.unscaledDeltaTime * 0.05f);
+            birds.volume = Mathf.MoveTowards(birds.volume, birdTarget * AmbienceVolume, Time.unscaledDeltaTime * 0.05f);
         }
 
         public void SetVolume(float value)
@@ -74,6 +84,19 @@ namespace Rimbara.Audio
             Volume = Mathf.Clamp01(value);
             AudioListener.volume = Volume;
             PlayerPrefs.SetFloat("Rimbara.MasterVolume", Volume);
+        }
+
+        public void SetAmbienceVolume(float value)
+        {
+            AmbienceVolume = Mathf.Clamp01(value);
+            AmbienceLevel = AmbienceVolume;
+            PlayerPrefs.SetFloat(AmbiencePrefKey, AmbienceVolume);
+            ApplyAmbience();
+        }
+
+        private void ApplyAmbience()
+        {
+            if (wind != null) wind.volume = windBase * AmbienceVolume;
         }
 
         private void RefreshBirds(ProgressSnapshot progress)

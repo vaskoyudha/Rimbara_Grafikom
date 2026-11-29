@@ -35,5 +35,27 @@ namespace Rimbara.Tests
             Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(-HudLayout.Margin, HudLayout.Margin)));
             Object.DestroyImmediate(rect.gameObject);
         }
+
+        [Test]
+        public void VolunteerCardIsTopLeft()
+        {
+            var go = new GameObject("Volunteer card", typeof(RectTransform));
+            var rect = go.GetComponent<RectTransform>();
+            HudLayout.TopLeft(rect, new Vector2(484f, 250f));
+            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(HudLayout.Margin, -HudLayout.Margin)));
+            Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(484f, 250f)));
+            Object.DestroyImmediate(go);
+        }
+
+        [Test]
+        public void MissionStripSitsBelowTheWaypoint()
+        {
+            var go = new GameObject("Mission strip", typeof(RectTransform));
+            var rect = go.GetComponent<RectTransform>();
+            HudLayout.TopCenter(rect, new Vector2(600f, 92f), new Vector2(0f, -160f));
+            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(0f, -160f)));
+            Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(600f, 92f)));
+            Object.DestroyImmediate(go);
+        }
     }
 }

@@ -16,6 +16,8 @@ namespace Rimbara.UI
 
         [SerializeField] private Slider settingsVolumeSlider;
         [SerializeField] private TMP_Text settingsVolumeValue;
+        [SerializeField] private Slider settingsAmbienceSlider;
+        [SerializeField] private TMP_Text settingsAmbienceValue;
         [SerializeField] private Button[] qualityButtons;
         [SerializeField] private Image zoneAProgressFill;
         [SerializeField] private TMP_Text zoneAProgressText;
@@ -48,6 +50,7 @@ namespace Rimbara.UI
 
         private GameAudio audioSystem;
         private Slider pauseVolumeSlider;
+        private Slider pauseAmbienceSlider;
         private int selectedQuality = 2;
 
         public void Configure(
@@ -62,6 +65,12 @@ namespace Rimbara.UI
             qualityButtons = qualityTierButtons;
             zoneAProgressFill = progressFillA;
             zoneAProgressText = progressTextA;
+        }
+
+        public void ConfigureAmbience(Slider ambienceSlider, TMP_Text ambienceValueText)
+        {
+            settingsAmbienceSlider = ambienceSlider;
+            settingsAmbienceValue = ambienceValueText;
         }
 
         public void ConfigureMainMenu(Button continueBtn, Button startBtn, UiKit kit)
@@ -98,13 +107,13 @@ namespace Rimbara.UI
             if (canContinue)
             {
                 SetMainMenuButtonBounds(newGameButton, 446f, -222f, 216f, 58f);
-                ApplyMenuButtonSprites(newGameButton, secondaryNormal, secondaryHover, secondaryPressed, secondaryNormal, parchmentTextColor);
+                ApplyMenuButtonSprites(newGameButton, primaryNormal, primaryHover, primaryPressed, primaryDisabled, creamTextColor, HudTheme.StartButtonTint);
                 if (label != null) label.text = "MULAI BARU";
             }
             else
             {
                 SetMainMenuButtonBounds(newGameButton, 58f, -222f, 604f, 58f);
-                ApplyMenuButtonSprites(newGameButton, primaryNormal, primaryHover, primaryPressed, primaryDisabled, creamTextColor);
+                ApplyMenuButtonSprites(newGameButton, primaryNormal, primaryHover, primaryPressed, primaryDisabled, creamTextColor, HudTheme.StartButtonTint);
                 if (label != null) label.text = IndonesianText.Labels["Start restoration label"];
             }
         }
@@ -133,7 +142,7 @@ namespace Rimbara.UI
             }
         }
 
-        private static void ApplyMenuButtonSprites(Button btn, Sprite normal, Sprite hover, Sprite pressed, Sprite disabled, Color textColor)
+        private static void ApplyMenuButtonSprites(Button btn, Sprite normal, Sprite hover, Sprite pressed, Sprite disabled, Color textColor, Color? tint = null)
         {
             if (btn == null || normal == null) return;
             var img = btn.GetComponent<Image>();
@@ -141,7 +150,7 @@ namespace Rimbara.UI
             {
                 img.sprite = normal;
                 img.type = Image.Type.Sliced;
-                img.color = Color.white;
+                img.color = tint ?? Color.white;
             }
             btn.transition = Selectable.Transition.SpriteSwap;
             btn.spriteState = new SpriteState
@@ -252,6 +261,16 @@ namespace Rimbara.UI
             }
         }
 
+        public void BindAmbience(Slider pauseSlider)
+        {
+            pauseAmbienceSlider = pauseSlider;
+            if (settingsAmbienceSlider == null || audioSystem == null) return;
+            settingsAmbienceSlider.SetValueWithoutNotify(audioSystem.AmbienceVolume);
+            UpdateAmbienceLabel(audioSystem.AmbienceVolume);
+            settingsAmbienceSlider.onValueChanged.RemoveListener(OnSettingsAmbienceChanged);
+            settingsAmbienceSlider.onValueChanged.AddListener(OnSettingsAmbienceChanged);
+        }
+
         public void RefreshZoneProgress(float zoneAFraction)
         {
             float clamped = Mathf.Clamp01(zoneAFraction);
@@ -278,6 +297,27 @@ namespace Rimbara.UI
         {
             if (settingsVolumeValue != null)
                 settingsVolumeValue.text = Mathf.RoundToInt(Mathf.Clamp01(value) * 100f) + "%";
+        }
+
+        public void SyncAmbienceFromPause(float value)
+        {
+            if (settingsAmbienceSlider != null)
+                settingsAmbienceSlider.SetValueWithoutNotify(value);
+            UpdateAmbienceLabel(value);
+        }
+
+        private void OnSettingsAmbienceChanged(float value)
+        {
+            if (audioSystem != null) audioSystem.SetAmbienceVolume(value);
+            if (pauseAmbienceSlider != null)
+                pauseAmbienceSlider.SetValueWithoutNotify(value);
+            UpdateAmbienceLabel(value);
+        }
+
+        private void UpdateAmbienceLabel(float value)
+        {
+            if (settingsAmbienceValue != null)
+                settingsAmbienceValue.text = Mathf.RoundToInt(Mathf.Clamp01(value) * 100f) + "%";
         }
 
         public void SetQualityTier(int tier)

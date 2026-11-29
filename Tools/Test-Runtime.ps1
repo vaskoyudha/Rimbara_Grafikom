@@ -1,7 +1,7 @@
 param(
     [ValidateSet('full', 'week1')]
     [string]$Profile = 'full',
-    [string]$Executable = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Builds\Windows\RIMBARA.exe'),
+    [string]$Executable = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Builds\Smoke-Main\RIMBARA-smoke.exe'),
     [string]$Output,
     [int]$TimeoutSeconds = 180
 )

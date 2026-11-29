@@ -13,12 +13,13 @@ namespace Rimbara.UI
 
         private static readonly Dictionary<string, Action<RectTransform>> Placements = new Dictionary<string, Action<RectTransform>>
         {
-            { "Mission card", r => TopLeft(r, new Vector2(484f, 192f)) },
-            { "Restoration counters", r => TopRight(r, new Vector2(428f, 258f), new Vector2(0f, -18f)) },
+            { "Volunteer card", r => TopLeft(r, new Vector2(356f, 124f), new Vector2(18f, -18f)) },
+            { "Equipment card", r => BottomCenter(r, new Vector2(296f, 98f), new Vector2(0f, 14f)) },
+            { "Mission strip", r => TopCenter(r, new Vector2(600f, 92f), new Vector2(0f, -160f)) },
+            { "Restoration counters", r => TopRight(r, new Vector2(428f, 214f), new Vector2(0f, -18f)) },
             { "Next destination", r => TopCenter(r, new Vector2(480f, 148f), new Vector2(0f, -6f)) },
-            { "Interaction prompt", r => BottomCenter(r, new Vector2(580f, 54f), new Vector2(0f, 72f)) },
-            { "Feedback toast", r => BottomCenter(r, new Vector2(840f, 60f), new Vector2(0f, 140f)) },
-            { "Controls reminder", r => BottomLeft(r, new Vector2(680f, 38f)) },
+            { "Interaction prompt", r => BottomCenter(r, new Vector2(580f, 54f), new Vector2(0f, 124f)) },
+            { "Feedback toast", r => BottomCenter(r, new Vector2(840f, 60f), new Vector2(0f, 188f)) },
             { "Arunika field map", r => BottomRight(r, new Vector2(252f, 252f)) },
             { "Arunika tactical map", r => Center(r, new Vector2(680f, 720f)) },
             { "Crosshair horizontal", r => Center(r, new Vector2(14f, 2f)) },
@@ -28,9 +29,9 @@ namespace Rimbara.UI
             { "Zone select card", r => Center(r, new Vector2(1140f, 740f)) },
             { "Settings card", r => Center(r, new Vector2(700f, 680f)) },
             { "Achievements card", r => Center(r, new Vector2(980f, 720f)) },
-            { "Volunteer briefing", r => Center(r, new Vector2(860f, 710f)) },
+            { "Volunteer briefing", r => Center(r, new Vector2(860f, 560f)) },
             { "How to play card", r => Center(r, new Vector2(800f, 680f)) },
-            { "Pause card", r => Center(r, new Vector2(540f, 500f)) },
+            { "Pause card", r => Center(r, new Vector2(540f, 540f)) },
             { "Restoration ending", r => Center(r, new Vector2(840f, 660f)) },
             { "Coordinator dialogue", r => BottomCenter(r, new Vector2(1180f, 300f), new Vector2(0f, 48f)) }
         };

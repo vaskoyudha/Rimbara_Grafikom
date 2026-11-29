@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Rimbara.Interaction;
 using Rimbara.Player;
@@ -7,6 +8,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 
 namespace Rimbara.Editor
 {
@@ -15,6 +17,17 @@ namespace Rimbara.Editor
         public const string PlayerPath = "Assets/Prefabs/Player/Volunteer.prefab";
         private const string CharacterPath = "Assets/Art/Characters/Mixamo/YBot.fbx";
         private const string AnimatorPath = "Assets/Art/Characters/Mixamo/Volunteer.controller";
+        private const string NozzlePath = "Assets/Art/Characters/Equipment/FireHoseNozzle.fbx";
+        private const string FootstepSfxPath = "Assets/Starter Assets/Runtime/ThirdPersonController/Character/Sfx";
+        private static readonly Vector3 NozzleGripFraction = new Vector3(0.4270f, 0.1017f, 0.4995f);
+        private static readonly Vector3 NozzleMuzzleFraction = new Vector3(0.0287f, 0.5347f, 0.4995f);
+
+        [MenuItem("RIMBARA/Regenerate volunteer equipment")]
+        private static void RegenerateVolunteerEquipment()
+        {
+            CreateVolunteer();
+            Debug.Log("RIMBARA volunteer prefab rebuilt with the fire hose nozzle.");
+        }
 
         public static GameObject CreateVolunteer()
         {
@@ -71,30 +84,41 @@ namespace Rimbara.Editor
             motor.CameraAngleOverride = 12f;
             motor.BottomClamp = -32f;
             motor.TopClamp = 60f;
-            motor.FootstepAudioClips = Array.Empty<AudioClip>();
+            motor.FootstepAudioClips = FootstepClips();
+            motor.LandingAudioClip = AssetDatabase.LoadAssetAtPath<AudioClip>(FootstepSfxPath + "/Player_Land.wav");
+            motor.FootstepAudioVolume = 0.35f;
             var target = new GameObject("Camera target");
             target.transform.SetParent(root.transform, false);
             target.transform.localPosition = Vector3.up * 1.45f;
             motor.CinemachineCameraTarget = target;
             VolunteerInput controls = root.AddComponent<VolunteerInput>();
             var actor = root.AddComponent<VolunteerActor>();
+            root.AddComponent<VolunteerLoadout>();
             var detector = root.AddComponent<InteractionDetector>();
             detector.Configure(controls, 1 << 10, 1 << 8);
             var water = root.AddComponent<WaterSprayer>();
-            Transform nozzle = CreateEquipment(root.transform);
+            Transform nozzle = CreateEquipment(root.transform, out Transform sprayTip);
             GameObject sprayObject = (GameObject)PrefabUtility.InstantiatePrefab(ParticleFactory.WaterPrefab());
-            sprayObject.transform.SetParent(nozzle, false);
+            sprayObject.transform.SetParent(sprayTip, false);
             ParticleSystem spray = sprayObject.GetComponent<ParticleSystem>();
             water.Configure(controls, actor, null, nozzle, spray, (1 << 8) | (1 << 11), 1 << 8);
             var rig = root.AddComponent<VolunteerRig>();
             rig.Configure(controls, motor, starterInput, playerInput, animator, target.transform);
             var grip = new GameObject("Water tool grip");
             grip.transform.SetParent(nozzle, false);
-            grip.transform.localPosition = new Vector3(0f, -0.05f, -0.2f);
+            grip.transform.localPosition = Vector3.zero;
             root.AddComponent<EquipmentPose>().Configure(grip.transform, water);
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PlayerPath);
             UnityEngine.Object.DestroyImmediate(root);
             return prefab;
+        }
+
+        private static AudioClip[] FootstepClips()
+        {
+            var clips = new AudioClip[10];
+            for (int i = 0; i < clips.Length; i++)
+                clips[i] = AssetDatabase.LoadAssetAtPath<AudioClip>(FootstepSfxPath + "/Player_Footstep_" + (i + 1).ToString("00") + ".wav");
+            return clips;
         }
 
         private static void ConfigureHumanoidImports()
@@ -169,24 +193,54 @@ namespace Rimbara.Editor
             return clip;
         }
 
-        private static Transform CreateEquipment(Transform player)
+        private static Transform CreateEquipment(Transform player, out Transform sprayTip)
         {
-            Material green = AssetCatalog.Material("Volunteer equipment green", new Color(0.15f, 0.36f, 0.22f));
-            Material brass = AssetCatalog.Material("Water nozzle brass", new Color(0.76f, 0.64f, 0.29f));
-            Material dark = AssetCatalog.Material("Equipment straps", new Color(0.12f, 0.16f, 0.13f));
-            GameObject pack = EnvironmentFactory.Shape(PrimitiveType.Capsule, "Reusable water pack", player,
-                new Vector3(0f, 1.17f, -0.31f), new Vector3(0.34f, 0.30f, 0.22f), green, false, 9);
-            EnvironmentFactory.Shape(PrimitiveType.Cube, "Volunteer pack band", pack.transform, Vector3.zero,
-                new Vector3(1.04f, 0.25f, 1.04f), brass, false, 9);
-            var nozzle = new GameObject("Water nozzle");
+            var importer = AssetImporter.GetAtPath(NozzlePath) as ModelImporter;
+            if (importer != null && importer.materialImportMode != ModelImporterMaterialImportMode.None)
+            {
+                importer.materialImportMode = ModelImporterMaterialImportMode.None;
+                importer.SaveAndReimport();
+            }
+            GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(NozzlePath);
+            if (source == null) throw new FileNotFoundException("Missing the fire hose nozzle FBX: " + NozzlePath);
+
+            var nozzle = new GameObject("Water jet nozzle");
             nozzle.layer = 9;
             nozzle.transform.SetParent(player, false);
-            nozzle.transform.localPosition = new Vector3(0.43f, 1.20f, 0.37f);
-            GameObject barrel = EnvironmentFactory.Shape(PrimitiveType.Cylinder, "Hose nozzle barrel", nozzle.transform,
-                new Vector3(0f, 0f, -0.12f), new Vector3(0.07f, 0.15f, 0.07f), brass, false, 9);
-            barrel.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
-            EnvironmentFactory.Shape(PrimitiveType.Cube, "Nozzle hand grip", nozzle.transform,
-                new Vector3(0f, -0.08f, -0.18f), new Vector3(0.08f, 0.16f, 0.08f), dark, false, 9);
+            nozzle.transform.localPosition = new Vector3(0.38f, 1.12f, 0.46f);
+
+            var mount = new GameObject("Nozzle mount");
+            mount.layer = 9;
+            mount.transform.SetParent(nozzle.transform, false);
+            mount.transform.localRotation = Quaternion.Euler(0f, 90f, 0f);
+
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(source);
+            model.name = "Fire hose nozzle";
+            Bounds bounds = AssetCatalog.ModelBounds(model);
+            Vector3 grip = bounds.min + Vector3.Scale(NozzleGripFraction, bounds.size);
+            Vector3 tip = bounds.min + Vector3.Scale(NozzleMuzzleFraction, bounds.size);
+            float scale = 0.38f / Mathf.Max(0.01f, bounds.size.x);
+            mount.transform.localPosition = -(mount.transform.localRotation * (grip * scale));
+            model.transform.SetParent(mount.transform, false);
+            model.transform.localPosition = Vector3.zero;
+            model.transform.localRotation = Quaternion.identity;
+            model.transform.localScale = Vector3.one * scale;
+            AssetCatalog.SetLayer(model, 9);
+
+            Material nozzleMaterial = AssetCatalog.TexturedMaterial("Fire hose nozzle",
+                AssetCatalog.Art + "/Textures/FireHoseNozzle_BaseColor.png");
+            foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                renderer.sharedMaterial = nozzleMaterial;
+                renderer.shadowCastingMode = ShadowCastingMode.On;
+                renderer.receiveShadows = true;
+            }
+
+            sprayTip = new GameObject("Water jet tip").transform;
+            sprayTip.gameObject.layer = 9;
+            sprayTip.SetParent(nozzle.transform, false);
+            sprayTip.localPosition = mount.transform.localPosition
+                + (mount.transform.localRotation * (tip * scale));
             return nozzle.transform;
         }
     }

@@ -11,6 +11,7 @@ namespace Rimbara.UI
         public Canvas Canvas;
         public GameObject Gameplay;
         public GameObject Menu;
+        public GameObject NameEntry;
         public GameObject ZoneSelect;
         public GameObject Settings;
         public GameObject Achievements;
@@ -39,6 +40,10 @@ namespace Rimbara.UI
         public RectTransform TargetDot;
         public Button Start;
         public Button Continue;
+        public Button NameConfirm;
+        public Button NameBack;
+        public TMP_InputField NameInput;
+        public TMP_Text VolunteerName;
         public Button Begin;
         public Button ZoneABegin;
         public Button OpenControls;
@@ -55,6 +60,18 @@ namespace Rimbara.UI
         public Button VictoryMenu;
         public Button[] Quit;
         public Slider Volume;
+        public Slider Ambience;
+        public Slider Sensitivity;
+        public TMP_Text VolumeValue;
+        public TMP_Text AmbienceValue;
+        public TMP_Text SensitivityValue;
         public MenuScreensController MenuScreens;
+        public TMP_Text WaypointDistance;
+        public RectTransform DialoguePortraitFrame;
+        public RectTransform DialogueDivider;
+        public RectTransform CrosshairHorizontal;
+        public RectTransform CrosshairVertical;
+        public RectTransform EquipmentCard;
+        public Button[] DialogueChoices;
     }
 }
