@@ -41949,6 +41949,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 3.58
       objectReference: {fileID: 0}
+    - target: {fileID: 5361612750009603456, guid: 371d34b9f9997186dad06e31bd0b7b9e, type: 3}
+      propertyPath: chapter
+      value: 
+      objectReference: {fileID: 911110561}
     - target: {fileID: 5685357520981775642, guid: 371d34b9f9997186dad06e31bd0b7b9e, type: 3}
       propertyPath: m_text
       value: BERSIHKAN JALAN
@@ -460053,6 +460057,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8815098987568049520, guid: 5827b8449e8b29948afa3e65092aff6c, type: 3}
   m_PrefabInstance: {fileID: 601359028}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &601522990 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4325864259388781797, guid: 618d213ec910b53829bed4fcc6220f79, type: 3}
+  m_PrefabInstance: {fileID: 1487447287}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be76cb80aad6ae4cb25c019ea26d0b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rimbara::Rimbara.Interaction.DebrisPickup
 --- !u!1 &601537037
 GameObject:
   m_ObjectHideFlags: 0
@@ -708289,8 +708304,8 @@ MonoBehaviour:
   - {fileID: 1166145555}
   - {fileID: 1511220099}
   - {fileID: 1883523979}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1370968597}
+  - {fileID: 601522990}
   fires:
   - {fileID: 1118640060}
   - {fileID: 244439549}
@@ -1071689,6 +1071704,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1370961699}
   m_Mesh: {fileID: 4300000, guid: dcb2770289d7236c8929afe66b169ccb, type: 2}
+--- !u!114 &1370968597 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5361612750009603456, guid: 371d34b9f9997186dad06e31bd0b7b9e, type: 3}
+  m_PrefabInstance: {fileID: 53876634}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4be76cb80aad6ae4cb25c019ea26d0b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rimbara::Rimbara.Interaction.DebrisPickup
 --- !u!1001 &1371078684
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1151614,6 +1151640,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 3.58
       objectReference: {fileID: 0}
+    - target: {fileID: 4325864259388781797, guid: 618d213ec910b53829bed4fcc6220f79, type: 3}
+      propertyPath: chapter
+      value: 
+      objectReference: {fileID: 911110561}
     - target: {fileID: 4606509713131501291, guid: 618d213ec910b53829bed4fcc6220f79, type: 3}
       propertyPath: m_Layer
       value: 2
