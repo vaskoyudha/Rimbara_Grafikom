@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Rimbara.Interaction;
@@ -39,11 +40,10 @@ namespace Rimbara.Editor
             EndingDirector director = root.gameObject.AddComponent<EndingDirector>();
             Transform visuals = Group("01 - Reborn forest and active village", root);
             Transform disaster = (DisasterMapBuilder.FindEnvironment(scene) ?? scene.GetRootGameObjects().First(r => r.name == DisasterMapBuilder.EnvironmentName)).transform;
-            // Renderers alone change; original collision and object identities stay stable.
-            Renderer[] charred = disaster.GetComponentsInChildren<Transform>(true)
-                .Where(t => t.name.StartsWith("Scorched standing tree ") || t.name.StartsWith("Fallen charred tree ") || t.name.StartsWith("Damaged forest edge ") || t.name.StartsWith("Burnt branches "))
-                .SelectMany(t => t.GetComponentsInChildren<Renderer>(true)).Distinct().ToArray();
-            Transform[] trunks = disaster.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Scorched standing tree ") || t.name.StartsWith("Damaged forest edge ")).ToArray();
+            Material charredMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/DisasterMap/Charred timber.mat");
+            Renderer[] charred = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Renderer>(true))
+                .Where(r => r.sharedMaterials.Any(m => m == charredMaterial)).Distinct().ToArray();
+            Transform[] trunks = disaster.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Scorched standing tree ") || t.name.StartsWith("Burned standing tree ") || t.name.StartsWith("Damaged forest edge ")).ToArray();
             foreach (Transform trunk in trunks)
             {
                 Renderer[] renderers = trunk.GetComponentsInChildren<Renderer>(true);
@@ -165,6 +165,13 @@ namespace Rimbara.Editor
             Transform visuals = root.transform.Find("01 - Reborn forest and active village");
             if (visuals == null || visuals.gameObject.activeSelf || visuals.GetComponentInChildren<FinalPlantingPoint>(true) == null)
                 throw new InvalidOperationException("Restored visual/objective state must remain hidden before transition.");
+            Material charredMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/DisasterMap/Charred timber.mat");
+            Renderer[] allCharred = SceneManager.GetActiveScene().GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Renderer>(true))
+                .Where(r => r.sharedMaterials.Any(m => m == charredMaterial)).Distinct().ToArray();
+            SerializedProperty refs = new SerializedObject(root.GetComponent<RestoredEnvironment>()).FindProperty("charredRenderers");
+            var covered = new HashSet<Renderer>();
+            for (int i = 0; i < refs.arraySize; i++) { Renderer r = refs.GetArrayElementAtIndex(i).objectReferenceValue as Renderer; if (r != null) covered.Add(r); }
+            if (allCharred.Any(r => !covered.Contains(r))) throw new InvalidOperationException("Restored still has renderers outside charredRenderers.");
             foreach (InteractableBehaviour target in visuals.GetComponentsInChildren<InteractableBehaviour>(true))
                 if (target.gameObject.layer != 10 || target.GetComponent<Collider>() == null || !target.GetComponent<Collider>().isTrigger)
                     throw new InvalidOperationException("Final interactions require layer 10 triggers.");
@@ -203,12 +210,13 @@ namespace Rimbara.Editor
                         canopy, Ground(x, z), 0.65f);
                 }
             }
-            // Fallen timber remains visible where its original collision remains.
-            var environment = new SerializedObject(root.GetComponent<RestoredEnvironment>());
+            Material charredMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Settings/DisasterMap/Charred timber.mat");
+            Renderer[] allCharred = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Renderer>(true))
+                .Where(r => r.sharedMaterials.Any(m => m == charredMaterial)).Distinct().ToArray();
+            SerializedObject environment = new SerializedObject(root.GetComponent<RestoredEnvironment>());
             SerializedProperty charred = environment.FindProperty("charredRenderers");
-            Renderer[] kept = Enumerable.Range(0, charred.arraySize).Select(i => charred.GetArrayElementAtIndex(i).objectReferenceValue as Renderer)
-                .Where(r => r != null && !r.GetComponentsInParent<Transform>(true).Any(t => t.name.StartsWith("Fallen charred tree "))).ToArray();
-            charred.arraySize = kept.Length; for (int i = 0; i < kept.Length; i++) charred.GetArrayElementAtIndex(i).objectReferenceValue = kept[i];
+            charred.arraySize = allCharred.Length;
+            for (int i = 0; i < allCharred.Length; i++) charred.GetArrayElementAtIndex(i).objectReferenceValue = allCharred[i];
             environment.ApplyModifiedPropertiesWithoutUndo();
             font = UnityEngine.Object.FindFirstObjectByType<RimbaraHud>().View.MissionDescription.font;
             Transform plaque = visuals.Find("02 - Final promise and viewpoint/Viewpoint physical plaque");
