@@ -119,6 +119,24 @@ namespace Rimbara.Editor
             return material;
         }
 
+        public static Material TexturedMaterial(string name, string texturePath)
+        {
+            string path = Materials + "/" + name + ".mat";
+            var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (existing != null) return existing;
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) throw new InvalidOperationException("The Universal Render Pipeline package is required.");
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            if (texture == null) throw new FileNotFoundException("Missing texture: " + texturePath);
+            var material = new Material(shader) { name = name, enableInstancing = true };
+            material.SetTexture("_BaseMap", texture);
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_Smoothness", 0.22f);
+            material.SetFloat("_Metallic", 0.05f);
+            AssetDatabase.CreateAsset(material, path);
+            return material;
+        }
+
         public static Material ParticleMaterial(string name, bool additive)
         {
             string path = Materials + "/" + name + ".mat";

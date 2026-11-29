@@ -325,6 +325,7 @@ GameObject:
   - component: {fileID: 4346734691556162838}
   - component: {fileID: 5193733346289714251}
   - component: {fileID: 5974373200820633923}
+  - component: {fileID: 3884020757874749330}
   m_Layer: 9
   m_Name: Volunteer_Ch42
   m_TagString: Player
@@ -464,9 +465,19 @@ MonoBehaviour:
   SprintSpeed: 5.3
   RotationSmoothTime: 0.1
   SpeedChangeRate: 10
-  LandingAudioClip: {fileID: 0}
-  FootstepAudioClips: []
-  FootstepAudioVolume: 0.5
+  LandingAudioClip: {fileID: 8300000, guid: ff697d3070687ce4583faa0561a145a2, type: 3}
+  FootstepAudioClips:
+  - {fileID: 8300000, guid: 72f526a6a9890f643a88e85a61c86c8a, type: 3}
+  - {fileID: 8300000, guid: 85016e0f2b01da248b9663dd49a161b0, type: 3}
+  - {fileID: 8300000, guid: 186de84b3207156479abe98f4958fed0, type: 3}
+  - {fileID: 8300000, guid: 1a91fcd19acf1e54bba0945d9f390849, type: 3}
+  - {fileID: 8300000, guid: 14e8a8d2158bec840b56c54f5266e692, type: 3}
+  - {fileID: 8300000, guid: 29841e7d5bbfb5b419c9ad16ca8bc4c1, type: 3}
+  - {fileID: 8300000, guid: dd1af302b8902684d9381de1f2d3a5af, type: 3}
+  - {fileID: 8300000, guid: 67c8b33e424ccdc4486edf538ab91c5a, type: 3}
+  - {fileID: 8300000, guid: 274649b0e221539409070ebf6c18918b, type: 3}
+  - {fileID: 8300000, guid: a3194b8bbc96ef84fab1f98f4b7dae3e, type: 3}
+  FootstepAudioVolume: 0.35
   JumpHeight: 1.2
   Gravity: -15
   JumpTimeout: 0.5
@@ -527,6 +538,8 @@ MonoBehaviour:
   obstructionLayers:
     serializedVersion: 2
     m_Bits: 256
+  viewCamera: {fileID: 0}
+  facingThreshold: 0.35
 --- !u!114 &4346734691556162838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,6 +563,7 @@ MonoBehaviour:
   obstructionLayers:
     serializedVersion: 2
     m_Bits: 256
+  loadout: {fileID: 0}
 --- !u!114 &5193733346289714251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -572,6 +586,18 @@ MonoBehaviour:
   gameplayCamera: {fileID: 0}
   overviewCamera: {fileID: 0}
   spawnPosition: {x: 0, y: 0.1, z: -21}
+  recoveryRadius: 60
+  recoveryFloor: -8
+  lookSensitivity: 1
+  gamepadLookDegreesPerSecond: 180
+  invertLookY: 0
+  aimCameraDistance: 2.4
+  aimShoulderX: 0.62
+  aimFieldOfView: 48
+  aimBlendSpeed: 6
+  aimCollisionLayers:
+    serializedVersion: 2
+    m_Bits: 2304
 --- !u!114 &5974373200820633923
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -586,6 +612,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Rimbara::Rimbara.Player.EquipmentPose
   handGrip: {fileID: 6265397849382742704}
   water: {fileID: 4346734691556162838}
+  loadout: {fileID: 0}
+--- !u!114 &3884020757874749330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5469641474278645550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73f0194118a234a558543baf2db1d8dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rimbara::Rimbara.Player.VolunteerLoadout
+  input: {fileID: 0}
+  actor: {fileID: 0}
+  autoSelectOnUnlock: 1
 --- !u!1 &7435621408990539175
 GameObject:
   m_ObjectHideFlags: 0

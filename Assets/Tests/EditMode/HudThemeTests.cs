@@ -18,7 +18,7 @@ namespace Rimbara.Tests
             var go = new GameObject("btn", typeof(RectTransform), typeof(Image), typeof(Button));
             var image = go.GetComponent<Image>();
             var button = go.GetComponent<Button>();
-            HudTheme.ApplyButton(button, image, kit, true);
+            HudThemeBuilder.ApplyButton(button, image, kit, true);
             Assert.That(image.sprite, Is.EqualTo(kit.ButtonPrimaryNormal));
             Assert.That(button.spriteState.highlightedSprite, Is.EqualTo(kit.ButtonPrimaryHover));
             Assert.That(button.spriteState.pressedSprite, Is.EqualTo(kit.ButtonPrimaryPressed));
@@ -32,7 +32,7 @@ namespace Rimbara.Tests
             if (kit == null) Assert.Ignore("Fantastic kit not imported.");
             var go = new GameObject("panel", typeof(RectTransform), typeof(Image));
             var image = go.GetComponent<Image>();
-            HudTheme.ApplyPanel(image, kit, HudSurface.Window);
+            HudThemeBuilder.ApplyPanel(image, kit, HudSurface.Window);
             Assert.That(image.sprite, Is.EqualTo(kit.Window));
             Assert.That(image.type, Is.EqualTo(Image.Type.Sliced));
             Object.DestroyImmediate(go);

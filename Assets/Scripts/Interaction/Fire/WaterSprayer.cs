@@ -1,4 +1,6 @@
+using Rimbara.Inventory;
 using Rimbara.Player;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace Rimbara.Interaction
@@ -12,12 +14,15 @@ namespace Rimbara.Interaction
         [SerializeField] private ParticleSystem spray;
         [SerializeField] private LayerMask hitLayers;
         [SerializeField] private LayerMask obstructionLayers;
+        [SerializeField] private VolunteerLoadout loadout;
         public FirePoint AimedFire { get; private set; }
         public RecoveryPlantingPoint AimedSeedling { get; private set; }
         public FinalPlantingPoint AimedFinalTree { get; private set; }
         public bool Spraying { get; private set; }
         public string AimHint { get; private set; }
         public Vector3 LastAimPoint { get; private set; }
+        private VolunteerRig rig;
+        private CinemachineThirdPersonAim aim;
 
         public void Configure(VolunteerInput controls, VolunteerActor volunteer, Camera camera,
             Transform sprayNozzle, ParticleSystem particles, LayerMask hits, LayerMask obstructions)
@@ -31,10 +36,27 @@ namespace Rimbara.Interaction
             obstructionLayers = obstructions;
         }
 
+        private void Awake()
+        {
+            if (loadout == null) loadout = GetComponent<VolunteerLoadout>();
+        }
+
         private void Update()
         {
             if (!actor.State.SessionRunning) { SetSpraying(false); AimedFire = null; AimedSeedling = null; AimedFinalTree = null; AimHint = string.Empty; return; }
             UpdateAim();
+            bool equipped = loadout == null || loadout.ActiveItem == HeldItem.Extinguisher;
+            if (nozzle != null) nozzle.gameObject.SetActive(equipped);
+            if (!equipped)
+            {
+                SetSpraying(false);
+                bool toolAvailable = loadout == null || loadout.Bar.IsUnlocked(HeldItem.Extinguisher);
+                bool targetNeedsWater = (AimedFire != null && !AimedFire.Extinguished)
+                    || (AimedSeedling != null && AimedSeedling.NeedsWater)
+                    || (AimedFinalTree != null && AimedFinalTree.NeedsWater);
+                AimHint = toolAvailable && targetNeedsWater ? Rimbara.UI.IndonesianText.HandEquippedHint : string.Empty;
+                return;
+            }
             bool recoveryTool = actor.Missions.DisasterChapter != null && actor.Missions.DisasterChapter.Recovery != null
                 && actor.Missions.DisasterChapter.Recovery.CanPlant;
             bool useTool = input.SprayHeld && (actor.Missions.CanExtinguish || recoveryTool || (AimedFinalTree != null && AimedFinalTree.NeedsWater));
@@ -48,7 +70,11 @@ namespace Rimbara.Interaction
             RaycastHit hit;
             bool didHit = Physics.Raycast(ray, out hit, 100f, hitLayers, QueryTriggerInteraction.Collide);
             LastAimPoint = didHit ? hit.point : ray.GetPoint(30f);
-            if (nozzle != null) nozzle.rotation = Quaternion.LookRotation((LastAimPoint - nozzle.position).normalized);
+            if (nozzle != null)
+            {
+                Vector3 nozzleTarget = ResolveNozzleTarget(LastAimPoint);
+                nozzle.rotation = Quaternion.LookRotation((nozzleTarget - nozzle.position).normalized);
+            }
             AimedFire = didHit && hit.collider is SphereCollider && hit.collider.isTrigger
                 ? hit.collider.GetComponent<FirePoint>()
                 : null;
@@ -85,6 +111,25 @@ namespace Rimbara.Interaction
             if (Physics.Linecast(nozzle.position, LastAimPoint, obstructionLayers, QueryTriggerInteraction.Ignore))
             { AimHint = "Aliran air terhalang  |  cari posisi lain"; return; }
             AimHint = Rimbara.UI.IndonesianText.WaterAction;
+        }
+
+        // ThirdPersonAim exposes the point the player would actually hit from the
+        // player origin, which can differ from the camera-centre hit because of
+        // the shoulder offset. Selection and suppression still use the camera
+        // ray; this only makes the nozzle converge on the true impact point.
+        private Vector3 ResolveNozzleTarget(Vector3 fallback)
+        {
+            if (aim == null)
+            {
+                if (rig == null) rig = GetComponent<VolunteerRig>();
+                if (rig != null) aim = rig.AimExtension;
+            }
+            if (aim != null && aim.isActiveAndEnabled)
+            {
+                Vector3 target = aim.AimTarget;
+                if (target.sqrMagnitude > 0.0001f) return target;
+            }
+            return fallback;
         }
 
         public bool ApplySpray(float deltaTime)

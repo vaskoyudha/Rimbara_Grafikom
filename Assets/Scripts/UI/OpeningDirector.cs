@@ -25,7 +25,6 @@ namespace Rimbara.UI
         [SerializeField] private Transform[] cameraPoses;
 
         private CinemachineBrain brain;
-        private bool brainWasEnabled;
         private bool ownsCamera;
         private Coroutine sequence;
 
@@ -81,12 +80,25 @@ namespace Rimbara.UI
             if (sequence != null || IsOpening || HasPlayed || flow.DiagnosticMode) return false;
             if (chapter.Progress == null || chapter.Progress.Stage != DisasterStage.Briefing) return false;
             IsOpening = true;
-            brainWasEnabled = brain != null && brain.enabled;
-            if (brain != null) brain.enabled = false;
             ownsCamera = true;
+            // The front-end backdrop owns the brain while a menu mode is active.
+            // Entering Cinematic makes it hand the camera back, so take ownership
+            // only after the mode change or the brain overwrites every shot.
             flow.BeginOpeningCinematic();
+            if (brain != null) brain.enabled = false;
             sequence = StartCoroutine(PlayOpening());
             return true;
+        }
+
+        /// <summary>Marks the opening prologue as already watched when resuming a saved session.</summary>
+        public void MarkCompleted()
+        {
+            if (sequence != null) { StopCoroutine(sequence); sequence = null; }
+            IsOpening = false;
+            HasPlayed = true;
+            if (overlay != null) overlay.SetActive(false);
+            if (skip != null) skip.gameObject.SetActive(false);
+            ReleaseCamera();
         }
 
         private IEnumerator PlayOpening()
@@ -144,8 +156,11 @@ namespace Rimbara.UI
 
         private void ReleaseCamera()
         {
-            if (ownsCamera && brain != null) brain.enabled = brainWasEnabled;
+            if (!ownsCamera) return;
             ownsCamera = false;
+            // The opening always hands off to gameplay, so the gameplay
+            // Cinemachine camera must own the brain again or the view freezes.
+            if (brain != null) brain.enabled = true;
         }
 
         private void OnDestroy()

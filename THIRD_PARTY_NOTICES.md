@@ -104,6 +104,35 @@ The card inset sprite under `Assets/Art/UI/Panels/` was converted to PNG from a
 
 - `panel_rect_tinted-dark_bracket_03.svg` (`https://cdn.freegameui.net/svg/panel/rect/tinted-dark/panel_rect_tinted-dark_bracket_03.svg`) -> `Assets/Art/UI/Panels/CardInset_DarkGoldBracket.png`
 
+## game-icons.net interface icons
+
+The HUD briefing and restoration icons under `Assets/Art/UI/Icons/` were
+converted to white-on-transparent PNGs (then tinted at runtime) from
+**game-icons.net** works, licensed **CC BY 3.0**:
+
+- `flame.svg` by **Carl Olsen** (`https://game-icons.net/1x1/carl-olsen/flame.html`) -> `Assets/Art/UI/Icons/Icon_Fire.png`
+- `brick-pile.svg` by **Delapouite** (`https://game-icons.net/1x1/delapouite/brick-pile.html`) -> `Assets/Art/UI/Icons/Icon_Rubble.png`
+- `sprout.svg` by **Lorc** (`https://game-icons.net/1x1/lorc/sprout.html`) -> `Assets/Art/UI/Icons/Icon_Seedling.png`
+- `compass.svg` by **Lorc** (`https://game-icons.net/1x1/lorc/compass.html`) -> `Assets/Art/UI/Icons/Icon_Zone.png`
+- `pine-tree.svg` by **Lorc** (`https://game-icons.net/1x1/lorc/pine-tree.html`) -> `Assets/Art/UI/Icons/Icon_Tree.png`
+
+Modifications: original 512x512 SVGs rasterised to 256x256 and recoloured to a
+single white silhouette so the UI can tint them. The originals remain under the
+authors' CC BY 3.0 terms; attribution above is the required credit.
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+
+## Fire hose nozzle (Sketchfab)
+
+- **Fire Extinguishing Nozzle** by **Lite** (@L1kePotato), Sketchfab.
+- Source mesh: `Assets/Art/Characters/Equipment/FireHoseNozzle.fbx`; base-colour
+  texture `Assets/Art/Textures/FireHoseNozzle_BaseColor.png` (downscaled from the
+  original 2048 px map).
+- Licence: **Creative Commons Attribution 4.0 (CC BY 4.0)**. Commercial use is
+  allowed; the author must be credited. Full notice:
+  `Assets/RIMBARA/Licenses/FireHoseNozzle_Sketchfab_CC-BY.txt`.
+- [Model page](https://sketchfab.com/3d-models/fire-extinguishing-nozzle-a651174308754528aaf2194c8e6f2616)
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 ## Original project content
 
 RIMBARA's gameplay scripts, mission/profile setup, scene/UI/effect generators,
@@ -113,3 +142,12 @@ does not relicense any third-party code, mesh, animation, font, or texture.
 Before making this repository public or redistributing source separately,
 review the relevant asset terms or replace assets whose source cannot be
 redistributed in the intended manner.
+
+## game-icons.net icons (CC BY 3.0)
+
+The following UI icons are from game-icons.net, licensed CC BY 3.0:
+
+| File | Icon | Author | Source |
+| :--- | :--- | :--- | :--- |
+| `Assets/Art/UI/Icons/Icon_Hand.png` | hand | Lorc | https://game-icons.net/1x1/lorc/hand.html |
+| `Assets/Art/UI/Icons/Icon_Water.png` | water-drop | Lorc | https://game-icons.net/1x1/lorc/water-drop.html |

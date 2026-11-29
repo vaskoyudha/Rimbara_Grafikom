@@ -42,49 +42,130 @@ namespace Rimbara.UI
 
         private void Awake()
         {
+            EnsureUiAudio();
             state.ProgressChanged += RefreshProgress;
             missions.MissionChanged += RefreshMission;
             flow.ModeChanged += RefreshMode;
             actor.ActionPerformed += ShowAction;
-            view.Start.onClick.AddListener(flow.ShowZoneSelect);
+            view.Start.onClick.AddListener(flow.StartNewGame);
+            if (view.Continue != null) view.Continue.onClick.AddListener(flow.Continue);
+            if (view.NameConfirm != null) view.NameConfirm.onClick.AddListener(ConfirmName);
+            if (view.NameBack != null) view.NameBack.onClick.AddListener(flow.ShowMenu);
+            if (view.NameInput != null) view.NameInput.onSubmit.AddListener(_ => ConfirmName());
             view.Begin.onClick.AddListener(flow.Begin);
             if (view.ZoneABegin != null) view.ZoneABegin.onClick.AddListener(flow.ShowBriefing);
             view.OpenControls.onClick.AddListener(flow.ShowControls);
             if (view.OpenSettings != null) view.OpenSettings.onClick.AddListener(flow.ShowSettings);
+            if (view.OpenAchievements != null) view.OpenAchievements.onClick.AddListener(flow.ShowAchievements);
             view.ControlsBack.onClick.AddListener(flow.ShowMenu);
             view.BriefingBack.onClick.AddListener(flow.ShowZoneSelect);
             if (view.SettingsBack != null) view.SettingsBack.onClick.AddListener(flow.ShowMenu);
+            if (view.AchievementsBack != null) view.AchievementsBack.onClick.AddListener(flow.ShowMenu);
             if (view.ZoneSelectBack != null) view.ZoneSelectBack.onClick.AddListener(flow.ShowMenu);
             view.Resume.onClick.AddListener(flow.Resume);
             view.PauseMenu.onClick.AddListener(flow.ReturnToMenu);
             view.Replay.onClick.AddListener(flow.Replay);
             view.VictoryMenu.onClick.AddListener(flow.ReturnToMenu);
             foreach (var button in view.Quit) button.onClick.AddListener(flow.Quit);
+
             view.Volume.SetValueWithoutNotify(audioSystem.Volume);
+            UpdateVolumeValue(audioSystem.Volume);
             view.Volume.onValueChanged.AddListener(val =>
             {
                 audioSystem.SetVolume(val);
+                UpdateVolumeValue(val);
                 if (view.MenuScreens != null) view.MenuScreens.SyncVolumeFromPause(val);
             });
             if (view.MenuScreens != null) view.MenuScreens.Bind(audioSystem, view.Volume);
+            if (view.Ambience != null)
+            {
+                view.Ambience.SetValueWithoutNotify(audioSystem.AmbienceVolume);
+                UpdateAmbienceValue(audioSystem.AmbienceVolume);
+                view.Ambience.onValueChanged.AddListener(val =>
+                {
+                    audioSystem.SetAmbienceVolume(val);
+                    UpdateAmbienceValue(val);
+                    if (view.MenuScreens != null) view.MenuScreens.SyncAmbienceFromPause(val);
+                });
+                if (view.MenuScreens != null) view.MenuScreens.BindAmbience(view.Ambience);
+            }
+            if (view.Sensitivity != null)
+            {
+                float saved = Mathf.Clamp(PlayerPrefs.GetFloat(VolunteerRig.SensitivityPrefKey, 1f), 0.25f, 2f);
+                view.Sensitivity.SetValueWithoutNotify(saved);
+                ApplySensitivity(saved);
+                view.Sensitivity.onValueChanged.AddListener(ApplySensitivity);
+            }
             if (view.Waypoint != null && view.Waypoint.transform.parent != null)
             {
                 HudTheme.ApplyReadableShadow(view.Waypoint, 0.25f);
                 waypointArrow = view.Waypoint.transform.parent.GetComponentInChildren<WaypointArrow3D>(true);
-                Transform dist = view.Waypoint.transform.parent.Find("Waypoint distance");
-                if (dist != null)
-                {
-                    waypointDistance = dist.GetComponent<TMPro.TMP_Text>();
-                    HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
-                }
+                waypointDistance = view.WaypointDistance;
+                if (waypointDistance != null) HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
             }
+        }
+
+        private void EnsureUiAudio()
+        {
+            Transform root = view != null && view.Canvas != null ? view.Canvas.transform : transform;
+            if (root.GetComponent<UiAudio>() == null) root.gameObject.AddComponent<UiAudio>();
         }
 
         private void Start()
         {
+            SyncAudioSliders();
+            ApplyPlayerName();
             RefreshProgress(state.Snapshot);
             RefreshMission(missions.Stage);
             RefreshMode(flow.Mode);
+        }
+
+        private void ApplyPlayerName()
+        {
+            if (view != null && view.VolunteerName != null)
+                view.VolunteerName.text = PlayerProfile.Name.ToUpperInvariant();
+        }
+
+        private void ConfirmName()
+        {
+            if (flow == null || view == null || view.NameInput == null) return;
+            if (flow.ConfirmName(view.NameInput.text))
+            {
+                ApplyPlayerName();
+                return;
+            }
+            view.NameInput.ActivateInputField();
+        }
+
+        private void SyncNameEntry(ScreenMode mode)
+        {
+            if (view.NameInput == null) return;
+            if (mode == ScreenMode.NameEntry)
+            {
+                view.NameInput.SetTextWithoutNotify(PlayerProfile.HasName ? PlayerProfile.Name : string.Empty);
+                view.NameInput.ActivateInputField();
+            }
+            else
+            {
+                view.NameInput.DeactivateInputField();
+            }
+        }
+
+        private void SyncAudioSliders()
+        {
+            if (audioSystem == null) return;
+            if (view.Volume != null)
+            {
+                view.Volume.SetValueWithoutNotify(audioSystem.Volume);
+                UpdateVolumeValue(audioSystem.Volume);
+                if (view.MenuScreens != null) view.MenuScreens.SyncVolumeFromPause(audioSystem.Volume);
+            }
+            if (view.Ambience != null)
+            {
+                view.Ambience.SetValueWithoutNotify(audioSystem.AmbienceVolume);
+                UpdateAmbienceValue(audioSystem.AmbienceVolume);
+                if (view.MenuScreens != null) view.MenuScreens.SyncAmbienceFromPause(audioSystem.AmbienceVolume);
+            }
         }
 
         private void Update()
@@ -172,13 +253,31 @@ namespace Rimbara.UI
         {
             view.Gameplay.SetActive(mode == ScreenMode.Playing || mode == ScreenMode.Paused);
             view.Menu.SetActive(mode == ScreenMode.Menu);
+            if (view.NameEntry != null) view.NameEntry.SetActive(mode == ScreenMode.NameEntry);
+            SyncNameEntry(mode);
             if (view.ZoneSelect != null) view.ZoneSelect.SetActive(mode == ScreenMode.ZoneSelect);
             if (view.Settings != null) view.Settings.SetActive(mode == ScreenMode.Settings);
+            if (view.Achievements != null) view.Achievements.SetActive(mode == ScreenMode.Achievements);
             view.Briefing.SetActive(mode == ScreenMode.Briefing);
             view.Controls.SetActive(mode == ScreenMode.Controls);
             view.Pause.SetActive(mode == ScreenMode.Paused);
             view.Victory.SetActive(mode == ScreenMode.Victory);
             view.Dimmer.SetActive(mode != ScreenMode.Playing);
+            if (view.Dimmer.TryGetComponent(out UnityEngine.UI.Image dim))
+            {
+                // In-game popups (pause, inventory) sit over live gameplay, so they
+                // need a heavier scrim than the menu-style screens.
+                Color dimColor = dim.color;
+                dimColor.a = mode == ScreenMode.Paused || mode == ScreenMode.Inventory ? 0.72f : 0.40f;
+                dim.color = dimColor;
+            }
+            if (view.MenuScreens != null)
+            {
+                if (mode == ScreenMode.Menu) view.MenuScreens.RefreshContinueState(flow.CanContinue);
+                RestorationScore s = RestorationScore.From(state.Snapshot, 1);
+                view.MenuScreens.SyncGameplayBadges(s.Fires, s.FireGoal, s.Trees, mode == ScreenMode.Playing, mode == ScreenMode.Victory);
+                if (mode == ScreenMode.Achievements) view.MenuScreens.RefreshAchievements();
+            }
             if (mode == ScreenMode.ZoneSelect && view.MenuScreens != null)
             {
                 float frac = missions.DisasterChapter != null
@@ -212,6 +311,27 @@ namespace Rimbara.UI
             if (missions != null) missions.MissionChanged -= RefreshMission;
             if (flow != null) flow.ModeChanged -= RefreshMode;
             if (actor != null) actor.ActionPerformed -= ShowAction;
+        }
+
+        private void UpdateVolumeValue(float value)
+        {
+            if (view.VolumeValue != null)
+                view.VolumeValue.text = Mathf.RoundToInt(Mathf.Clamp01(value) * 100f) + "%";
+        }
+
+        private void UpdateAmbienceValue(float value)
+        {
+            if (view.AmbienceValue != null)
+                view.AmbienceValue.text = Mathf.RoundToInt(Mathf.Clamp01(value) * 100f) + "%";
+        }
+
+        private void ApplySensitivity(float value)
+        {
+            float clamped = Mathf.Clamp(value, 0.25f, 2f);
+            if (rig != null) rig.SetLookSensitivity(clamped);
+            if (view.SensitivityValue != null)
+                view.SensitivityValue.text = Mathf.RoundToInt(clamped * 100f) + "%";
+            PlayerPrefs.SetFloat(VolunteerRig.SensitivityPrefKey, clamped);
         }
     }
 }

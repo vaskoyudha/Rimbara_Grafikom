@@ -19,6 +19,7 @@ namespace Rimbara.UI
         [SerializeField] private Button skip;
         [SerializeField] private AudioSource music;
         [SerializeField] private Transform[] cameraPoses;
+        [SerializeField] private GameEventChannel transitionChannel;
         private CinemachineBrain brain;
         private bool brainWasEnabled;
         private bool ownsCamera;
@@ -57,7 +58,12 @@ namespace Rimbara.UI
                     SequenceSeconds += Time.unscaledDeltaTime;
                     float alpha = SequenceSeconds < 1f ? SequenceSeconds : SequenceSeconds > 5f ? 6f - SequenceSeconds : 1f;
                     fade.color = new Color(0.025f, 0.045f, 0.03f, Mathf.Clamp01(alpha));
-                    if (!applied && SequenceSeconds >= 2.5f) { environment.Apply(); applied = true; }
+                    if (!applied && SequenceSeconds >= 2.5f)
+                    {
+                        if (transitionChannel != null) transitionChannel.Raise();
+                        else environment.Apply();
+                        applied = true;
+                    }
                 }
                 yield return null;
             }

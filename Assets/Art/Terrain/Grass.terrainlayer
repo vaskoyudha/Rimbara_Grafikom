@@ -8,8 +8,8 @@ TerrainLayer:
   m_PrefabAsset: {fileID: 0}
   m_Name: Grass
   m_DiffuseTexture: {fileID: 2800000, guid: 75c5fa47d1f3b3e4592a12a4158ed2d6, type: 3}
-  m_NormalMapTexture: {fileID: 0}
-  m_MaskMapTexture: {fileID: 0}
+  m_NormalMapTexture: {fileID: 2800000, guid: 440be66d71848fe4fa7bbdb16f1f056e, type: 3}
+  m_MaskMapTexture: {fileID: 2800000, guid: 8cea2bae5a6a3eb529704550e38c6c22, type: 3}
   m_TileSize: {x: 9, y: 9}
   m_TileOffset: {x: 0, y: 0}
   m_Specular: {r: 0, g: 0, b: 0, a: 0}

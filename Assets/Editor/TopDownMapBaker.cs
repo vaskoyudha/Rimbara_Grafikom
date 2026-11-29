@@ -209,7 +209,7 @@ namespace Rimbara.Editor
                 {
                     float u = (px + 0.5f) / s * 2f - 1f;
                     float v = (py + 0.5f) / s * 2f - 1f;
-                    // Sharp GTA-style arrowhead pointing +V (up), notched bottom
+                    // Sharp map arrowhead pointing +V (up), notched bottom
                     bool insideOuter = v <= 0.76f - Mathf.Abs(u) * 1.38f && v >= -0.62f + Mathf.Abs(u) * 0.45f && v >= -0.68f;
                     bool insideInner = v <= 0.58f - Mathf.Abs(u) * 1.38f && v >= -0.44f + Mathf.Abs(u) * 0.45f && v >= -0.50f;
                     if (insideInner)

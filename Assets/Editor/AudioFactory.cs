@@ -26,7 +26,6 @@ namespace Rimbara.Editor
                 }
                 return sample;
             });
-            Ensure("FireCrackle", 3f, 89, (t, noise, smooth) => noise * (0.09f + 0.12f * Mathf.Pow(Mathf.Sin(t * 37f), 8f)) + smooth * 1.5f);
             Ensure("WaterSpray", 2f, 15, (t, noise, smooth) => noise * 0.12f + smooth * 3f);
             Ensure("CollectSeedling", 0.35f, 2, (t, noise, smooth) => Tone(740f + 160f * t, t) * Envelope(t, 0.35f) * 0.25f);
             Ensure("PlantTree", 0.8f, 2, (t, noise, smooth) =>
@@ -39,6 +38,7 @@ namespace Rimbara.Editor
         }
 
         public static AudioClip Clip(string name) => AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/" + name + ".wav");
+        public static AudioClip FireLoop() => AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/FireLoop.ogg");
         public static AudioClip EnsureRiverFlow()
         {
             Ensure("RecoveryRiverFlow", 8f, 167010, (t, noise, smooth) =>

@@ -23,6 +23,7 @@ namespace Rimbara.UI
         public Color Muted = new Color32(0xA8, 0x94, 0x72, 0xFF);
 
         [Header("Windows")]
+        public Sprite GameLogo;
         public Sprite Window;
         public Sprite ParchmentPanel;
         public Sprite Popup;
@@ -32,6 +33,7 @@ namespace Rimbara.UI
         public Sprite RowInset;
         public Sprite Divider;
         public Sprite Ribbon;
+        public Sprite CardSurface;
 
         [Header("Radar Map")]
         public Sprite WorldMap;
@@ -57,6 +59,10 @@ namespace Rimbara.UI
         public Sprite ButtonSecondaryHover;
         public Sprite ButtonSecondaryPressed;
         public Sprite ButtonSecondaryDisabled;
+        public Sprite ButtonAccentNormal;
+        public Sprite ButtonAccentPressed;
+        public Sprite ButtonTertiaryNormal;
+        public Sprite ButtonTertiaryHover;
 
         [Header("Bars")]
         public Sprite BarFrame;
@@ -78,8 +84,12 @@ namespace Rimbara.UI
         public Sprite Dropdown;
         public Sprite InputField;
 
+        [Header("Portraits")]
+        public Sprite VolunteerPortrait;
+
         [Header("Slots")]
         public Sprite SlotEmpty;
+        public Sprite SlotFramed;
         public Sprite SlotSelected;
         public Sprite SlotLocked;
 
@@ -89,6 +99,13 @@ namespace Rimbara.UI
         public Sprite IconBag;
         public Sprite IconCleanup;
         public Sprite IconEmber;
+        public Sprite IconFire;
+        public Sprite IconRubble;
+        public Sprite IconSeedling;
+        public Sprite IconZone;
+        public Sprite IconTree;
+        public Sprite IconHand;
+        public Sprite IconWater;
 
         public bool IsComplete => MissingRoles().Count == 0;
 

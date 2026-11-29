@@ -37,6 +37,7 @@ namespace Rimbara.Editor
             if (kit.HeadingFont == null || kit.BodyFont == null)
                 Debug.LogWarning("No TMP font found; import TMP Essential Resources or assign fonts manually.");
 
+            kit.GameLogo = LoadLogoSprite("Assets/Art/UI/RimbaraLogo.png");
             kit.Window = FindSprite(root, "Panel_WoodFrame");
             kit.ParchmentPanel = FindSprite(root, "Panel_Parchment") ?? kit.Window;
             kit.Popup = FindSprite(root, "Panel_Runestone") ?? kit.Window;
@@ -48,15 +49,23 @@ namespace Rimbara.Editor
             Sprite externalDivider = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/Dividers/ElegantDivider_Ornate.png");
             kit.Divider = externalDivider != null ? externalDivider : FindSprite(root, "Divider_Gold");
             kit.Ribbon = FindSprite(root, "Ornament_Horizontal");
+            kit.CardSurface = FindSprite(root, "Tile_Wood") ?? kit.Window;
 
-            kit.ButtonPrimaryNormal = FindSprite(root, "Button_Crimson");
-            kit.ButtonPrimaryHover = FindSprite(root, "Button_Crimson_Gilded") ?? kit.ButtonPrimaryNormal;
-            kit.ButtonPrimaryPressed = FindSprite(root, "Button_Crimson_Gilded") ?? kit.ButtonPrimaryNormal;
+            // Olive reads as growth/restoration and sits better on the wood frame
+            // than the old crimson plate. Keep the gilded variant as the resting
+            // plate so the gold border stays visible; hover/press use scale feedback.
+            kit.ButtonPrimaryNormal = FindSprite(root, "Button_Olive_Gilded") ?? FindSprite(root, "Button_Olive");
+            kit.ButtonPrimaryHover = FindSprite(root, "Button_Olive_Gilded") ?? kit.ButtonPrimaryNormal;
+            kit.ButtonPrimaryPressed = FindSprite(root, "Button_Olive") ?? kit.ButtonPrimaryNormal;
             kit.ButtonPrimaryDisabled = FindSprite(root, "Button_Wood_Dark") ?? kit.ButtonPrimaryNormal;
-            kit.ButtonSecondaryNormal = FindSprite(root, "Button_Wood") ?? kit.ButtonPrimaryNormal;
+            kit.ButtonSecondaryNormal = FindSprite(root, "Button_Leather") ?? FindSprite(root, "Button_Wood");
             kit.ButtonSecondaryHover = FindSprite(root, "Button_Leather") ?? kit.ButtonSecondaryNormal;
             kit.ButtonSecondaryPressed = FindSprite(root, "Button_Wood_Dark") ?? kit.ButtonSecondaryNormal;
-            kit.ButtonSecondaryDisabled = FindSprite(root, "Button_Leather") ?? kit.ButtonSecondaryNormal;
+            kit.ButtonSecondaryDisabled = FindSprite(root, "Button_Wood_Dark") ?? kit.ButtonSecondaryNormal;
+            kit.ButtonAccentNormal = FindSprite(root, "Button_Crimson_Gilded") ?? kit.ButtonPrimaryNormal;
+            kit.ButtonAccentPressed = FindSprite(root, "Button_Crimson") ?? kit.ButtonAccentNormal;
+            kit.ButtonTertiaryNormal = FindSprite(root, "Slot_Emerald") ?? kit.SlotSelected;
+            kit.ButtonTertiaryHover = FindSprite(root, "Slot_Emerald_Glow") ?? kit.ButtonTertiaryNormal;
 
             kit.BarFrame = FindSprite(root, "Track_Dark");
             kit.BarHealthFill = FindSprite(root, "Bar_Fill_Red");
@@ -77,6 +86,7 @@ namespace Rimbara.Editor
             kit.InputField = FindSprite(root, "Tile_Parchment");
 
             kit.SlotEmpty = FindSprite(root, "Slot_Bone");
+            kit.SlotFramed = FindSprite(root, "Slot_Bone_Framed") ?? kit.SlotEmpty;
             kit.SlotSelected = FindSprite(root, "Slot_Emerald_Glow");
             kit.SlotLocked = FindSprite(root, "Slot_Obsidian_Deep");
 
@@ -85,6 +95,15 @@ namespace Rimbara.Editor
             kit.IconBag = FindSprite(root, "Backpack");
             kit.IconCleanup = FindSprite(root, "Broom_Color");
             kit.IconEmber = FindSprite(root, "Feather_Color");
+
+            kit.IconFire = LoadIcon("Icon_Fire");
+            kit.IconRubble = LoadIcon("Icon_Rubble");
+            kit.IconSeedling = LoadIcon("Icon_Seedling");
+            kit.IconZone = LoadIcon("Icon_Zone");
+            kit.IconTree = LoadIcon("Icon_Tree");
+            kit.IconHand = LoadIcon("Icon_Hand");
+            kit.IconWater = LoadIcon("Icon_Water");
+            kit.VolunteerPortrait = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/VolunteerPortrait.png");
 
             kit.WorldMap = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.MapPath);
             kit.RadarBezel = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.BezelPath);
@@ -164,6 +183,41 @@ namespace Rimbara.Editor
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .Select(AssetDatabase.LoadAssetAtPath<TMP_FontAsset>)
                 .FirstOrDefault(f => f != null);
+
+        private static Sprite LoadLogoSprite(string path)
+        {
+            if (AssetImporter.GetAtPath(path) is TextureImporter importer)
+            {
+                bool dirty = false;
+                if (importer.textureType != TextureImporterType.Sprite)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    dirty = true;
+                }
+                if (importer.spriteImportMode != SpriteImportMode.Single)
+                {
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    dirty = true;
+                }
+                if (!importer.alphaIsTransparency)
+                {
+                    importer.alphaIsTransparency = true;
+                    dirty = true;
+                }
+                if (importer.mipmapEnabled)
+                {
+                    importer.mipmapEnabled = false;
+                    dirty = true;
+                }
+                if (dirty) importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        private static Sprite LoadIcon(string name)
+        {
+            return LoadLogoSprite("Assets/Art/UI/Icons/" + name + ".png");
+        }
 
         private static Sprite FindSprite(string root, params string[] keywords)
         {

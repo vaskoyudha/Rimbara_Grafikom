@@ -6,6 +6,8 @@ namespace Rimbara.Tests
     public sealed class IndonesianTextTests
     {
         [TestCase("Start restoration label", "MULAI PEMULIHAN")]
+        [TestCase("Name entry title", "SIAPA NAMAMU?")]
+        [TestCase("Name entry confirm label", "LANJUTKAN")]
         [TestCase("Help title", "CARA BERMAIN")]
         [TestCase("Pause title", "PERMAINAN DIJEDA")]
         [TestCase("Victory title", "AWAL YANG BERSIH")]
@@ -15,9 +17,9 @@ namespace Rimbara.Tests
             Assert.That(IndonesianText.Labels[label], Is.EqualTo(expected));
         }
 
-        [TestCase("MISSION COORDINATOR", "KOORDINATOR MISI")]
-        [TestCase("REMAINING FIRE", "TITIK API")]
-        [TestCase("DESIGNATED DEBRIS", "PUING BERTANDA")]
+        [TestCase("MISSION COORDINATOR", "TEMUI KOORDINATOR")]
+        [TestCase("REMAINING FIRE", "PADAMKAN API")]
+        [TestCase("DESIGNATED DEBRIS", "BERSIHKAN PUING")]
         [TestCase("EMERGENCY MISSION POST", "POSKO DARURAT")]
         public void WorldLabelsTranslateWithoutChangingHierarchyNames(string source, string expected)
         {

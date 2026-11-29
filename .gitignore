@@ -53,3 +53,9 @@ mono_crash.*.blob
 # Role-to-sprite mapping generated from the local kit (run RIMBARA/UI/Build Fantastic theme).
 /Assets/UI/FantasticUiKit.asset
 /Assets/UI/FantasticUiKit.asset.meta
+
+# Local scratch probes, not part of the game
+AgentScripts/
+
+# Local profiler captures
+/ProfilerCaptures/

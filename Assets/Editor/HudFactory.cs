@@ -1,3 +1,4 @@
+using Rimbara.Inventory;
 using Rimbara.UI;
 using TMPro;
 using UnityEngine;
@@ -47,11 +48,18 @@ namespace Rimbara.Editor
             references.Gameplay = Layer(canvasObject.transform, "Gameplay HUD");
             Transform hud = references.Gameplay.transform;
 
-            Image mission = Panel(hud, "Mission card", new Vector2(-541f, 331f), new Vector2(470f, 190f), Ink);
-            references.MissionNumber = Label(mission.transform, "Mission number", new Vector2(22f, -17f), new Vector2(425f, 20f), "MISI LAPANGAN    01 / 05", 12f, Muted);
+            Image volunteer = Panel(hud, "Volunteer card", new Vector2(-541f, 331f), new Vector2(320f, 132f), Ink);
+            BuildVolunteerCard(volunteer.transform);
+
+            Image equipment = Panel(hud, "Equipment card", new Vector2(-541f, 187f), new Vector2(320f, 124f), Ink);
+            BuildEquipmentCard(equipment.transform);
+            equipment.gameObject.AddComponent<QuickSlotHud>();
+
+            Image missionStrip = Panel(hud, "Mission strip", Vector2.zero, new Vector2(600f, 92f), Ink);
+            references.MissionNumber = Label(missionStrip.transform, "Mission number", new Vector2(18f, -10f), new Vector2(564f, 18f), "MISI LAPANGAN    01 / 05", 12f, Muted);
             references.MissionNumber.characterSpacing = 1.8f;
-            references.MissionTitle = Label(mission.transform, "Mission title", new Vector2(22f, -45f), new Vector2(425f, 40f), "KEDATANGAN", 29f, Green, FontStyles.Bold);
-            references.MissionDescription = Label(mission.transform, "Mission description", new Vector2(22f, -94f), new Vector2(425f, 78f), "Datangi posko darurat. Tekan E untuk berbicara dengan koordinator.", 18f, Light);
+            references.MissionTitle = Label(missionStrip.transform, "Mission title", new Vector2(18f, -30f), new Vector2(564f, 28f), "KEDATANGAN", 20f, Green, FontStyles.Bold);
+            references.MissionDescription = Label(missionStrip.transform, "Mission description", new Vector2(18f, -60f), new Vector2(564f, 26f), "Datangi posko darurat. Tekan E untuk berbicara dengan koordinator.", 13f, Light);
 
             Image counters = Panel(hud, "Restoration counters", new Vector2(614f, 328f), new Vector2(324f, 196f), Ink);
             references.Seedlings = Label(counters.transform, "Seedling counter", new Vector2(20f, -19f), new Vector2(290f, 45f), "SEEDLINGS   0 / 5", 16f, Light);
@@ -73,9 +81,6 @@ namespace Rimbara.Editor
             references.Toast = Label(toast.transform, "Feedback text", new Vector2(22f, -12f), new Vector2(786f, 37f), "", 18f, Light);
             references.Toast.alignment = TextAlignmentOptions.Center;
             toast.gameObject.SetActive(false);
-            Image controlsPill = Panel(hud, "Controls reminder", new Vector2(-476f, -414f), new Vector2(600f, 31f), new Color(0.045f, 0.10f, 0.08f, 0.84f));
-            Label(controlsPill.transform, "Controls text", new Vector2(13f, -6f), new Vector2(575f, 22f), "WASD move   /   SHIFT run   /   E interact   /   LEFT MOUSE water   /   ESC pause", 12f, Muted);
-
             Image map = Panel(hud, "Arunika field map", new Vector2(681f, -315f), new Vector2(190f, 220f), Ink);
             TMP_Text mapTitle = Label(map.transform, "Map title", new Vector2(16f, -13f), new Vector2(158f, 20f), "ARUNIKA  <sprite name=\"diamond\" tint=1>  FIELD MAP", 11f, Muted, FontStyles.Bold);
             mapTitle.characterSpacing = 1f;
@@ -118,12 +123,10 @@ namespace Rimbara.Editor
 
             references.Briefing = Layer(canvasObject.transform, "Briefing screen");
             Image briefing = Panel(references.Briefing.transform, "Volunteer briefing", Vector2.zero, new Vector2(820f, 660f), Ink);
-            Label(briefing.transform, "Briefing eyebrow", new Vector2(46f, -34f), new Vector2(728f, 25f), "VOLUNTEER POST  <sprite name=\"diamond\" tint=1>  ARUNIKA FOREST", 13f, Amber, FontStyles.Bold).characterSpacing = 2f;
             Label(briefing.transform, "Briefing title", new Vector2(46f, -80f), new Vector2(728f, 67f), "YOUR FIRST DAY", 48f, Green, FontStyles.Bold);
             Label(briefing.transform, "Briefing story", new Vector2(46f, -163f), new Vector2(728f, 99f), "The fire has passed, but the forest still needs you. From this volunteer post, follow the amber marker to inspect the damage. Then bring native trees back to the planting area and put out the last flames.", 22f, Light);
             Label(briefing.transform, "Briefing steps", new Vector2(46f, -295f), new Vector2(728f, 130f), "01  KEDATANGAN  /  Periksa hutan\n02  TANAM MASA DEPAN  /  Kumpulkan dan tanam bibit\n03  PADAMKAN API  /  Bidik dan tahan klik kiri\n04  KEMBALIKAN KEHIDUPAN  /  Bersihkan sungai dan habitat\n05  JANJI UNTUK HUTAN  /  Bibit terakhir dan titik pandang", 20f, Light);
             references.BriefingTargets = Label(briefing.transform, "Briefing targets", new Vector2(46f, -451f), new Vector2(728f, 30f), "5 NATIVE SEEDLINGS  <sprite name=\"diamond\" tint=1>  5 TREES  <sprite name=\"diamond\" tint=1>  10 FIRES", 15f, Amber, FontStyles.Bold);
-            Label(briefing.transform, "No fail promise", new Vector2(46f, -493f), new Vector2(728f, 32f), "No timer. No damage. No water limit. Take the time you need.", 17f, Muted);
             references.Begin = Button(briefing.transform, "Enter Arunika", new Vector2(46f, -555f), new Vector2(546f, 59f), "ENTER ARUNIKA", true);
             references.BriefingBack = Button(briefing.transform, "Briefing back", new Vector2(610f, -555f), new Vector2(164f, 59f), "BACK", false);
 
@@ -136,15 +139,35 @@ namespace Rimbara.Editor
             references.ControlsBack = Button(help.transform, "Help back", new Vector2(45f, -555f), new Vector2(670f, 58f), "BACK TO MENU", true);
 
             references.Pause = Layer(canvasObject.transform, "Pause screen");
-            Image pause = Panel(references.Pause.transform, "Pause card", Vector2.zero, new Vector2(510f, 485f), Ink);
-            Label(pause.transform, "Pause eyebrow", new Vector2(38f, -30f), new Vector2(434f, 26f), "TAKE A BREATH", 13f, Amber, FontStyles.Bold);
-            Label(pause.transform, "Pause title", new Vector2(38f, -76f), new Vector2(434f, 61f), "FIELD PAUSE", 41f, Green, FontStyles.Bold);
-            Label(pause.transform, "Pause description", new Vector2(38f, -152f), new Vector2(434f, 42f), "Your mission is safe. Resume when you are ready.", 19f, Light);
-            Label(pause.transform, "Volume label", new Vector2(38f, -217f), new Vector2(434f, 24f), "MASTER VOLUME", 12f, Muted, FontStyles.Bold);
-            references.Volume = Slider(pause.transform, new Vector2(38f, -258f), new Vector2(434f, 25f));
-            references.Resume = Button(pause.transform, "Resume mission", new Vector2(38f, -318f), new Vector2(434f, 58f), "RESUME MISSION", true);
-            references.PauseMenu = Button(pause.transform, "Pause return menu", new Vector2(38f, -391f), new Vector2(266f, 51f), "RETURN TO MENU", false);
-            Button pauseQuit = Button(pause.transform, "Pause quit", new Vector2(322f, -391f), new Vector2(150f, 51f), "QUIT", false);
+            Image pause = Panel(references.Pause.transform, "Pause card", Vector2.zero, new Vector2(540f, 540f), Ink);
+            Image pauseHeader = Panel(pause.transform, "Pause header badge", Vector2.zero, new Vector2(320f, 46f),
+                kit.CardInset != null ? Color.white : new Color(0.08f, 0.05f, 0.03f, 0.96f));
+            pauseHeader.sprite = kit.CardInset != null ? kit.CardInset : kit.Tooltip;
+            pauseHeader.type = Image.Type.Sliced;
+            RectTransform pauseHeaderRect = pauseHeader.rectTransform;
+            pauseHeaderRect.anchorMin = pauseHeaderRect.anchorMax = new Vector2(0.5f, 1f);
+            pauseHeaderRect.pivot = new Vector2(0.5f, 0.5f);
+            pauseHeaderRect.anchoredPosition = Vector2.zero;
+            TMP_Text pauseEyebrow = Label(pauseHeader.transform, "Pause eyebrow", Vector2.zero, new Vector2(300f, 40f), "MENU", 28f, Amber, FontStyles.Bold);
+            pauseEyebrow.alignment = TextAlignmentOptions.Center;
+            pauseEyebrow.characterSpacing = 2f;
+            Label(pause.transform, "Pause title", new Vector2(53f, -54f), new Vector2(434f, 54f), "FIELD PAUSE", 38f, Green, FontStyles.Bold);
+            Label(pause.transform, "Pause description", new Vector2(53f, -118f), new Vector2(434f, 38f), "Your mission is safe. Resume when you are ready.", 18f, Light);
+            Image pauseDivider = ChildPanel(pause.transform, "Pause divider", new Vector2(53f, -168f), new Vector2(434f, 10f), Color.white);
+            pauseDivider.sprite = kit.Divider != null ? kit.Divider : kit.Ribbon;
+            pauseDivider.type = Image.Type.Simple;
+            Label(pause.transform, "Pause settings header", new Vector2(53f, -190f), new Vector2(434f, 18f), "OPTIONS", 12f, Amber, FontStyles.Bold).characterSpacing = 2f;
+            Label(pause.transform, "Volume label", new Vector2(53f, -218f), new Vector2(300f, 20f), "MASTER VOLUME", 12f, Muted, FontStyles.Bold);
+            references.VolumeValue = Label(pause.transform, "Volume value", new Vector2(367f, -218f), new Vector2(120f, 20f), "100%", 13f, Light, FontStyles.Bold);
+            references.VolumeValue.alignment = TextAlignmentOptions.Right;
+            references.Volume = Slider(pause.transform, "Volume slider", new Vector2(53f, -246f), new Vector2(434f, 24f), 0f, 1f, 0.65f);
+            Label(pause.transform, "Sensitivity label", new Vector2(53f, -284f), new Vector2(300f, 20f), "CAMERA SENSITIVITY", 12f, Muted, FontStyles.Bold);
+            references.SensitivityValue = Label(pause.transform, "Sensitivity value", new Vector2(367f, -284f), new Vector2(120f, 20f), "100%", 13f, Light, FontStyles.Bold);
+            references.SensitivityValue.alignment = TextAlignmentOptions.Right;
+            references.Sensitivity = Slider(pause.transform, "Sensitivity slider", new Vector2(53f, -312f), new Vector2(434f, 24f), 0.25f, 2f, 1f);
+            references.Resume = Button(pause.transform, "Resume mission", new Vector2(53f, -352f), new Vector2(434f, 54f), "RESUME MISSION", true);
+            references.PauseMenu = Button(pause.transform, "Pause return menu", new Vector2(53f, -424f), new Vector2(266f, 50f), "RETURN TO MENU", false);
+            Button pauseQuit = Button(pause.transform, "Pause quit", new Vector2(337f, -424f), new Vector2(150f, 50f), "QUIT", false);
 
             references.Victory = Layer(canvasObject.transform, "Ending screen");
             Image victory = Panel(references.Victory.transform, "Restoration ending", Vector2.zero, new Vector2(800f, 632f), Ink);
@@ -156,7 +179,13 @@ namespace Rimbara.Editor
             references.VictoryMenu = Button(victory.transform, "Victory return menu", new Vector2(384f, -524f), new Vector2(210f, 58f), "MENU", false);
             Button victoryQuit = Button(victory.transform, "Victory quit", new Vector2(612f, -524f), new Vector2(142f, 58f), "QUIT", false);
             references.Quit = new[] { menuQuit, pauseQuit, victoryQuit };
-            HudTheme.Apply(references.Canvas, kit);
+            HudCardCatalog.Tag(references.Canvas);
+            HudThemeBuilder.Apply(references.Canvas, kit);
+            references.NameEntry = FindNode(canvasObject.transform, "Name entry screen")?.gameObject;
+            references.NameInput = FindNode(canvasObject.transform, "Name input")?.GetComponent<TMP_InputField>();
+            references.NameConfirm = FindNode(canvasObject.transform, "Name confirm")?.GetComponent<Button>();
+            references.NameBack = FindNode(canvasObject.transform, "Name back")?.GetComponent<Button>();
+            references.VolunteerName = FindNode(canvasObject.transform, "Volunteer name")?.GetComponent<TMP_Text>();
             Transform safeArea = canvasObject.transform.Find("Safe area");
             references.SafeArea = safeArea != null ? safeArea.gameObject : null;
             references.Menu.SetActive(true);
@@ -166,6 +195,13 @@ namespace Rimbara.Editor
             references.Victory.SetActive(false);
             references.Gameplay.SetActive(false);
             return references;
+        }
+
+        private static Transform FindNode(Transform root, string name)
+        {
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+                if (t.name == name) return t;
+            return null;
         }
 
         private static GameObject Layer(Transform parent, string name)
@@ -189,6 +225,112 @@ namespace Rimbara.Editor
             rect.anchoredPosition = position;
             rect.sizeDelta = size;
             return rect;
+        }
+
+        internal static void InstallVolunteerCard(Transform card)
+        {
+            UiKit loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<UiKit>(FantasticThemeBuilder.AssetPath);
+            if (loaded == null)
+                throw new System.InvalidOperationException("Missing " + FantasticThemeBuilder.AssetPath);
+            kit = loaded;
+            font = loaded.HeadingFont;
+            rounded = loaded.Window;
+            BuildVolunteerCard(card);
+        }
+
+        private static void BuildVolunteerCard(Transform card)
+        {
+            Transform legacyPortrait = card.Find("Volunteer portrait");
+            if (legacyPortrait != null) Object.DestroyImmediate(legacyPortrait.gameObject);
+
+            Transform frame = card.Find("Volunteer portrait frame");
+            if (frame == null)
+                frame = ChildPanel(card, "Volunteer portrait frame", new Vector2(12f, -10f), new Vector2(100f, 112f), new Color(0.08f, 0.05f, 0.03f, 0.96f)).transform;
+            if (frame.Find("Volunteer portrait") == null)
+            {
+                Image portrait = ChildPanel(frame, "Volunteer portrait", new Vector2(6f, -6f), new Vector2(88f, 100f), Color.white);
+                portrait.preserveAspect = true;
+                portrait.raycastTarget = false;
+            }
+
+            if (card.Find("Volunteer name") == null)
+                Label(card, "Volunteer name", new Vector2(122f, -14f), new Vector2(186f, 26f), "RELAWAN ARUNIKA", 17f, Green, FontStyles.Bold);
+            if (card.Find("Volunteer role") == null)
+                Label(card, "Volunteer role", new Vector2(122f, -44f), new Vector2(186f, 16f), "PEMULIH HUTAN", 10f, Amber, FontStyles.Bold);
+            if (card.Find("Volunteer divider") == null)
+                ChildPanel(card, "Volunteer divider", new Vector2(122f, -66f), new Vector2(186f, 2f), new Color(0.86f, 0.68f, 0.28f, 0.92f));
+        }
+
+        internal static void InstallEquipmentCard(Transform card)
+        {
+            UiKit loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<UiKit>(FantasticThemeBuilder.AssetPath);
+            if (loaded == null)
+                throw new System.InvalidOperationException("Missing " + FantasticThemeBuilder.AssetPath);
+            kit = loaded;
+            font = loaded.HeadingFont;
+            rounded = loaded.Window;
+            BuildEquipmentCard(card);
+        }
+
+        private static void BuildEquipmentCard(Transform card)
+        {
+            if (card.Find("Quick slots label") == null)
+                Label(card, "Quick slots label", new Vector2(12f, -10f), new Vector2(296f, 14f), "PERLENGKAPAN", 10f, Muted, FontStyles.Bold);
+
+            for (int i = 0; i < QuickSlotBar.Catalog.Count; i++)
+            {
+                string slotName = "Quick slot " + i;
+                Transform slot = card.Find(slotName);
+                if (slot == null)
+                    slot = ChildPanel(card, slotName, new Vector2(26f + i * 92f, -30f), new Vector2(84f, 84f), new Color(0.16f, 0.25f, 0.19f, 0.9f)).transform;
+
+                if (slot.Find(slotName + " selected") == null)
+                {
+                    Image selected = ChildPanel(slot, slotName + " selected", Vector2.zero, new Vector2(84f, 84f), Color.white);
+                    Stretch(selected.rectTransform);
+                    selected.gameObject.SetActive(false);
+                }
+
+                if (slot.Find(slotName + " icon") == null)
+                {
+                    Image icon = ChildPanel(slot, slotName + " icon", Vector2.zero, new Vector2(48f, 48f), Color.white);
+                    icon.preserveAspect = true;
+                    CenterInParent(icon.rectTransform);
+                }
+
+                if (slot.Find(slotName + " key badge") == null)
+                    ChildPanel(slot, slotName + " key badge", new Vector2(4f, -4f), new Vector2(22f, 22f), new Color(0.06f, 0.09f, 0.07f, 0.92f));
+
+                if (slot.Find(slotName + " key") == null)
+                {
+                    TMP_Text key = Label(slot, slotName + " key", new Vector2(4f, -4f), new Vector2(22f, 22f), (i + 1).ToString(), 10f, Amber, FontStyles.Bold);
+                    key.alignment = TextAlignmentOptions.Center;
+                }
+
+                if (slot.Find(slotName + " lock") == null)
+                {
+                    Image lockScrim = ChildPanel(slot, slotName + " lock", Vector2.zero, new Vector2(84f, 84f), new Color(0.03f, 0.05f, 0.04f, 0.82f));
+                    Stretch(lockScrim.rectTransform);
+                    TMP_Text locked = Label(lockScrim.transform, slotName + " lock text", Vector2.zero, new Vector2(84f, 18f), "TERKUNCI", 9f, Muted, FontStyles.Bold);
+                    locked.alignment = TextAlignmentOptions.Center;
+                    CenterInParent(locked.rectTransform);
+                }
+            }
+        }
+
+        private static void CenterInParent(RectTransform rect)
+        {
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+        }
+
+        private static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
         }
 
         private static Image Panel(Transform parent, string name, Vector2 center, Vector2 size, Color color)
@@ -261,15 +403,16 @@ namespace Rimbara.Editor
             return button;
         }
 
-        private static Slider Slider(Transform parent, Vector2 position, Vector2 size)
+        private static Slider Slider(Transform parent, string name, Vector2 position, Vector2 size,
+            float min, float max, float value)
         {
-            RectTransform root = Point(parent, "Volume slider", position, size);
+            RectTransform root = Point(parent, name, position, size);
             Slider slider = root.gameObject.AddComponent<Slider>();
-            Image back = Panel(root, "Volume background", Vector2.zero, new Vector2(size.x, 7f), new Color(0.21f, 0.33f, 0.25f));
-            RectTransform fillArea = Point(root, "Volume fill area", Vector2.zero, new Vector2(size.x, 7f), true);
-            Image filled = Fill(fillArea, "Volume filled", Green);
-            RectTransform handleArea = Point(root, "Volume handle area", Vector2.zero, new Vector2(size.x - 22f, 22f), true);
-            Image handle = MapCircle(handleArea, "Volume handle", Vector2.zero, 22f, Light);
+            Image back = Panel(root, name + " background", Vector2.zero, new Vector2(size.x, 7f), new Color(0.21f, 0.33f, 0.25f));
+            RectTransform fillArea = Point(root, name + " fill area", Vector2.zero, new Vector2(size.x, 7f), true);
+            Image filled = Fill(fillArea, name + " filled", Green);
+            RectTransform handleArea = Point(root, name + " handle area", Vector2.zero, new Vector2(size.x - 22f, 22f), true);
+            Image handle = MapCircle(handleArea, name + " handle", Vector2.zero, 22f, Light);
             // Slider stretches the cross-axis anchors itself. A dedicated slide
             // area and zero cross-axis size keep this handle circular, not oval.
             handle.rectTransform.sizeDelta = new Vector2(22f, 0f);
@@ -278,9 +421,9 @@ namespace Rimbara.Editor
             slider.targetGraphic = handle;
             back.raycastTarget = true;
             handle.raycastTarget = true;
-            slider.minValue = 0f;
-            slider.maxValue = 1f;
-            slider.value = 0.65f;
+            slider.minValue = min;
+            slider.maxValue = max;
+            slider.value = value;
             return slider;
         }
 

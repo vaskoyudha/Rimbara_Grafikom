@@ -51,6 +51,7 @@ namespace Rimbara.UI
         private GameObject waypointRoot;
         private GameObject crosshairH;
         private GameObject crosshairV;
+        private GameObject equipmentCard;
         private readonly Button[] choiceButtons = new Button[2];
         private readonly TMP_Text[] choiceLabels = new TMP_Text[2];
         private RectTransform dialogueDivider;
@@ -73,7 +74,7 @@ namespace Rimbara.UI
         private Quaternion camStartRot;
         private Quaternion camTargetRot;
         private float stageBlend;
-        private GtaRadarController radar;
+        private MapController radar;
         [SerializeField] private Vector2 mapCenter = new Vector2(0f, 22f);
         [SerializeField] private Vector2 mapHalfSize = new Vector2(60f, 65f);
         public void ConfigureMap(Vector2 center, Vector2 halfSize) { mapCenter = center; mapHalfSize = halfSize; }
@@ -101,28 +102,13 @@ namespace Rimbara.UI
             if (restored != null) restored.Changed += Refresh;
             flow.ModeChanged += RefreshMode;
             dialogueNext.onClick.AddListener(NextPage);
-            TMP_Text caption = dialogueNext.GetComponentInChildren<TMP_Text>();
-            caption.rectTransform.anchorMin = Vector2.zero;
-            caption.rectTransform.anchorMax = Vector2.one;
-            caption.rectTransform.offsetMin = new Vector2(12f, 8f);
-            caption.rectTransform.offsetMax = new Vector2(-12f, -8f);
-            caption.alignment = TextAlignmentOptions.Center;
-            caption.enableAutoSizing = true;
-            caption.fontSizeMin = 14f;
-            caption.fontSizeMax = 22f;
+            dialogueNext.gameObject.SetActive(false);
 
             RectTransform textRect = dialogueText.rectTransform;
             textRect.anchorMin = Vector2.zero;
             textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(40f, 96f);
+            textRect.offsetMin = new Vector2(40f, 88f);
             textRect.offsetMax = new Vector2(-40f, -30f);
-            RectTransform nextRect = dialogueNext.GetComponent<RectTransform>();
-            nextRect.anchorMin = nextRect.anchorMax = new Vector2(1f, 0f);
-            nextRect.pivot = new Vector2(0.5f, 0.5f);
-            nextRect.anchoredPosition = new Vector2(-142f, 44f);
-            nextRect.sizeDelta = new Vector2(220f, 46f);
-            if (dialogueNext.GetComponent<ButtonHoverAnimation>() == null)
-                dialogueNext.gameObject.AddComponent<ButtonHoverAnimation>();
 
             dialogueGroup = dialoguePanel.GetComponent<CanvasGroup>();
             if (dialogueGroup == null) dialogueGroup = dialoguePanel.AddComponent<CanvasGroup>();
@@ -130,31 +116,27 @@ namespace Rimbara.UI
             if (dialogueSurface == null) dialogueSurface = dialoguePanel.AddComponent<Button>();
             dialogueSurface.transition = Selectable.Transition.None;
             dialogueSurface.targetGraphic = dialoguePanel.GetComponent<Image>();
-            dialogueSurface.onClick.AddListener(NextPage);
-            Transform portrait = dialoguePanel.transform.Find("Dialogue portrait frame");
-            if (portrait != null) portraitFrame = portrait.gameObject;
-            Transform div = dialoguePanel.transform.Find("Dialogue divider");
-            if (div != null) dialogueDivider = div as RectTransform;
+            dialogueSurface.onClick.AddListener(OnDialogueSurfaceClicked);
+            if (view != null)
+            {
+                if (view.DialoguePortraitFrame != null) portraitFrame = view.DialoguePortraitFrame.gameObject;
+                dialogueDivider = view.DialogueDivider;
+            }
             InitializeChoiceButtons();
             if (view != null && view.Waypoint != null && view.Waypoint.transform.parent != null)
             {
                 waypointRoot = view.Waypoint.transform.parent.gameObject;
                 HudTheme.ApplyReadableShadow(view.Waypoint, 0.25f);
                 waypointArrow = view.Waypoint.transform.parent.GetComponentInChildren<WaypointArrow3D>(true);
-                Transform dist = view.Waypoint.transform.parent.Find("Waypoint distance");
-                if (dist != null)
-                {
-                    waypointDistance = dist.GetComponent<TMP_Text>();
-                    HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
-                }
+                waypointDistance = view.WaypointDistance;
+                if (waypointDistance != null) HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
             }
             if (view != null && view.Gameplay != null)
             {
-                Transform ch = view.Gameplay.transform.Find("Crosshair horizontal");
-                Transform cv = view.Gameplay.transform.Find("Crosshair vertical");
-                if (ch != null) crosshairH = ch.gameObject;
-                if (cv != null) crosshairV = cv.gameObject;
-                radar = view.Gameplay.GetComponentInChildren<GtaRadarController>(true);
+                if (view.CrosshairHorizontal != null) crosshairH = view.CrosshairHorizontal.gameObject;
+                if (view.CrosshairVertical != null) crosshairV = view.CrosshairVertical.gameObject;
+                if (view.EquipmentCard != null) equipmentCard = view.EquipmentCard.gameObject;
+                radar = view.Gameplay.GetComponentInChildren<MapController>(true);
             }
         }
 
@@ -168,18 +150,18 @@ namespace Rimbara.UI
                 else { view.Pause.SetActive(false); UpdateDialogue(); }
             }
             if (flow.Mode != ScreenMode.Playing && flow.Mode != ScreenMode.Paused) return;
-            bool useGtaRadar = radar != null && radar.HasWorldMap;
-            if (!useGtaRadar) view.PlayerDot.anchoredPosition = MapPosition(rig.transform.position);
+            bool useMap = radar != null && radar.HasWorldMap;
+            if (!useMap) view.PlayerDot.anchoredPosition = MapPosition(rig.transform.position);
             bool recovering = recovery != null && recovery.Active;
             Transform target = recovering ? recovery.Destination(rig.transform.position) : chapter.Destination(rig.transform.position);
-            if (!useGtaRadar) view.TargetDot.gameObject.SetActive(target != null);
+            if (!useMap) view.TargetDot.gameObject.SetActive(target != null);
             string destination = target == null ? (recovering ? recovery.Title : chapter.Title)
                 : (recovering ? recovery.DestinationLabel(target) : chapter.DestinationLabel(target));
             view.Waypoint.text = destination.ToUpperInvariant();
             if (waypointDistance != null)
                 waypointDistance.text = target == null ? string.Empty
                     : Vector3.Distance(rig.transform.position, target.position).ToString("0") + " M";
-            if (target != null && !useGtaRadar)
+            if (target != null && !useMap)
                 view.TargetDot.anchoredPosition = MapPosition(target.position);
             if (restored != null && restored.Active)
             {
@@ -187,7 +169,7 @@ namespace Rimbara.UI
                 view.Waypoint.text = restored.DestinationLabel.ToUpperInvariant();
                 if (waypointDistance != null)
                     waypointDistance.text = Vector3.Distance(rig.transform.position, target.position).ToString("0") + " M";
-                if (!useGtaRadar) view.TargetDot.anchoredPosition = MapPosition(target.position);
+                if (!useMap) view.TargetDot.anchoredPosition = MapPosition(target.position);
             }
             if (waypointArrow != null)
                 waypointArrow.UpdateDirection(rig.transform.position, rig.ViewCamera != null ? rig.ViewCamera.transform : null, target);
@@ -236,7 +218,7 @@ namespace Rimbara.UI
                 { ChooseOption(1); return; }
                 if (keyboard.eKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame
                     || keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)
-                    NextPage();
+                    OnDialogueSurfaceClicked();
             }
         }
 
@@ -362,7 +344,7 @@ namespace Rimbara.UI
                 : new[] { chapter.Instruction };
             optionGroups = acceptingBriefing ? DialogueCopy.CoordinatorBriefingOptions
                 : (finishingChapter && recovery != null) ? DialogueCopy.CoordinatorDebriefOptions
-                : null;
+                : new[] { DialogueCopy.ReminderOptions };
             narration = acceptingBriefing
                 ? "Bima Pratama, Koordinator Misi, menunjuk ke arah asap yang masih membubung di balik posko."
                 : finishingChapter
@@ -393,8 +375,17 @@ namespace Rimbara.UI
             revealTotal = -1;
             revealElapsed = 0f;
             revealing = true;
-            dialogueNext.GetComponentInChildren<TMP_Text>().text = page + 1 == pages.Length ? "LANJUTKAN" : "BERIKUTNYA";
+            if (dialogueNext != null) dialogueNext.gameObject.SetActive(false);
             RefreshChoiceButtons();
+        }
+
+        private void OnDialogueSurfaceClicked()
+        {
+            if (!DialogueOpen || flow.Mode != ScreenMode.Paused) return;
+            if (revealing) { CompleteReveal(); return; }
+            bool hasActiveChoice = (choiceButtons[0] != null && choiceButtons[0].gameObject.activeSelf)
+                || (choiceButtons[1] != null && choiceButtons[1].gameObject.activeSelf);
+            if (!hasActiveChoice) NextPage();
         }
 
         public void NextPage()
@@ -414,6 +405,7 @@ namespace Rimbara.UI
             if (waypointRoot != null) waypointRoot.SetActive(false);
             if (crosshairH != null) crosshairH.SetActive(false);
             if (crosshairV != null) crosshairV.SetActive(false);
+            if (equipmentCard != null) equipmentCard.SetActive(false);
             dialoguePanel.SetActive(true);
         }
 
@@ -423,6 +415,7 @@ namespace Rimbara.UI
             if (waypointRoot != null) waypointRoot.SetActive(true);
             if (crosshairH != null) crosshairH.SetActive(true);
             if (crosshairV != null) crosshairV.SetActive(true);
+            if (equipmentCard != null) equipmentCard.SetActive(true);
             reactionOverride = null;
             optionGroups = null;
             SetChoiceButtonsActive(false);
@@ -456,7 +449,7 @@ namespace Rimbara.UI
             if (chapter != null) chapter.Changed -= Refresh;
             if (flow != null) flow.ModeChanged -= RefreshMode;
             if (dialogueNext != null) dialogueNext.onClick.RemoveListener(NextPage);
-            if (dialogueSurface != null) dialogueSurface.onClick.RemoveListener(NextPage);
+            if (dialogueSurface != null) dialogueSurface.onClick.RemoveListener(OnDialogueSurfaceClicked);
             for (int i = 0; i < choiceButtons.Length; i++)
                 if (choiceButtons[i] != null) choiceButtons[i].onClick.RemoveAllListeners();
         }
@@ -471,12 +464,13 @@ namespace Rimbara.UI
         private void LayoutDialogueBodyAndChoices()
         {
             float left = portraitShown ? 276f : 40f;
-            bool hasChoices = optionGroups != null && page >= 0 && page < optionGroups.Length
-                && optionGroups[page] != null && optionGroups[page].Length > 0;
+            bool hasChoices = !string.IsNullOrEmpty(reactionOverride)
+                || (optionGroups != null && page >= 0 && page < optionGroups.Length
+                    && optionGroups[page] != null && optionGroups[page].Length > 0);
             if (dialogueText != null)
             {
                 RectTransform textRect = dialogueText.rectTransform;
-                textRect.offsetMin = new Vector2(left, hasChoices ? 124f : 90f);
+                textRect.offsetMin = new Vector2(left, hasChoices ? 94f : 40f);
                 textRect.offsetMax = new Vector2(-40f, -24f);
             }
             float available = 1140f - left;
@@ -497,8 +491,8 @@ namespace Rimbara.UI
                 rect.anchorMin = Vector2.zero;
                 rect.anchorMax = Vector2.zero;
                 rect.pivot = Vector2.zero;
-                rect.sizeDelta = new Vector2(width, 38f);
-                rect.anchoredPosition = new Vector2(left + i * (width + gap), 76f);
+                rect.sizeDelta = new Vector2(width, 54f);
+                rect.anchoredPosition = new Vector2(left + i * (width + gap), 24f);
             }
         }
 
@@ -507,8 +501,12 @@ namespace Rimbara.UI
             for (int i = 0; i < 2; i++)
             {
                 int index = i;
-                Transform existing = dialoguePanel.transform.Find("Dialogue choice " + i);
-                GameObject go = existing != null ? existing.gameObject : Instantiate(dialogueNext.gameObject, dialoguePanel.transform);
+                Button wired = view != null && view.DialogueChoices != null && i < view.DialogueChoices.Length
+                    ? view.DialogueChoices[i]
+                    : null;
+                GameObject go = wired != null
+                    ? wired.gameObject
+                    : Instantiate(dialogueNext.gameObject, dialoguePanel.transform);
                 go.name = "Dialogue choice " + i;
                 var btn = go.GetComponent<Button>();
                 btn.onClick = new Button.ButtonClickedEvent();
@@ -516,10 +514,10 @@ namespace Rimbara.UI
                 var label = go.GetComponentInChildren<TMP_Text>(true);
                 if (label != null)
                 {
-                    label.fontStyle = FontStyles.Normal;
+                    label.fontStyle = FontStyles.SmallCaps;
                     label.enableAutoSizing = true;
-                    label.fontSizeMin = 12f;
-                    label.fontSizeMax = 15.5f;
+                    label.fontSizeMin = 11f;
+                    label.fontSizeMax = 14.5f;
                     label.alignment = TextAlignmentOptions.Center;
                 }
                 choiceButtons[i] = btn;
@@ -531,7 +529,9 @@ namespace Rimbara.UI
         private void RefreshChoiceButtons()
         {
             LayoutDialogueBodyAndChoices();
-            DialogueOption[] row = optionGroups != null && page >= 0 && page < optionGroups.Length ? optionGroups[page] : null;
+            DialogueOption[] row = !string.IsNullOrEmpty(reactionOverride)
+                ? DialogueCopy.ReactionFollowUpOptions
+                : (optionGroups != null && page >= 0 && page < optionGroups.Length ? optionGroups[page] : null);
             for (int i = 0; i < choiceButtons.Length; i++)
             {
                 if (choiceButtons[i] == null) continue;
@@ -552,10 +552,11 @@ namespace Rimbara.UI
         {
             if (!DialogueOpen || flow.Mode != ScreenMode.Paused) return;
             if (revealing) { CompleteReveal(); return; }
+            if (!string.IsNullOrEmpty(reactionOverride)) { NextPage(); return; }
             DialogueOption[] row = optionGroups != null && page >= 0 && page < optionGroups.Length ? optionGroups[page] : null;
             if (row == null || index < 0 || index >= row.Length) { NextPage(); return; }
             string reaction = row[index].NpcReaction;
-            if (!string.IsNullOrEmpty(reaction) && reactionOverride != reaction)
+            if (!string.IsNullOrEmpty(reaction))
             {
                 reactionOverride = reaction;
                 DisplayPage();
@@ -672,7 +673,10 @@ namespace Rimbara.UI
                 : rangerStage == RecoveryStage.PlantingDebrief ? DialogueCopy.RangerPlantingDebrief(recovery.Progress.WasteGoal)
                 : rangerStage == RecoveryStage.EcosystemDebrief ? DialogueCopy.RangerEcosystemDebrief(restored != null)
                 : new[] { recovery.Instruction };
-            optionGroups = rangerStage == RecoveryStage.Briefing ? DialogueCopy.RangerBriefingOptions : null;
+            optionGroups = rangerStage == RecoveryStage.Briefing ? DialogueCopy.RangerBriefingOptions
+                : rangerStage == RecoveryStage.PlantingDebrief ? DialogueCopy.RangerPlantingDebriefOptions
+                : rangerStage == RecoveryStage.EcosystemDebrief ? DialogueCopy.RangerEcosystemDebriefOptions
+                : new[] { DialogueCopy.ReminderOptions };
             narration = rangerStage == RecoveryStage.Briefing
                 ? "Petugas Hutan menyerahkan sekotak bibit dengan hati-hati."
                 : rangerStage == RecoveryStage.PlantingDebrief
@@ -700,7 +704,7 @@ namespace Rimbara.UI
             speakerRole = string.Empty;
             SetDialoguePortraitVisible(false);
             pages = elderBriefing ? DialogueCopy.ElderBriefing : new[] { restored.Instruction };
-            optionGroups = elderBriefing ? DialogueCopy.ElderBriefingOptions : null;
+            optionGroups = elderBriefing ? DialogueCopy.ElderBriefingOptions : new[] { DialogueCopy.ReminderOptions };
             narration = elderBriefing
                 ? "Tetua Desa berdiri di tengah desa, matanya berkaca-kaca memandang hutan yang kembali hijau."
                 : "Tetua Desa tersenyum dan menepuk bahumu pelan.";

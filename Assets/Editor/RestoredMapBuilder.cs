@@ -40,8 +40,12 @@ namespace Rimbara.Editor
             Transform visuals = Group("01 - Reborn forest and active village", root);
             Transform disaster = (DisasterMapBuilder.FindEnvironment(scene) ?? scene.GetRootGameObjects().First(r => r.name == DisasterMapBuilder.EnvironmentName)).transform;
             // Renderers alone change; original collision and object identities stay stable.
-            Renderer[] charred = disaster.GetComponentsInChildren<Transform>(true)
-                .Where(t => t.name.StartsWith("Scorched standing tree ") || t.name.StartsWith("Fallen charred tree ") || t.name.StartsWith("Damaged forest edge ") || t.name.StartsWith("Burnt branches "))
+            // Gathered from the whole scene so the outer horizon ring (a separate root)
+            // also clears; fallen timber is removed from the list again in PolishRestored.
+            string[] charredPrefixes = { "Scorched standing tree ", "Burned standing tree ", "Fallen charred tree ", "Damaged forest edge ", "Burnt branches ", "Distant horizon tree ", "Dead tree ", "Focal snag", "Secondary snag", "Surviving scorched trunk", "Leaning snag", "Fire-damaged tree" };
+            Renderer[] charred = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .Where(t => charredPrefixes.Any(p => t.name.StartsWith(p)))
                 .SelectMany(t => t.GetComponentsInChildren<Renderer>(true)).Distinct().ToArray();
             Transform[] trunks = disaster.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Scorched standing tree ") || t.name.StartsWith("Damaged forest edge ")).ToArray();
             foreach (Transform trunk in trunks)
@@ -113,17 +117,19 @@ namespace Rimbara.Editor
             Shape(PrimitiveType.Cube, "Viewpoint plaque support", objectives, Ground(2.4f, -16f) + Vector3.up * 0.5f, new Vector3(0.12f, 1f, 0.12f), Mat("Viewpoint timber", new Color(0.27f, 0.16f, 0.07f)));
             Material sky = new Material(Shader.Find("Skybox/Procedural")); sky.SetColor("_SkyTint", new Color(0.55f, 0.71f, 0.81f)); sky.SetFloat("_AtmosphereThickness", 1f); sky.SetFloat("_Exposure", 1.05f);
             AssetDatabase.CreateAsset(sky, Folder + "/RestoredSky.mat");
-            Texture2D earth = new Texture2D(32, 32);
-            for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) earth.SetPixel(x, y, Color.Lerp(new Color(0.23f, 0.32f, 0.13f), new Color(0.4f, 0.47f, 0.21f), Mathf.PerlinNoise(x * 0.3f, y * 0.3f)));
-            earth.Apply(); File.WriteAllBytes(Folder + "/RestoredSoil.png", earth.EncodeToPNG()); UnityEngine.Object.DestroyImmediate(earth); AssetDatabase.ImportAsset(Folder + "/RestoredSoil.png");
-            var layer = new TerrainLayer { diffuseTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "/RestoredSoil.png"), tileSize = new Vector2(5f, 5f) };
+            string soilPath = Folder + "/RestoredSoil.png";
+            GroundTextureUpgrader.GenerateSoilTexture(soilPath, new Color(0.31f, 0.39f, 0.17f), 0.09f, 0.14f, 10f, 67);
+            GroundTextureUpgrader.ConfigureSoilImporters(soilPath);
+            var layer = new TerrainLayer { diffuseTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(soilPath), tileSize = new Vector2(5f, 5f), smoothness = 0.14f };
+            GroundTextureUpgrader.ApplyMaps(layer, soilPath, 1f, 0.14f);
             AssetDatabase.CreateAsset(layer, Folder + "/RestoredSoil.terrainlayer");
             RecoveryRiver river = UnityEngine.Object.FindFirstObjectByType<RecoveryRiver>();
             Material riverMaterial = new Material(Shader.Find("Rimbara/Recovery River")); riverMaterial.SetColor("_BaseColor", new Color(0.16f, 0.43f, 0.46f)); riverMaterial.SetColor("_RecoveredTint", new Color(0.2f, 0.48f, 0.49f)); riverMaterial.SetFloat("_Recovery", 1f); riverMaterial.SetFloat("_FlowSpeed", 0.22f);
             AssetDatabase.CreateAsset(riverMaterial, Folder + "/RestoredRiver.mat");
             ParticleSystem smoke = UnityEngine.Object.FindObjectsByType<ParticleSystem>(FindObjectsSortMode.None).First(p => p.name == "Low wildfire smoke drifting over forest");
             environment.Configure(chapter, visuals.gameObject, charred, beds.Select(b => b.transform.Find("Young planted tree").gameObject).ToArray(), Terrain.activeTerrain, layer,
-                river.transform.Find("River water surface").GetComponent<Renderer>(), riverMaterial, sky, RenderSettings.sun, smoke);
+                river.transform.Find("River water surface").GetComponent<Renderer>(), riverMaterial, sky, RenderSettings.sun, smoke,
+                FindOuterGround(), EnsureOuterGroundMaterial());
             Transform cameras = Group("03 - Ending camera poses", root);
             Vector3[] cameraPoints = { new Vector3(-1f, 4f, -25f), new Vector3(5f, 9f, -7f), new Vector3(0f, 18f, -33f), new Vector3(25f, 27f, -49f) };
             Transform[] poses = new Transform[4];
@@ -150,6 +156,7 @@ namespace Rimbara.Editor
             foreach (Renderer r in elder.GetComponentsInChildren<Renderer>(true)) if (!r.transform.IsChildOf(elderModel.transform)) r.enabled = false;
             elder.AddComponent<RestoredRoleVisibility>();
             IndonesianText.ApplyStaticLabels(hud.View.Canvas.transform);
+            VegetationMaterialFix.Apply(visuals);
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets(); VerifyRestored();
         }
         public static void VerifyRestored()
@@ -217,7 +224,113 @@ namespace Rimbara.Editor
             plaqueText.rectTransform.sizeDelta = new Vector2(1.7f, 0.42f);
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets(); VerifyRestored();
         }
+        [MenuItem("RIMBARA/Storyline/Repair restored environment references")]
+        public static void RepairRestoredReferences()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Exit Play mode first.");
+            Scene scene = EditorSceneManager.OpenScene(StorylineBuilder.ScenePath, OpenSceneMode.Single);
+            Transform root = scene.GetRootGameObjects().FirstOrDefault(r => r.name == RootName)?.transform;
+            if (root == null) throw new InvalidOperationException("Restored zone is missing from " + StorylineBuilder.ScenePath + ".");
+            RestoredEnvironment environment = root.GetComponent<RestoredEnvironment>();
+            if (environment == null) throw new InvalidOperationException("Restored environment component is missing.");
+
+            string[] charredPrefixes = { "Scorched standing tree ", "Burned standing tree ", "Damaged forest edge ", "Burnt branches ", "Distant horizon tree ", "Dead tree ", "Focal snag", "Secondary snag", "Surviving scorched trunk", "Leaning snag", "Fire-damaged tree" };
+            Renderer[] charred = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .Where(t => charredPrefixes.Any(p => t.name.StartsWith(p)))
+                .SelectMany(t => t.GetComponentsInChildren<Renderer>(true))
+                .Distinct()
+                .ToArray();
+            Transform skirt = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .FirstOrDefault(t => t.name == "Outer Horizon Ground Skirt");
+
+            var serialized = new SerializedObject(environment);
+            SerializedProperty charredProperty = serialized.FindProperty("charredRenderers");
+            charredProperty.arraySize = charred.Length;
+            for (int i = 0; i < charred.Length; i++) charredProperty.GetArrayElementAtIndex(i).objectReferenceValue = charred[i];
+            serialized.FindProperty("outerGround").objectReferenceValue = skirt != null ? skirt.GetComponent<Renderer>() : null;
+            serialized.FindProperty("restoredOuterGround").objectReferenceValue = EnsureOuterGroundMaterial();
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+            Debug.Log("RIMBARA: Repaired restored environment with " + charred.Length + " charred renderers and outer ground "
+                + (skirt != null ? "wired" : "missing") + ".");
+        }
+
+        /// <summary>
+        /// Adds a recovered green tree at every outer-field dead tree/snag position so the
+        /// restored phase replaces the bare trunks instead of leaving them standing.
+        /// Rebuilds only the "Restored outer field canopy" group; authored objects are untouched.
+        /// </summary>
+        [MenuItem("RIMBARA/Storyline/Add recovered outer field trees")]
+        public static void AddRecoveredOuterFieldTrees()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Exit Play mode first.");
+            Scene scene = EditorSceneManager.OpenScene(StorylineBuilder.ScenePath, OpenSceneMode.Single);
+            Transform root = scene.GetRootGameObjects().FirstOrDefault(r => r.name == RootName)?.transform;
+            if (root == null) throw new InvalidOperationException("Restored zone is missing from " + StorylineBuilder.ScenePath + ".");
+            Transform visuals = root.Find("01 - Reborn forest and active village");
+            if (visuals == null) throw new InvalidOperationException("Restored visuals are missing.");
+
+            Transform previous = visuals.Find("Restored outer field canopy");
+            if (previous != null) UnityEngine.Object.DestroyImmediate(previous.gameObject);
+            Transform canopy = Group("Restored outer field canopy", visuals);
+
+            string[] kinds =
+            {
+                "Prefabs/Nature/Tree/EA03_Nature_Tree_01b_PRE.prefab",
+                "Prefabs/Nature/Tree/EA03_Nature_Tree_02b_PRE.prefab",
+                "Prefabs/Nature/Tree/EA03_Nature_Tree_02c_PRE.prefab",
+                "Prefabs/Nature/Tree/EA03_Nature_Tree_03c_PRE.prefab"
+            };
+            Transform[] dead = scene.GetRootGameObjects()
+                .SelectMany(r => r.GetComponentsInChildren<Transform>(true))
+                .Where(t => t.name.StartsWith("Dead tree ") || t.name.StartsWith("Focal snag")
+                    || t.name.StartsWith("Secondary snag") || t.name.StartsWith("Surviving scorched trunk")
+                    || t.name.StartsWith("Leaning snag") || t.name.StartsWith("Fire-damaged tree"))
+                .ToArray();
+
+            int placed = 0;
+            foreach (Transform trunk in dead)
+            {
+                Renderer[] renderers = trunk.GetComponentsInChildren<Renderer>(true);
+                if (renderers.Length == 0) continue;
+                Bounds b = renderers[0].bounds;
+                foreach (Renderer r in renderers) b.Encapsulate(r.bounds);
+                PlaceKit(kinds[placed % kinds.Length], "Mature green tree - " + trunk.name, canopy,
+                    Ground(b.center.x, b.center.z), Mathf.Clamp(b.size.y, 4f, 9f));
+                placed++;
+            }
+
+            VegetationMaterialFix.Apply(canopy);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            AssetDatabase.SaveAssets();
+            Debug.Log("RIMBARA: added " + placed + " recovered outer field trees to the restored visuals.");
+        }
+
         private static Transform Group(string name, Transform parent) { var go = new GameObject(name); go.transform.SetParent(parent, false); return go.transform; }
+        private static Renderer FindOuterGround()
+        {
+            GameObject skirt = GameObject.Find("Outer Horizon Ground Skirt");
+            return skirt != null ? skirt.GetComponent<Renderer>() : null;
+        }
+        private static Material EnsureOuterGroundMaterial()
+        {
+            string path = Folder + "/RestoredOuterGround.mat";
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material != null) return material;
+            material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "/RestoredSoil.png"));
+            material.SetColor("_BaseColor", new Color(0.31f, 0.39f, 0.17f));
+            material.SetFloat("_Smoothness", 0.1f);
+            material.SetFloat("_Metallic", 0f);
+            AssetDatabase.CreateAsset(material, path);
+            return material;
+        }
         private static Vector3 Ground(float x, float z) => new Vector3(x, Terrain.activeTerrain.SampleHeight(new Vector3(x, 0f, z)) + Terrain.activeTerrain.transform.position.y + 0.06f, z);
         private static GameObject Target(string name, Transform parent, Vector3 p) { GameObject go = Group(name, parent).gameObject; go.transform.position = p; go.layer = 10; SphereCollider c = go.AddComponent<SphereCollider>(); c.isTrigger = true; c.radius = 0.65f; c.center = Vector3.up * 0.55f; return go; }
         private static Material Mat(string name, Color color) { string path = Folder + "/" + name + ".mat"; Material m = AssetDatabase.LoadAssetAtPath<Material>(path); if (m != null) return m; m = new Material(Shader.Find("Universal Render Pipeline/Lit")); m.SetColor("_BaseColor", color); AssetDatabase.CreateAsset(m, path); return m; }
