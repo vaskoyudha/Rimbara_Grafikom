@@ -6,15 +6,20 @@ namespace Rimbara.Interaction
 {
     public sealed class VolunteerActor : MonoBehaviour
     {
-        [SerializeField] private GameState state;
-        [SerializeField] private MissionSystem missions;
         private static readonly int PickupTrigger = Animator.StringToHash("AmbilAlat");
         private static readonly int PickupState = Animator.StringToHash("Base Layer.Ambil Alat");
+        private static readonly int PlantState = Animator.StringToHash("Base Layer.Tanam Bibit");
+        private const string IdleStateName = "Base Layer.Idle - walk - run";
+
+        [SerializeField] private GameState state;
+        [SerializeField] private MissionSystem missions;
+
         private Animator animator;
         private EquipmentPickup alatYangDiraih;
         private RecoveryPlantingPoint lahanYangDitanam;
-        public bool SedangMenanam => lahanYangDitanam != null;
         private float requestedAt;
+
+        public bool SedangMenanam => lahanYangDitanam != null;
         public GameState State => state;
         public MissionSystem Missions => missions;
         public event Action<InteractionResult> ActionPerformed;
@@ -24,15 +29,16 @@ namespace Rimbara.Interaction
             state = gameState;
             missions = missionSystem;
         }
-        private void Awake() { animator = GetComponent<Animator>(); }
 
-        private bool InPickupAnimation => animator.GetCurrentAnimatorStateInfo(0).fullPathHash == PickupState
-            || (animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).fullPathHash == PickupState);
+        private void Awake()
+        {
+            animator = GetComponent<Animator>();
+        }
 
         public bool MulaiAmbilAlat(EquipmentPickup alat)
         {
-            if (alat == null || alatYangDiraih != null || animator == null || !animator.isActiveAndEnabled
-                || !animator.HasState(0, PickupState) || InPickupAnimation) return false;
+            if (alat == null || alatYangDiraih != null || !CanUseAnimator()) return false;
+            if (!animator.HasState(0, PickupState) || InPickupAnimation) return false;
 
             alatYangDiraih = alat;
             requestedAt = Time.time;
@@ -48,14 +54,13 @@ namespace Rimbara.Interaction
             alatYangDiraih = null;
             Report(alat.SelesaikanPengambilan(this));
         }
+
         public bool MulaiTanamBibit(RecoveryPlantingPoint lahan)
         {
-            if (lahan == null || SedangMenanam || alatYangDiraih != null ||
-                animator == null || !animator.isActiveAndEnabled ||
-                animator.IsInTransition(0) ||
-                !animator.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Idle - walk - run") ||
-                !animator.HasState(0, Animator.StringToHash("Base Layer.Tanam Bibit")))
-                return false;
+            if (lahan == null || SedangMenanam || alatYangDiraih != null || !CanUseAnimator()) return false;
+            if (animator.IsInTransition(0)) return false;
+            if (!animator.GetCurrentAnimatorStateInfo(0).IsName(IdleStateName)) return false;
+            if (!animator.HasState(0, PlantState)) return false;
 
             lahanYangDitanam = lahan;
             animator.SetTrigger("TanamBibit");
@@ -64,17 +69,20 @@ namespace Rimbara.Interaction
 
         public void AkhiriAnimasiTanam(bool selesai)
         {
-            var lahan = lahanYangDitanam;
+            RecoveryPlantingPoint lahan = lahanYangDitanam;
             lahanYangDitanam = null;
 
-            if (selesai && lahan != null)
-                Report(lahan.SelesaikanPenanaman(this));
+            if (selesai && lahan != null) Report(lahan.SelesaikanPenanaman(this));
         }
-        // An interrupted clip has no grasp event. Release its request so E can retry.
+
         private void LateUpdate()
         {
-            if (alatYangDiraih != null && state.SessionRunning && Time.time - requestedAt > 0.6f
-                && (!animator.isActiveAndEnabled || !InPickupAnimation)) alatYangDiraih = null;
+            if (alatYangDiraih == null) return;
+            if (state == null || !state.SessionRunning) return;
+            if (Time.time - requestedAt <= 0.6f) return;
+            if (CanUseAnimator() && InPickupAnimation) return;
+
+            alatYangDiraih = null;
         }
 
         private void OnDisable()
@@ -82,6 +90,25 @@ namespace Rimbara.Interaction
             alatYangDiraih = null;
             lahanYangDitanam = null;
         }
-        public void Report(InteractionResult result) { ActionPerformed?.Invoke(result); }
+
+        public void Report(InteractionResult result)
+        {
+            ActionPerformed?.Invoke(result);
+        }
+
+        private bool CanUseAnimator()
+        {
+            return animator != null && animator.isActiveAndEnabled;
+        }
+
+        private bool InPickupAnimation
+        {
+            get
+            {
+                if (animator.GetCurrentAnimatorStateInfo(0).fullPathHash == PickupState) return true;
+                return animator.IsInTransition(0)
+                    && animator.GetNextAnimatorStateInfo(0).fullPathHash == PickupState;
+            }
+        }
     }
 }

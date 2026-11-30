@@ -2,7 +2,6 @@ using System;
 
 namespace Rimbara.Interaction
 {
-    // Water contact accumulates; there is no damage, ammunition limit, or fail state.
     public sealed class FireSuppression
     {
         public float RequiredSeconds { get; }
@@ -12,16 +11,21 @@ namespace Rimbara.Interaction
 
         public FireSuppression(float requiredSeconds)
         {
-            if (float.IsNaN(requiredSeconds) || float.IsInfinity(requiredSeconds) || requiredSeconds <= 0f)
-                throw new ArgumentOutOfRangeException(nameof(requiredSeconds));
+            if (!IsPositiveFinite(requiredSeconds)) throw new ArgumentOutOfRangeException(nameof(requiredSeconds));
             RequiredSeconds = requiredSeconds;
         }
 
         public bool ApplyWater(float dt)
         {
-            if (IsOut || float.IsNaN(dt) || float.IsInfinity(dt) || dt <= 0f) return false;
+            if (!IsPositiveFinite(dt) || IsOut) return false;
+
             ContactSeconds = Math.Min(RequiredSeconds, ContactSeconds + dt);
             return IsOut;
+        }
+
+        private static bool IsPositiveFinite(float value)
+        {
+            return !float.IsNaN(value) && !float.IsInfinity(value) && value > 0f;
         }
     }
 }

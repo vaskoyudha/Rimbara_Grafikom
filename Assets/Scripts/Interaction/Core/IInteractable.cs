@@ -6,7 +6,12 @@ namespace Rimbara.Interaction
     {
         public readonly bool Success;
         public readonly string Message;
-        public InteractionResult(bool success, string message) { Success = success; Message = message; }
+
+        public InteractionResult(bool success, string message)
+        {
+            Success = success;
+            Message = message;
+        }
     }
 
     public interface IInteractable
