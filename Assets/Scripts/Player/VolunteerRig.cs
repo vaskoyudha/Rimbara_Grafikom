@@ -26,7 +26,7 @@ namespace Rimbara.Player
         [SerializeField] private CinemachineCamera gameplayCamera;
         [SerializeField] private CinemachineCamera overviewCamera;
         [SerializeField] private Vector3 spawnPosition = new Vector3(0f, 0.1f, -21f);
-        [SerializeField] private float recoveryRadius = 60f;
+        [SerializeField] private float recoveryRadius = 130f;
         [SerializeField] private float recoveryFloor = -8f;
         [SerializeField, Range(0.25f, 2f)] private float lookSensitivity = 1f;
         [SerializeField, Min(1f)] private float gamepadLookDegreesPerSecond = 180f;

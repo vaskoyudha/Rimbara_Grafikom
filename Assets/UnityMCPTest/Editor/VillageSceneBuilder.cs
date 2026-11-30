@@ -17,7 +17,7 @@ namespace UnityMCPTest.Editor
 
         private const string KitRoot = "Assets/EmaceArt/Slavic World Free";
         private const string KitDemoScenePath = KitRoot + "/Scene/Slavica Free 2022 Version.unity";
-        private const string KitGroundFallback = KitRoot + "/Prefabs/Terrain/Field/EA03_Environment_Field_Comp_01a.prefab";
+        private const string KitGroundFallback = "Assets/Prefabs/Vendor/Terrain/Field/EA03_Environment_Field_Comp_01a.prefab";
 
         private const string SettingsDir = Root + "/Settings";
         private const string PostFxProfilePath = SettingsDir + "/VillagePostFxProfile.asset";

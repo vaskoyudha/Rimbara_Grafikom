@@ -22,9 +22,9 @@ namespace Rimbara.Editor
 
         public static HudReferences Create(TMP_FontAsset typeface, Sprite roundedSprite, Sprite circleSprite)
         {
-            UiKit loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<UiKit>(FantasticThemeBuilder.AssetPath);
+            UiKit loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<UiKit>("Assets/UI/FantasticUiKit.asset");
             if (loaded == null)
-                throw new System.InvalidOperationException("Missing " + FantasticThemeBuilder.AssetPath + ". Run RIMBARA/UI/Build Fantastic theme.");
+                throw new System.InvalidOperationException("Missing Assets/UI/FantasticUiKit.asset.");
             return Create(typeface, roundedSprite, circleSprite, loaded);
         }
 

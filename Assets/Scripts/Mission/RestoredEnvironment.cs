@@ -267,6 +267,11 @@ namespace Rimbara.Mission
             previewBeacons.Clear();
             foreach (Transform t in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (t.name.StartsWith("Beacon - ") || t.name.StartsWith("Recovery beacon - ")) previewBeacons.Add(t.gameObject);
+            if (outerGround == null)
+            {
+                GameObject skirt = GameObject.Find("Outer Horizon Ground Skirt");
+                if (skirt != null) outerGround = skirt.GetComponent<Renderer>();
+            }
             previewRiverMaterial = river.sharedMaterial;
             previewOuterGroundMaterial = outerGround != null ? outerGround.sharedMaterial : null;
             previewTerrainData = terrain.terrainData;
@@ -297,7 +302,7 @@ namespace Rimbara.Mission
             previewBeacons.Clear();
             river.sharedMaterial = previewRiverMaterial;
             river.SetPropertyBlock(null);
-            if (outerGround != null) outerGround.sharedMaterial = previewOuterGroundMaterial;
+            if (outerGround != null && previewOuterGroundMaterial != null) outerGround.sharedMaterial = previewOuterGroundMaterial;
             if (runtimeOuterGround != null) { OuterGroundBlendMaterial.Release(runtimeOuterGround); runtimeOuterGround = null; }
             if (previewTerrainData != null)
             {
