@@ -92,10 +92,10 @@ namespace Rimbara.Mission
                 case DisasterStage.Briefing: return coordinator;
                 case DisasterStage.Equipment: return equipment;
                 case DisasterStage.StopTheFlames:
-                    return fires.Where(f => f.gameObject.activeInHierarchy && !f.Extinguished)
+                    return fires.Where(f => f != null && f.gameObject.activeInHierarchy && !f.Extinguished)
                         .OrderBy(f => (f.transform.position - playerPosition).sqrMagnitude).Select(f => f.transform).FirstOrDefault();
                 case DisasterStage.CleanTheWasteland:
-                    return debris.Where(d => d.Available).OrderBy(d => (d.transform.position - playerPosition).sqrMagnitude)
+                    return debris.Where(d => d != null && d.Available).OrderBy(d => (d.transform.position - playerPosition).sqrMagnitude)
                         .Select(d => d.transform).FirstOrDefault();
                 default: return coordinator;
             }
@@ -107,7 +107,7 @@ namespace Rimbara.Mission
             if (target == equipment) return "Perlengkapan pemadaman";
             FirePoint fire = target.GetComponent<FirePoint>();
             if (fire != null) return "Titik api " + (fire.Slot + 1).ToString("00");
-            int pile = Array.FindIndex(debris, d => d.transform == target);
+            int pile = Array.FindIndex(debris, d => d != null && d.transform == target);
             return pile >= 0 ? "Puing bertanda " + (pile + 1).ToString("00") : Title;
         }
 

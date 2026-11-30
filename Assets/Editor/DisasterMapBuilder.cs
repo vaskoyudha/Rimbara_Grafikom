@@ -26,9 +26,17 @@ namespace Rimbara.Editor
         public const string LocalizedPostName = "02 - post misi";
         public const string LocalizedForestName = "03 - hutan kebakar";
         public const string KitRoot = "Assets/EmaceArt/Slavic World Free/";
+        public const string VendorPrefabRoot = "Assets/Prefabs/Vendor/";
         private const string MapFolder = "Assets/Settings/DisasterMap";
         private static readonly List<Bounds> occupied = new List<Bounds>();
         private static readonly List<string> resources = new List<string>();
+
+        public static string KitPath(string relative)
+        {
+            if (relative.StartsWith("Assets/", StringComparison.Ordinal)) return relative;
+            if (relative.StartsWith("Prefabs/", StringComparison.Ordinal)) return VendorPrefabRoot + relative.Substring("Prefabs/".Length);
+            return KitRoot + relative;
+        }
 
         public static GameObject FindEnvironment(Scene scene)
         {
