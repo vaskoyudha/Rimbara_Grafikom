@@ -237,6 +237,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4300000, guid: b2554613b43f4268bbc8974dbc8ba427, type: 2}
     - target: {fileID: 494009446162505417, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 494009446162505417, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
       propertyPath: m_Convex
       value: 0
       objectReference: {fileID: 0}
@@ -348,13 +352,17 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6200718685167445881, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4071107897760886, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
       insertIndex: -1
       addedObject: {fileID: 457546736086824138}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1955220120978140, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4655946044766750664}
     - targetCorrespondingSourceObject: {fileID: 3460156921053251098, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1122366968419475315}
@@ -373,6 +381,38 @@ Transform:
 --- !u!1 &495243327067053685 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1955220120978140, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
+  m_PrefabInstance: {fileID: 493574539413953705}
+  m_PrefabAsset: {fileID: 0}
+--- !u!205 &4655946044766750664
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495243327067053685}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.19070792, y: 5.073371, z: -0.13137197}
+  m_Size: 10.37603
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.6
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7205959666738240906}
+  - screenRelativeHeight: 0.35
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 8044829748262974648}
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1867310193697795795}
+  m_Enabled: 1
+--- !u!23 &1867310193697795795 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2248285602709549690, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
   m_PrefabInstance: {fileID: 493574539413953705}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &3953444753601665715 stripped
@@ -401,7 +441,17 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300004, guid: 13ec5d0bbf56c734d9422c7089f60980, type: 3}
+  m_Mesh: {fileID: 4300000, guid: b14fe8b6d9f933ac0b96e70dc8eade86, type: 2}
+--- !u!23 &7205959666738240906 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7122778500671176995, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
+  m_PrefabInstance: {fileID: 493574539413953705}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8044829748262974648 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 7601369622780553233, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
+  m_PrefabInstance: {fileID: 493574539413953705}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8106814264229513055 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8527768147330751478, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
@@ -428,7 +478,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300002, guid: 13ec5d0bbf56c734d9422c7089f60980, type: 3}
+  m_Mesh: {fileID: 4300000, guid: b14fe8b6d9f933ac0b96e70dc8eade86, type: 2}
 --- !u!1 &8814379777416722784 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8974390761113871817, guid: e03898b14a86f234a97b28e18ce3a154, type: 3}
@@ -455,7 +505,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 1
   m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: 13ec5d0bbf56c734d9422c7089f60980, type: 3}
+  m_Mesh: {fileID: 4300000, guid: b14fe8b6d9f933ac0b96e70dc8eade86, type: 2}
 --- !u!1001 &4927488643569674380
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -506,15 +556,15 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 56656c99c54cf6ebd8342c09a18b3bb2, type: 2}
     - target: {fileID: 4606845057001194259, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.12
+      value: 2.4898891
       objectReference: {fileID: 0}
     - target: {fileID: 4606845057001194259, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.84
+      value: 0.42674232
       objectReference: {fileID: 0}
     - target: {fileID: 4606845057001194259, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.63
+      value: 0.43938184
       objectReference: {fileID: 0}
     - target: {fileID: 4606845057001194259, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -570,7 +620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8022369155969844078, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
       propertyPath: m_fontSize
-      value: 2.5
+      value: 2.8
       objectReference: {fileID: 0}
     - target: {fileID: 8022369155969844078, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
       propertyPath: m_fontAsset
@@ -592,6 +642,14 @@ PrefabInstance:
       propertyPath: m_sharedMaterial
       value: 
       objectReference: {fileID: -3991140409716549545, guid: 6a618ff7020b9fa18ad9fab964f814d3, type: 2}
+    - target: {fileID: 8022369155969844078, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4287218416
+      objectReference: {fileID: 0}
+    - target: {fileID: 8022369155969844078, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
+      propertyPath: m_TextStyleHashCode
+      value: -1183493901
+      objectReference: {fileID: 0}
     - target: {fileID: 9145625823060830880, guid: 3514e11b35999abbe82e4128642974bb, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2580122463904027957}
   - component: {fileID: 3486269338376508000}
+  - component: {fileID: 469233426779774437}
   m_Layer: 8
   m_Name: tree_palmDetailedShort_7_2
   m_TagString: Untagged
@@ -56,6 +57,27 @@ CapsuleCollider:
   m_Height: 6.4799995
   m_Direction: 1
   m_Center: {x: 0, y: 3.2399998, z: 0}
+--- !u!205 &469233426779774437
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5697255135897263909}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 3.65, z: 0}
+  m_Size: 9.369673
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5460654177453043289}
+    - renderer: {fileID: 5228248561244344514}
+    - renderer: {fileID: 165314316974292119}
+  m_Enabled: 1
 --- !u!1001 &6632027275266487005
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -149,6 +171,21 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a39ef2efff749ec45be7058f61a87840, type: 3}
+--- !u!23 &165314316974292119 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6792239496889634378, guid: a39ef2efff749ec45be7058f61a87840, type: 3}
+  m_PrefabInstance: {fileID: 6632027275266487005}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5228248561244344514 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1479373063305781791, guid: a39ef2efff749ec45be7058f61a87840, type: 3}
+  m_PrefabInstance: {fileID: 6632027275266487005}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5460654177453043289 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: a39ef2efff749ec45be7058f61a87840, type: 3}
+  m_PrefabInstance: {fileID: 6632027275266487005}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6594123995762169142 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a39ef2efff749ec45be7058f61a87840, type: 3}

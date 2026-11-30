@@ -251,7 +251,9 @@ namespace Rimbara.UI
 
         private void RefreshMode(ScreenMode mode)
         {
-            view.Gameplay.SetActive(mode == ScreenMode.Playing || mode == ScreenMode.Paused);
+            bool playing = mode == ScreenMode.Playing || mode == ScreenMode.Paused;
+            bool storyline = missions != null && missions.DisasterChapter != null;
+            view.Gameplay.SetActive(playing);
             view.Menu.SetActive(mode == ScreenMode.Menu);
             if (view.NameEntry != null) view.NameEntry.SetActive(mode == ScreenMode.NameEntry);
             SyncNameEntry(mode);
@@ -262,7 +264,9 @@ namespace Rimbara.UI
             view.Controls.SetActive(mode == ScreenMode.Controls);
             view.Pause.SetActive(mode == ScreenMode.Paused);
             view.Victory.SetActive(mode == ScreenMode.Victory);
-            view.Dimmer.SetActive(mode != ScreenMode.Playing);
+            view.Dimmer.SetActive(mode != ScreenMode.Playing && mode != ScreenMode.Welcome);
+            if (view.MissionCard != null)
+                view.MissionCard.SetActive(mode != ScreenMode.Welcome && storyline && playing);
             if (view.Dimmer.TryGetComponent(out UnityEngine.UI.Image dim))
             {
                 // In-game popups (pause, inventory) sit over live gameplay, so they

@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 namespace Rimbara.Mission
 {
-    public enum ScreenMode { Menu, NameEntry, ZoneSelect, Settings, Achievements, Briefing, Controls, Playing, Paused, Victory, Transition, Cinematic, Inventory }
+    public enum ScreenMode { Menu, NameEntry, ZoneSelect, Settings, Achievements, Briefing, Controls, Welcome, Playing, Paused, Victory, Transition, Cinematic, Inventory }
 
     [DefaultExecutionOrder(-40)]
     public sealed class GameFlow : MonoBehaviour
@@ -169,6 +169,33 @@ namespace Rimbara.Mission
                 SetMode(ScreenMode.Playing);
         }
 
+        /// <summary>
+        /// Hands off from the opening cinematic to the welcome sequence. Legacy
+        /// scenes (no storyline chapter or no welcome UI) fall straight through
+        /// to gameplay.
+        /// </summary>
+        public bool BeginWelcome()
+        {
+            if (DiagnosticMode || missions == null || missions.DisasterChapter == null)
+            {
+                EndOpeningCinematic();
+                return false;
+            }
+            WelcomeSequence welcome = FindFirstObjectByType<WelcomeSequence>(FindObjectsInactive.Include);
+            if (welcome == null || !welcome.HasAuthoredView)
+            {
+                EndOpeningCinematic();
+                return false;
+            }
+            SetMode(ScreenMode.Welcome);
+            return true;
+        }
+
+        public void EndWelcome()
+        {
+            if (Mode == ScreenMode.Welcome) SetMode(ScreenMode.Playing);
+        }
+
         public void Pause()
         {
             if (Mode != ScreenMode.Playing && Mode != ScreenMode.Cinematic && Mode != ScreenMode.Transition) return;
@@ -263,9 +290,10 @@ namespace Rimbara.Mission
             }
 
             bool playing = mode == ScreenMode.Playing;
+            bool welcome = mode == ScreenMode.Welcome;
             bool bagOpen = mode == ScreenMode.Inventory;
             bool frozen = mode == ScreenMode.Paused || bagOpen;
-            bool gameplayView = playing || frozen || mode == ScreenMode.Victory
+            bool gameplayView = playing || welcome || frozen || mode == ScreenMode.Victory
                 || mode == ScreenMode.Transition || mode == ScreenMode.Cinematic;
 
             Time.timeScale = frozen ? 0f : 1f;

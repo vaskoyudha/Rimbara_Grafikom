@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3152077912945870907}
   - component: {fileID: 230057267073654523}
+  - component: {fileID: 5927980756568506579}
   m_Layer: 8
   m_Name: tree_oak_8_4
   m_TagString: Untagged
@@ -56,6 +57,25 @@ CapsuleCollider:
   m_Height: 7.5599995
   m_Direction: 1
   m_Center: {x: 0, y: 3.7799997, z: 0}
+--- !u!205 &5927980756568506579
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809280988631601730}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 4.25, z: 0}
+  m_Size: 8.4
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 2550340654429385598}
+  m_Enabled: 1
 --- !u!1001 &3793496474195767290
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -137,6 +157,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9eb6e95e68a55b744956e5903aa1aadd, type: 3}
+--- !u!23 &2550340654429385598 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 9eb6e95e68a55b744956e5903aa1aadd, type: 3}
+  m_PrefabInstance: {fileID: 3793496474195767290}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3688322255355365393 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9eb6e95e68a55b744956e5903aa1aadd, type: 3}

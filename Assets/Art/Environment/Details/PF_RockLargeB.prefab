@@ -370,6 +370,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5230641168581518912}
   - component: {fileID: 5250336675347867107}
+  - component: {fileID: 4767130543626775005}
   m_Layer: 8
   m_Name: PF_RockLargeB
   m_TagString: Untagged
@@ -427,3 +428,24 @@ LODGroup:
     renderers:
     - renderer: {fileID: 1984079020931525571}
   m_Enabled: 1
+--- !u!65 &4767130543626775005
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9058620043169969175}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16910234, y: 0.14377424, z: 0.32055426}
+  m_Center: {x: 0.0031563416, y: 0.06996874, z: -0.017859548}

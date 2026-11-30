@@ -97,7 +97,7 @@ namespace Rimbara.UI
             { "Dialogue next label", "BERIKUTNYA" },
             { "Mission number", "PROLOG  <sprite name=\"diamond\" tint=1>  POSKO DARURAT" },
             { "Mission title", "KEDATANGAN" },
-            { "Mission description", "Datangi posko darurat. Tekan E untuk berbicara dengan koordinator." },
+            { "Mission description", "Datangi koordinator di posko darurat. Ia membutuhkan bantuanmu untuk memulai misi pertama." },
             { "Seedling counter", "PERLENGKAPAN   BELUM DIAMBIL" },
             { "Tree counter", "PUING DIBERSIHKAN   0 / 4" },
             { "Fire counter", "API PADAM   0 / 10" },

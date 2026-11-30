@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2205680358509461617}
   - component: {fileID: 1785877923379086526}
+  - component: {fileID: 861359870562117072}
   m_Layer: 8
   m_Name: PF_RockMidC
   m_TagString: Untagged
@@ -67,6 +68,27 @@ LODGroup:
     renderers:
     - renderer: {fileID: 216717361299721392}
   m_Enabled: 1
+--- !u!65 &861359870562117072
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 85865767560727326}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.074135035, y: 0.032948874, z: 0.14481628}
+  m_Center: {x: -0.00033472478, y: 0.015886644, z: 0.011277124}
 --- !u!1 &2084690189290407306
 GameObject:
   m_ObjectHideFlags: 0

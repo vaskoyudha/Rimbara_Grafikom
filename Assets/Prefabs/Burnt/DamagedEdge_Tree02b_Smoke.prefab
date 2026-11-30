@@ -84,6 +84,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 111d24b59cad7f7bd948eb51119318e5, type: 2}
+    - target: {fileID: 2369625064754097092, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 9822a337ceb18b02aaafad6acb65383c, type: 2}
     - target: {fileID: 2758908137996459749, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -112,8 +116,59 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 111d24b59cad7f7bd948eb51119318e5, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1919293955938381100, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1756270387487942424, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6537195110365001186}
   m_SourcePrefab: {fileID: 100100000, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
+--- !u!23 &652245793811091601 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 8925680024943872198, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
+  m_PrefabInstance: {fileID: 8274058811662014551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &5931149307413556603 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2350017505478473004, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
+  m_PrefabInstance: {fileID: 8274058811662014551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7024360200928771887 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1416618221872490360, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
+  m_PrefabInstance: {fileID: 8274058811662014551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7677751407403843407 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1756270387487942424, guid: 1286e3a745458f4438fb05c8ad88add5, type: 3}
+  m_PrefabInstance: {fileID: 8274058811662014551}
+  m_PrefabAsset: {fileID: 0}
+--- !u!205 &6537195110365001186
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7677751407403843407}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.046141267, y: 5.7673736, z: 0.29849714}
+  m_Size: 11.541713
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.6
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 652245793811091601}
+  - screenRelativeHeight: 0.35
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 7024360200928771887}
+  - screenRelativeHeight: 0.008
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5931149307413556603}
+  m_Enabled: 1

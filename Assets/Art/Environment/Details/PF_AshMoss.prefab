@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3347331870793182527}
+  - component: {fileID: 2502913225638305198}
   m_Layer: 8
   m_Name: PF_AshMoss
   m_TagString: Untagged
@@ -43,6 +44,36 @@ Transform:
   - {fileID: 5962171376249687393}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2502913225638305198
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955580584036198701}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.098730884, y: 0.016639981, z: 0.004618971}
+  m_Size: 0.21525998
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 124822071207442167}
+    - renderer: {fileID: 2718971563998665491}
+    - renderer: {fileID: 1647760944551913068}
+    - renderer: {fileID: 586260414868030816}
+    - renderer: {fileID: 4670377096615379404}
+    - renderer: {fileID: 6328910025125351643}
+    - renderer: {fileID: 588045487487537651}
+    - renderer: {fileID: 1173676591094855448}
+    - renderer: {fileID: 5574698806693172046}
+    - renderer: {fileID: 7124890160748467686}
+    - renderer: {fileID: 6309496176882679276}
+    - renderer: {fileID: 7454977860083783959}
+  m_Enabled: 1
 --- !u!1 &1198548010770560544
 GameObject:
   m_ObjectHideFlags: 0

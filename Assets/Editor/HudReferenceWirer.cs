@@ -29,6 +29,8 @@ namespace Rimbara.Editor
                     wired += WireView(new SerializedObject(hud), root);
                 foreach (DisasterHud hud in contents.GetComponentsInChildren<DisasterHud>(true))
                     wired += WireView(new SerializedObject(hud), root);
+                foreach (WelcomeSequence welcome in contents.GetComponentsInChildren<WelcomeSequence>(true))
+                    wired += WireView(new SerializedObject(welcome), root);
                 foreach (QuickSlotHud slots in contents.GetComponentsInChildren<QuickSlotHud>(true))
                     wired += WireSlots(slots);
                 wired += WireAudio(contents);
@@ -64,6 +66,25 @@ namespace Rimbara.Editor
             wired += Set<Button>(view, "NameConfirm", Find(root, "Name confirm"));
             wired += Set<Button>(view, "NameBack", Find(root, "Name back"));
             wired += Set<TMP_Text>(view, "VolunteerName", Find(root, "Volunteer name"));
+            wired += SetObject(view, "MissionStrip", Find(root, "Mission strip"));
+            wired += SetObject(view, "MissionCard", Find(root, "Mission card"));
+            wired += Set<TMP_Text>(view, "MissionCardNumber", Find(root, "Mission card number"));
+            wired += Set<TMP_Text>(view, "MissionCardTitle", Find(root, "Mission card title"));
+            wired += Set<TMP_Text>(view, "MissionCardDescription", Find(root, "Mission card description"));
+            wired += SetObject(view, "ProgressPanel", Find(root, "Restoration counters"));
+            wired += Set<TMP_Text>(view, "ProgressHeader", Find(root, "Progress header label"));
+            wired += SetObject(view, "WelcomeLayer", Find(root, "Welcome layer"));
+            wired += SetObject(view, "WelcomeScrim", Find(root, "Welcome scrim"));
+            wired += Set<RectTransform>(view, "WelcomeCard", Find(root, "Welcome card"));
+            wired += SetObject(view, "WelcomeGreetingGroup", Find(root, "Welcome greeting"));
+            wired += Set<TMP_Text>(view, "WelcomeEyebrow", Find(root, "Welcome eyebrow"));
+            wired += Set<TMP_Text>(view, "WelcomeTitle", Find(root, "Welcome title"));
+            wired += Set<TMP_Text>(view, "WelcomeBody", Find(root, "Welcome body"));
+            wired += SetObject(view, "WelcomeLogoGroup", Find(root, "Welcome logo"));
+            wired += Set<TMP_Text>(view, "WelcomeLogoTitle", Find(root, "Welcome logo title"));
+            wired += Set<TMP_Text>(view, "WelcomeLogoSubtitle", Find(root, "Welcome logo subtitle"));
+            wired += Set<Button>(view, "WelcomeSkip", Find(root, "Welcome skip"));
+            wired += Set<TMP_Text>(view, "WelcomeSkipLabel", Find(root, "Welcome skip label"));
 
             SerializedProperty nameEntry = view.FindPropertyRelative("NameEntry");
             Transform nameEntryRoot = Find(root, "Name entry screen");
@@ -130,6 +151,14 @@ namespace Rimbara.Editor
             T value = target != null ? target.GetComponent<T>() : null;
             property.objectReferenceValue = value;
             return value != null ? 1 : 0;
+        }
+
+        private static int SetObject(SerializedProperty parent, string name, Transform target)
+        {
+            SerializedProperty property = parent.FindPropertyRelative(name);
+            if (property == null) return 0;
+            property.objectReferenceValue = target != null ? target.gameObject : null;
+            return target != null ? 1 : 0;
         }
 
         private static int WireAudio(GameObject contents)

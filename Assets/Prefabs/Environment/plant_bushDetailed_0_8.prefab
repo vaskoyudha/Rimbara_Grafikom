@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6228493043429803247}
+  - component: {fileID: 8781793458887548633}
   m_Layer: 8
   m_Name: plant_bushDetailed_0_8
   m_TagString: Untagged
@@ -32,6 +33,25 @@ Transform:
   - {fileID: 292446323882834904}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &8781793458887548633
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6352388255773040359}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 0.42499998, z: 0}
+  m_Size: 1.2538683
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 1460809763518955703}
+  m_Enabled: 1
 --- !u!1001 &253401269469371443
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -112,5 +132,10 @@ PrefabInstance:
 --- !u!4 &292446323882834904 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0bc0b786a6e759648822ef01726291db, type: 3}
+  m_PrefabInstance: {fileID: 253401269469371443}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1460809763518955703 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 0bc0b786a6e759648822ef01726291db, type: 3}
   m_PrefabInstance: {fileID: 253401269469371443}
   m_PrefabAsset: {fileID: 0}

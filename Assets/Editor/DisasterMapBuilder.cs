@@ -21,7 +21,7 @@ namespace Rimbara.Editor
     public static class DisasterMapBuilder
     {
         public const string EnvironmentName = "Environment - RIMBARA Disaster Zone (EmaceArt resources)";
-        public const string LocalizedEnvironmentName = "Environment - RIMBARA";
+        public const string LocalizedEnvironmentName = "Lingkungan - RIMBARA";
         public const string LocalizedVillageName = "01-rumah2warga";
         public const string LocalizedPostName = "02 - post misi";
         public const string LocalizedForestName = "03 - hutan kebakar";

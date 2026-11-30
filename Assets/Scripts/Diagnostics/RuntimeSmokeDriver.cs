@@ -515,7 +515,7 @@ namespace Rimbara.Diagnostics
                     && npc.GetComponentsInChildren<SkinnedMeshRenderer>(true).All(r => r.sharedMesh != null && r.bones.Length > 0));
             }
             Check("Original Disaster map uses kit resources, not demo village layout", UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects()
-                .Any(r => r.name == "Environment - RIMBARA Disaster Zone (EmaceArt resources)" || r.name == "Environment - RIMBARA")
+                .Any(r => r.name == "Environment - RIMBARA Disaster Zone (EmaceArt resources)" || r.name == "Lingkungan - RIMBARA")
                 && !UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects().Any(r => r.name == "Environment - EmaceArt Slavic Village"));
             Transform postBoard = GameObject.Find("Mission map board").transform;
             TMPro.TextMeshPro postSign = postBoard.GetComponentInChildren<TMPro.TextMeshPro>();

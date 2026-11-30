@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8779998698044780530}
   - component: {fileID: 4832827996568929462}
+  - component: {fileID: 7769815226116797624}
   m_Layer: 8
   m_Name: tree_pineRoundA_8_3
   m_TagString: Untagged
@@ -56,6 +57,25 @@ CapsuleCollider:
   m_Height: 7.47
   m_Direction: 1
   m_Center: {x: 0, y: 3.735, z: 0}
+--- !u!205 &7769815226116797624
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485282987748319369}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 4.2000003, z: 0}
+  m_Size: 8.3
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3035320628374571557}
+  m_Enabled: 1
 --- !u!1001 &4458059669483296417
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -137,6 +157,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e980daeb936b5e4ca38806a6379396c, type: 3}
+--- !u!23 &3035320628374571557 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 4e980daeb936b5e4ca38806a6379396c, type: 3}
+  m_PrefabInstance: {fileID: 4458059669483296417}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4203139225370063178 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4e980daeb936b5e4ca38806a6379396c, type: 3}

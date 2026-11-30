@@ -1,3 +1,4 @@
+using System.Collections;
 using Rimbara.Interaction;
 using Rimbara.Mission;
 using Rimbara.Player;
@@ -44,8 +45,26 @@ namespace Rimbara.UI
         private int revealTotal;
         private bool revealing;
         private float dialogueOpenedAt;
+        private Vector2 dialogueHomePos;
         private CanvasGroup dialogueGroup;
         private Button dialogueSurface;
+        private RimbaraHud rimbaraHud;
+        private CanvasGroup progressGroup;
+        private RectTransform progressRect;
+        private Vector2 progressHomePos;
+        private bool progressRevealed;
+        private float progressRevealStart = -1f;
+        private readonly CanvasGroup[] choiceGroups = new CanvasGroup[2];
+        private readonly float[] choiceEntranceAt = new float[2];
+        private Coroutine cameraReturn;
+        private DialogueConversation idleConversation;
+        private int coordinatorIdleCursor = -1;
+        private int rangerPlantingIdleCursor = -1;
+        private int rangerEcosystemIdleCursor = -1;
+        private int elderIdleCursor = -1;
+        private const float ProgressRevealSeconds = 0.28f;
+        private const float ChoiceEntranceSeconds = 0.18f;
+        private const float CameraReturnSeconds = 0.22f;
         private WaypointArrow3D waypointArrow;
         private TMP_Text waypointDistance;
         private GameObject waypointRoot;
@@ -123,6 +142,36 @@ namespace Rimbara.UI
                 dialogueDivider = view.DialogueDivider;
             }
             InitializeChoiceButtons();
+            rimbaraHud = GetComponentInParent<RimbaraHud>(true);
+            if (rimbaraHud == null) rimbaraHud = FindFirstObjectByType<RimbaraHud>();
+            if (view != null)
+            {
+                // The storyline replaces the top-centre strip with a title bar
+                // and a compact mission card parked in the top-right corner.
+                if (view.MissionStrip != null) view.MissionStrip.SetActive(false);
+                if (view.MissionCardNumber != null) view.MissionCardNumber.gameObject.SetActive(false);
+                if (view.MissionCardTitle != null) view.MissionCardTitle.gameObject.SetActive(false);
+                if (view.MissionCard != null)
+                {
+                    var missionRect = (RectTransform)view.MissionCard.transform;
+                    missionRect.sizeDelta = new Vector2(428f, 76f);
+                    if (view.MissionCardDescription != null)
+                        view.MissionCardDescription.rectTransform.anchoredPosition = new Vector2(18f, -14f);
+                }
+                if (view.ProgressPanel != null)
+                {
+                    progressRect = view.ProgressPanel.GetComponent<RectTransform>();
+                    if (progressRect != null)
+                    {
+                        progressHomePos = new Vector2(0f, -110f);
+                        progressRect.anchoredPosition = progressHomePos;
+                    }
+                    progressGroup = view.ProgressPanel.GetComponent<CanvasGroup>();
+                    if (progressGroup == null) progressGroup = view.ProgressPanel.AddComponent<CanvasGroup>();
+                    progressGroup.alpha = 0f;
+                    view.ProgressPanel.SetActive(false);
+                }
+            }
             if (view != null && view.Waypoint != null && view.Waypoint.transform.parent != null)
             {
                 waypointRoot = view.Waypoint.transform.parent.gameObject;
@@ -144,6 +193,7 @@ namespace Rimbara.UI
 
         private void Update()
         {
+            UpdateProgressReveal();
             if (DialogueOpen)
             {
                 if (flow.Mode != ScreenMode.Paused) CloseDialogue(false);
@@ -185,10 +235,37 @@ namespace Rimbara.UI
             { view.FireProgress.SetActive(true); view.FireFill.fillAmount = sprayer.AimedFinalTree.WaterFraction; }
         }
 
+        private void UpdateProgressReveal()
+        {
+            if (!progressRevealed || progressGroup == null || progressRect == null || progressRevealStart < 0f) return;
+            float t = Mathf.Clamp01((Time.unscaledTime - progressRevealStart) / ProgressRevealSeconds);
+            float smooth = Mathf.SmoothStep(0f, 1f, t);
+            progressGroup.alpha = smooth;
+            progressRect.anchoredPosition = Vector2.Lerp(progressHomePos + new Vector2(0f, 16f), progressHomePos, smooth);
+            if (t >= 1f) progressRevealStart = -1f;
+        }
+
+        private void UpdateChoiceEntrance()
+        {
+            for (int i = 0; i < choiceButtons.Length; i++)
+            {
+                if (choiceButtons[i] == null || choiceGroups[i] == null || !choiceButtons[i].gameObject.activeSelf) continue;
+                float t = Mathf.Clamp01((Time.unscaledTime - choiceEntranceAt[i]) / ChoiceEntranceSeconds);
+                float smooth = Mathf.SmoothStep(0f, 1f, t);
+                choiceGroups[i].alpha = smooth;
+                choiceButtons[i].transform.localScale = Vector3.one * Mathf.Lerp(0.96f, 1f, smooth);
+            }
+        }
+
         private void UpdateDialogue()
         {
             float elapsed = Time.unscaledTime - dialogueOpenedAt;
-            if (dialogueGroup != null) dialogueGroup.alpha = Mathf.Clamp01(elapsed / PanelFadeSeconds);
+            float fade = Mathf.Clamp01(elapsed / PanelFadeSeconds);
+            if (dialogueGroup != null) dialogueGroup.alpha = fade;
+            RectTransform panelRect = dialoguePanel.GetComponent<RectTransform>();
+            if (panelRect != null)
+                panelRect.anchoredPosition = Vector2.Lerp(dialogueHomePos + new Vector2(0f, -20f), dialogueHomePos, fade);
+            UpdateChoiceEntrance();
             UpdateDialogueStage();
 
             if (revealing)
@@ -240,12 +317,12 @@ namespace Rimbara.UI
 
         private void Refresh()
         {
+            UpdateProgressVisibility();
             if (restored != null && restored.Active)
             {
                 RestoredProgress p = restored.Progress;
-                view.MissionNumber.text = "ZONA HUTAN PULIH  <sprite name=\"diamond\" tint=1>  MISI 05 / 05";
-                view.MissionTitle.text = "JANJI UNTUK HUTAN";
-                view.MissionDescription.text = KeepPromptTogether(restored.Instruction);
+                SetMissionText("ZONA HUTAN PULIH  <sprite name=\"diamond\" tint=1>  MISI 05 / 05",
+                    "JANJI UNTUK HUTAN", KeepPromptTogether(restored.Instruction));
                 view.Seedlings.text = FormatCounter("BIBIT TERAKHIR", p.HasSeedling ? "DIBAWA 1" : "DIBAWA 0", p.HasSeedling);
                 view.Trees.text = FormatCounter("DITANAM  /  DISIRAM", (p.Planted ? "1" : "0") + " / 1  •  " + (p.Watered ? "1" : "0") + " / 1", p.Planted && p.Watered);
                 view.Fires.text = FormatCounter("TITIK PANDANG", p.ViewpointVisited ? "DIKUNJUNGI" : "BELUM", p.ViewpointVisited);
@@ -256,9 +333,8 @@ namespace Rimbara.UI
             if (recovery != null && recovery.Active)
             {
                 RecoveryProgress p = recovery.Progress;
-                view.MissionNumber.text = "ZONA PEMULIHAN  <sprite name=\"diamond\" tint=1>  MISI " + (p.Stage >= RecoveryStage.Ecosystem ? "04" : "03") + " / 05";
-                view.MissionTitle.text = recovery.Title;
-                view.MissionDescription.text = KeepPromptTogether(recovery.Instruction);
+                SetMissionText("ZONA PEMULIHAN  <sprite name=\"diamond\" tint=1>  MISI " + (p.Stage >= RecoveryStage.Ecosystem ? "04" : "03") + " / 05",
+                    recovery.Title, KeepPromptTogether(recovery.Instruction));
                 view.Seedlings.text = FormatCounter("BIBIT", p.Collected + " / " + p.TreeGoal + " (bawa " + p.Carried + ")", p.Collected >= p.TreeGoal);
                 view.Trees.text = FormatCounter("POHON / SIRAM", p.Planted + "/" + p.TreeGoal + "  •  " + p.Watered + "/" + p.TreeGoal, p.Watered >= p.TreeGoal);
                 view.Fires.text = FormatCounter("SAMPAH / HABITAT", p.Waste + "/" + p.WasteGoal + "  •  " + p.Habitats + "/" + p.HabitatGoal, p.Waste >= p.WasteGoal && p.Habitats >= p.HabitatGoal);
@@ -267,10 +343,9 @@ namespace Rimbara.UI
                 return;
             }
             DisasterProgress progress = chapter.Progress;
-            view.MissionNumber.text = progress.Stage == DisasterStage.Briefing ? "PROLOG  <sprite name=\"diamond\" tint=1>  POSKO DARURAT"
-                : "ZONA BENCANA  <sprite name=\"diamond\" tint=1>  " + (progress.Stage >= DisasterStage.CleanTheWasteland ? "02" : "01") + " / 02";
-            view.MissionTitle.text = chapter.Title;
-            view.MissionDescription.text = KeepPromptTogether(chapter.Instruction);
+            SetMissionText(progress.Stage == DisasterStage.Briefing ? "PROLOG  <sprite name=\"diamond\" tint=1>  POSKO DARURAT"
+                : "ZONA BENCANA  <sprite name=\"diamond\" tint=1>  " + (progress.Stage >= DisasterStage.CleanTheWasteland ? "02" : "01") + " / 02",
+                chapter.Title, KeepPromptTogether(chapter.Instruction));
             view.Seedlings.text = FormatCounter("PERLENGKAPAN", progress.HasEquipment ? "SIAP" : "BELUM DIAMBIL", progress.HasEquipment);
             view.Trees.text = FormatCounter("PUING DIBERSIHKAN", progress.Debris + " / " + progress.DebrisGoal, progress.Debris >= progress.DebrisGoal);
             view.Fires.text = FormatCounter("API PADAM", progress.Fires + " / " + progress.FireGoal, progress.Fires >= progress.FireGoal);
@@ -278,6 +353,46 @@ namespace Rimbara.UI
             view.RestorationFill.fillAmount = progress.ChapterFraction;
             view.BriefingTargets.text = progress.FireGoal + " TITIK API / " + progress.DebrisGoal + " PUING"
                 + (recovery == null ? " / ZONA 1" : " / " + recovery.Progress.TreeGoal + " BIBIT / ZONA 1–2");
+        }
+
+        private void SetMissionText(string number, string title, string description)
+        {
+            view.MissionNumber.text = number;
+            view.MissionTitle.text = title;
+            view.MissionDescription.text = description;
+            if (view.MissionCardNumber != null) view.MissionCardNumber.text = number;
+            if (view.MissionCardTitle != null) view.MissionCardTitle.text = title;
+            if (view.MissionCardDescription != null) view.MissionCardDescription.text = description;
+            if (view.ProgressHeader != null) view.ProgressHeader.text = title;
+        }
+
+        public static bool ProgressVisible(DisasterStage stage, bool recoveryActive, bool restoredActive) =>
+            restoredActive || recoveryActive || stage != DisasterStage.Briefing;
+
+        public static bool ProgressVisible(ScreenMode mode, DisasterStage stage, bool recoveryActive, bool restoredActive) =>
+            mode != ScreenMode.Welcome && ProgressVisible(stage, recoveryActive, restoredActive);
+
+        private void UpdateProgressVisibility()
+        {
+            if (progressGroup == null || view == null || view.ProgressPanel == null) return;
+            bool visible = ProgressVisible(flow.Mode, chapter.Progress.Stage,
+                recovery != null && recovery.Active, restored != null && restored.Active);
+            if (visible)
+            {
+                if (progressRevealed) return;
+                progressRevealed = true;
+                view.ProgressPanel.SetActive(true);
+                progressGroup.alpha = 0f;
+                if (progressRect != null) progressRect.anchoredPosition = progressHomePos + new Vector2(0f, 16f);
+                progressRevealStart = Time.unscaledTime;
+            }
+            else
+            {
+                progressRevealed = false;
+                progressRevealStart = -1f;
+                progressGroup.alpha = 0f;
+                view.ProgressPanel.SetActive(false);
+            }
         }
 
         private static string FormatCounter(string label, string value, bool complete)
@@ -338,17 +453,22 @@ namespace Rimbara.UI
             rangerDialogue = false;
             acceptingBriefing = chapter.Progress.Stage == DisasterStage.Briefing;
             finishingChapter = chapter.Progress.Stage == DisasterStage.RecoveryReady;
+            idleConversation = !acceptingBriefing && !finishingChapter
+                ? DialogueCopy.PickConversation(DialogueCopy.CoordinatorIdle, ref coordinatorIdleCursor)
+                : default;
             pages = acceptingBriefing ? DialogueCopy.CoordinatorBriefing
                 : finishingChapter ? (recovery != null ? DialogueCopy.CoordinatorDebrief
                     : new[] { "Kamu telah menyelesaikan Bab Zona Bencana. Bab berikutnya masih dalam pengembangan." })
-                : new[] { chapter.Instruction };
+                : idleConversation.IsValid ? idleConversation.Pages : new[] { chapter.Instruction };
             optionGroups = acceptingBriefing ? DialogueCopy.CoordinatorBriefingOptions
                 : (finishingChapter && recovery != null) ? DialogueCopy.CoordinatorDebriefOptions
+                : idleConversation.IsValid ? idleConversation.Options
                 : new[] { DialogueCopy.ReminderOptions };
             narration = acceptingBriefing
                 ? "Bima Pratama, Koordinator Misi, menunjuk ke arah asap yang masih membubung di balik posko."
                 : finishingChapter
                     ? "Bima Pratama menghela napas lega sambil memandang lahan yang mulai bersih."
+                    : idleConversation.IsValid ? idleConversation.Narration
                     : "Bima Pratama mengangguk, lalu mengulang arahan terakhirnya.";
             page = 0;
             reactionOverride = null;
@@ -402,6 +522,12 @@ namespace Rimbara.UI
         {
             dialogueOpenedAt = Time.unscaledTime;
             if (dialogueGroup != null) dialogueGroup.alpha = 0f;
+            RectTransform panelRect = dialoguePanel.GetComponent<RectTransform>();
+            if (panelRect != null)
+            {
+                dialogueHomePos = panelRect.anchoredPosition;
+                panelRect.anchoredPosition = dialogueHomePos + new Vector2(0f, -20f);
+            }
             if (waypointRoot != null) waypointRoot.SetActive(false);
             if (crosshairH != null) crosshairH.SetActive(false);
             if (crosshairV != null) crosshairV.SetActive(false);
@@ -411,38 +537,55 @@ namespace Rimbara.UI
 
         private void CloseDialogue(bool completed)
         {
-            EndDialogueStage();
+            if (flow.Mode == ScreenMode.Paused) flow.Resume();
+            EndDialogueStage(true);
             if (waypointRoot != null) waypointRoot.SetActive(true);
             if (crosshairH != null) crosshairH.SetActive(true);
             if (crosshairV != null) crosshairV.SetActive(true);
             if (equipmentCard != null) equipmentCard.SetActive(true);
             reactionOverride = null;
             optionGroups = null;
+            idleConversation = default;
             SetChoiceButtonsActive(false);
             dialoguePanel.SetActive(false);
             revealing = false;
-            if (flow.Mode == ScreenMode.Paused) flow.Resume();
-            if (completed && acceptingBriefing) chapter.AcceptBriefing();
-            if (completed && finishingChapter) flow.CompleteDisasterChapter();
+
+            if (completed && acceptingBriefing && chapter.AcceptBriefing())
+                ShowMissionToast("MISI DITERIMA  /  Ambil perlengkapan pemadaman");
+            if (completed && finishingChapter)
+            {
+                flow.CompleteDisasterChapter();
+                if (recovery != null) ShowMissionToast("BAB SELESAI  /  Temui Petugas Hutan di persemaian");
+            }
             if (completed && rangerDialogue && recovery.Progress.Stage == rangerStage)
             {
-                if (rangerStage == RecoveryStage.Briefing) recovery.AcceptBriefing();
-                else if (rangerStage == RecoveryStage.PlantingDebrief) recovery.AcceptPlantingDebrief();
-                else if (rangerStage == RecoveryStage.EcosystemDebrief)
+                if (rangerStage == RecoveryStage.Briefing && recovery.AcceptBriefing())
+                    ShowMissionToast("MISI DITERIMA  /  Ambil bibit di persemaian");
+                else if (rangerStage == RecoveryStage.PlantingDebrief && recovery.AcceptPlantingDebrief())
+                    ShowMissionToast("MISI DITERIMA  /  Bersihkan sungai dan habitat");
+                else if (rangerStage == RecoveryStage.EcosystemDebrief && recovery.AcceptEcosystemDebrief())
                 {
-                    recovery.AcceptEcosystemDebrief();
+                    ShowMissionToast("BAB SELESAI  /  Temui Tetua Desa");
                     flow.CompleteRecoveryChapter();
                 }
             }
-            if (completed && elderBriefing) restored.AcceptBriefing();
+            if (completed && elderBriefing && restored.AcceptBriefing())
+                ShowMissionToast("MISI DITERIMA  /  Tanam bibit terakhir di lahan pemulihan");
             elderBriefing = false;
             rangerDialogue = false;
             acceptingBriefing = finishingChapter = false;
             Refresh();
         }
 
+        private void ShowMissionToast(string text)
+        {
+            if (rimbaraHud == null) rimbaraHud = FindFirstObjectByType<RimbaraHud>();
+            if (rimbaraHud != null) rimbaraHud.ShowToast(text);
+        }
+
         private void OnDestroy()
         {
+            if (cameraReturn != null) { StopCoroutine(cameraReturn); cameraReturn = null; }
             EndDialogueStage();
             if (recovery != null) recovery.Changed -= Refresh;
             if (restored != null) restored.Changed -= Refresh;
@@ -522,6 +665,10 @@ namespace Rimbara.UI
                 }
                 choiceButtons[i] = btn;
                 choiceLabels[i] = label;
+                CanvasGroup group = go.GetComponent<CanvasGroup>();
+                if (group == null) group = go.AddComponent<CanvasGroup>();
+                group.alpha = 1f;
+                choiceGroups[i] = group;
                 go.SetActive(false);
             }
         }
@@ -536,9 +683,17 @@ namespace Rimbara.UI
             {
                 if (choiceButtons[i] == null) continue;
                 bool active = row != null && i < row.Length;
+                bool wasActive = choiceButtons[i].gameObject.activeSelf;
                 choiceButtons[i].gameObject.SetActive(active);
-                if (active && choiceLabels[i] != null)
-                    choiceLabels[i].text = (i + 1) + ". " + row[i].Prompt;
+                if (!active) continue;
+                if (choiceLabels[i] != null)
+                    choiceLabels[i].text = DialogueCopy.FormatChoiceLabel(row[i]);
+                if (!wasActive)
+                {
+                    if (choiceGroups[i] != null) choiceGroups[i].alpha = 0f;
+                    choiceButtons[i].transform.localScale = Vector3.one * 0.96f;
+                    choiceEntranceAt[i] = Time.unscaledTime + i * 0.06f;
+                }
             }
         }
 
@@ -567,6 +722,13 @@ namespace Rimbara.UI
 
         private void BeginDialogueStage(Transform npcTransform)
         {
+            if (cameraReturn != null)
+            {
+                StopCoroutine(cameraReturn);
+                cameraReturn = null;
+                if (cameraBrain != null) cameraBrain.enabled = true;
+                ownsDialogueCamera = false;
+            }
             EndDialogueStage();
             if (rig == null) return;
             savedPlayerRotation = rig.transform.rotation;
@@ -636,7 +798,7 @@ namespace Rimbara.UI
                     Quaternion.Slerp(camStartRot, camTargetRot, s));
         }
 
-        private void EndDialogueStage()
+        private void EndDialogueStage(bool smoothCamera = false)
         {
             if (activeNpcAnimator != null)
             {
@@ -652,9 +814,39 @@ namespace Rimbara.UI
             }
             if (rig != null && rig.Animator != null)
                 rig.Animator.updateMode = savedPlayerAnimMode;
+            if (ownsDialogueCamera && cameraBrain != null && smoothCamera && rig != null && rig.ViewCamera != null)
+            {
+                if (cameraReturn != null) StopCoroutine(cameraReturn);
+                cameraReturn = StartCoroutine(ReturnDialogueCamera());
+                return;
+            }
             if (ownsDialogueCamera && cameraBrain != null)
                 cameraBrain.enabled = brainWasEnabled;
             ownsDialogueCamera = false;
+        }
+
+        private IEnumerator ReturnDialogueCamera()
+        {
+            // flow.Resume() re-enables the brain, so keep it off until the
+            // authored camera pose has been restored or Cinemachine would snap.
+            if (cameraBrain != null) cameraBrain.enabled = false;
+            Transform cameraTransform = rig.ViewCamera.transform;
+            Vector3 startPos = cameraTransform.position;
+            Quaternion startRot = cameraTransform.rotation;
+            float elapsed = 0f;
+            while (elapsed < CameraReturnSeconds)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float s = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / CameraReturnSeconds));
+                cameraTransform.SetPositionAndRotation(
+                    Vector3.Lerp(startPos, camStartPos, s),
+                    Quaternion.Slerp(startRot, camStartRot, s));
+                yield return null;
+            }
+            cameraTransform.SetPositionAndRotation(camStartPos, camStartRot);
+            if (cameraBrain != null) cameraBrain.enabled = brainWasEnabled;
+            ownsDialogueCamera = false;
+            cameraReturn = null;
         }
 
         public void OpenRangerDialogue() => OpenRangerDialogue(null);
@@ -663,26 +855,35 @@ namespace Rimbara.UI
         {
             if (flow.Mode != ScreenMode.Playing || DialogueOpen || recovery == null || !recovery.Active) return;
             acceptingBriefing = finishingChapter = false;
-            rangerDialogue = true;
             elderBriefing = false;
             rangerStage = recovery.Progress.Stage;
+            bool briefing = rangerStage == RecoveryStage.Briefing;
+            bool plantingDebrief = rangerStage == RecoveryStage.PlantingDebrief;
+            bool ecosystemDebrief = rangerStage == RecoveryStage.EcosystemDebrief;
+            rangerDialogue = briefing || plantingDebrief || ecosystemDebrief;
+            idleConversation = rangerDialogue ? default
+                : rangerStage == RecoveryStage.Ecosystem
+                    ? DialogueCopy.PickConversation(DialogueCopy.RangerIdleEcosystem, ref rangerEcosystemIdleCursor)
+                    : DialogueCopy.PickConversation(DialogueCopy.RangerIdlePlanting, ref rangerPlantingIdleCursor);
             speaker = DialogueCopy.RangerSpeaker;
             speakerRole = string.Empty;
             SetDialoguePortraitVisible(false);
-            pages = rangerStage == RecoveryStage.Briefing ? DialogueCopy.RangerBriefing
-                : rangerStage == RecoveryStage.PlantingDebrief ? DialogueCopy.RangerPlantingDebrief(recovery.Progress.WasteGoal)
-                : rangerStage == RecoveryStage.EcosystemDebrief ? DialogueCopy.RangerEcosystemDebrief(restored != null)
-                : new[] { recovery.Instruction };
-            optionGroups = rangerStage == RecoveryStage.Briefing ? DialogueCopy.RangerBriefingOptions
-                : rangerStage == RecoveryStage.PlantingDebrief ? DialogueCopy.RangerPlantingDebriefOptions
-                : rangerStage == RecoveryStage.EcosystemDebrief ? DialogueCopy.RangerEcosystemDebriefOptions
+            pages = briefing ? DialogueCopy.RangerBriefing
+                : plantingDebrief ? DialogueCopy.RangerPlantingDebrief(recovery.Progress.WasteGoal)
+                : ecosystemDebrief ? DialogueCopy.RangerEcosystemDebrief(restored != null)
+                : idleConversation.IsValid ? idleConversation.Pages : new[] { recovery.Instruction };
+            optionGroups = briefing ? DialogueCopy.RangerBriefingOptions
+                : plantingDebrief ? DialogueCopy.RangerPlantingDebriefOptions
+                : ecosystemDebrief ? DialogueCopy.RangerEcosystemDebriefOptions
+                : idleConversation.IsValid ? idleConversation.Options
                 : new[] { DialogueCopy.ReminderOptions };
-            narration = rangerStage == RecoveryStage.Briefing
+            narration = briefing
                 ? "Petugas Hutan menyerahkan sekotak bibit dengan hati-hati."
-                : rangerStage == RecoveryStage.PlantingDebrief
+                : plantingDebrief
                     ? "Petugas Hutan tersenyum melihat barisan pohon muda yang baru disiram."
-                    : rangerStage == RecoveryStage.EcosystemDebrief
+                    : ecosystemDebrief
                         ? "Petugas Hutan menunjuk ke arah sungai yang mulai jernih."
+                        : idleConversation.IsValid ? idleConversation.Narration
                         : "Petugas Hutan memeriksa persemaian sambil berbicara.";
             page = 0;
             reactionOverride = null;
@@ -700,13 +901,19 @@ namespace Rimbara.UI
             if (flow.Mode != ScreenMode.Playing || DialogueOpen || restored == null || !restored.EnvironmentReady) return;
             rangerDialogue = acceptingBriefing = finishingChapter = false;
             elderBriefing = restored.Progress.Stage == RestoredStage.ElderBriefing;
+            idleConversation = elderBriefing ? default
+                : DialogueCopy.PickConversation(DialogueCopy.ElderIdle, ref elderIdleCursor);
             speaker = DialogueCopy.ElderSpeaker;
             speakerRole = string.Empty;
             SetDialoguePortraitVisible(false);
-            pages = elderBriefing ? DialogueCopy.ElderBriefing : new[] { restored.Instruction };
-            optionGroups = elderBriefing ? DialogueCopy.ElderBriefingOptions : new[] { DialogueCopy.ReminderOptions };
+            pages = elderBriefing ? DialogueCopy.ElderBriefing
+                : idleConversation.IsValid ? idleConversation.Pages : new[] { restored.Instruction };
+            optionGroups = elderBriefing ? DialogueCopy.ElderBriefingOptions
+                : idleConversation.IsValid ? idleConversation.Options
+                : new[] { DialogueCopy.ReminderOptions };
             narration = elderBriefing
                 ? "Tetua Desa berdiri di tengah desa, matanya berkaca-kaca memandang hutan yang kembali hijau."
+                : idleConversation.IsValid ? idleConversation.Narration
                 : "Tetua Desa tersenyum dan menepuk bahumu pelan.";
             page = 0;
             reactionOverride = null;

@@ -45,7 +45,7 @@ namespace Rimbara.Editor
             UnityEngine.Object.DestroyImmediate(selector);
             foreach (Terrain terrain in UnityEngine.Object.FindObjectsByType<Terrain>(FindObjectsSortMode.None)) terrain.gameObject.layer = 8;
 
-            var root = new GameObject("Storyline - Disaster chapter (editable)");
+            var root = new GameObject("Alur Cerita - Bab Bencana (editable)");
             Material wood = MaterialAsset("Assets/Art/Materials/CharredBark.mat");
             Material ground = MaterialAsset("Assets/Art/Materials/Planting soil.mat", "Assets/Art/Materials/Dry earth.mat");
             var coordinator = new GameObject("Mission coordinator - emergency post");

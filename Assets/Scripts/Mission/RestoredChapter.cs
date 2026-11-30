@@ -57,10 +57,10 @@ namespace Rimbara.Mission
             ? finalBed.transform : Progress.Stage == RestoredStage.Viewpoint ? viewpoint.transform : elder;
         public string DestinationLabel => Progress.Stage == RestoredStage.FinalPlanting ? "Lahan / Bibit terakhir"
             : Progress.Stage == RestoredStage.FinalWatering ? "Siram bibit terakhir" : Progress.Stage == RestoredStage.Viewpoint ? "Titik pandang hutan" : "Tetua Desa";
-        public string Instruction => Progress.Stage == RestoredStage.FinalPlanting ? "Bawa bibit dari Tetua ke lahan pemulihan desa. Tekan E untuk menanam."
+        public string Instruction => Progress.Stage == RestoredStage.FinalPlanting ? "Bawa bibit dari Tetua ke lahan pemulihan desa."
             : Progress.Stage == RestoredStage.FinalWatering ? "Bidik bibit terakhir dan tahan KLIK KIRI untuk menyiram."
-            : Progress.Stage == RestoredStage.Viewpoint ? "Datangi titik pandang. Tekan E untuk menyaksikan hutan dan desa yang pulih."
-            : "Temui Tetua Desa di dekat kebun desa. Tekan E untuk berbicara.";
+            : Progress.Stage == RestoredStage.Viewpoint ? "Datangi titik pandang untuk menyaksikan hutan dan desa yang pulih."
+            : "Temui Tetua Desa di dekat kebun desa.";
         private void OnDestroy() { if (Progress != null) Progress.Changed -= Notify; }
     }
 }

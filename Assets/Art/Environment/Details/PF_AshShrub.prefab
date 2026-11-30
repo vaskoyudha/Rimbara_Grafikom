@@ -99,6 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2855417390193284013}
+  - component: {fileID: 2868304922734454839}
   m_Layer: 8
   m_Name: PF_AshShrub
   m_TagString: Untagged
@@ -126,6 +127,29 @@ Transform:
   - {fileID: 3862775376251207174}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2868304922734454839
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295744390340990810}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.025032878, y: 0.085892364, z: -0.005478412}
+  m_Size: 2.2394423
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 6994435502608397996}
+    - renderer: {fileID: 6493252714808025465}
+    - renderer: {fileID: 1569639519170543814}
+    - renderer: {fileID: 7582204174377790331}
+    - renderer: {fileID: 8913912771202380049}
+  m_Enabled: 1
 --- !u!1 &6231923225913132678
 GameObject:
   m_ObjectHideFlags: 0
