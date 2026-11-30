@@ -5,9 +5,12 @@ namespace Rimbara.Interaction
 {
     public sealed class PlantingPoint : InteractableBehaviour
     {
+        private const float GrowDuration = 1.8f;
+
         [SerializeField] private GameObject treePrefab;
         [SerializeField] private GameObject emptyBed;
         [SerializeField] private int slot;
+
         public bool Planted { get; private set; }
         public GameObject PlantedTree { get; private set; }
         public int Slot => slot;
@@ -30,35 +33,48 @@ namespace Rimbara.Interaction
 
         public override InteractionResult Interact(VolunteerActor actor)
         {
-            if (!Available || !InRange(actor)) return new InteractionResult(false, "Dekati lahan tanam.");
-            if (!actor.Missions.CanCollectOrPlant) return new InteractionResult(false, "Penanaman dilakukan dalam misi Benih Harapan.");
+            if (!Available || !InRange(actor)) return Failed("Dekati lahan tanam.");
+            if (!actor.Missions.CanCollectOrPlant) return Failed("Penanaman dilakukan dalam misi Benih Harapan.");
             if (actor.State.Snapshot.CarriedSeedlings <= 0)
-                return new InteractionResult(false, "Kamu belum membawa bibit. Cari pot bibit di persemaian.");
-            if (treePrefab == null) return new InteractionResult(false, "Pohon untuk lahan tanam ini belum tersedia.");
-            if (!actor.State.PlantTree(objectId)) return new InteractionResult(false, "Lahan tanam ini sudah dipulihkan.");
+                return Failed("Kamu belum membawa bibit. Cari pot bibit di persemaian.");
+            if (treePrefab == null) return Failed("Pohon untuk lahan tanam ini belum tersedia.");
+            if (!actor.State.PlantTree(objectId)) return Failed("Lahan tanam ini sudah dipulihkan.");
+
             Planted = true;
             SetFocused(false);
             if (emptyBed != null) emptyBed.SetActive(false);
+
             PlantedTree = Instantiate(treePrefab, transform.position, Quaternion.Euler(0f, slot * 73f, 0f), transform);
             PlantedTree.name = "Restored native tree " + (slot + 1);
             StartCoroutine(GrowTree(PlantedTree.transform));
-            return new InteractionResult(true, "Akar mulai tumbuh. Satu pohon lagi kembali ke Arunika.");
+            return Succeeded("Akar mulai tumbuh. Satu pohon lagi kembali ke Arunika.");
         }
 
         private static IEnumerator GrowTree(Transform tree)
         {
-            const float duration = 1.8f;
             Vector3 targetScale = tree.localScale;
             float elapsed = 0f;
-            while (elapsed < duration)
+
+            while (elapsed < GrowDuration)
             {
                 elapsed += Time.deltaTime;
-                float t = Mathf.Clamp01(elapsed / duration);
+                float t = Mathf.Clamp01(elapsed / GrowDuration);
                 float ease = t * t * (3f - 2f * t);
                 tree.localScale = targetScale * Mathf.Lerp(0.12f, 1f, ease);
                 yield return null;
             }
+
             tree.localScale = targetScale;
+        }
+
+        private static InteractionResult Failed(string message)
+        {
+            return new InteractionResult(false, message);
+        }
+
+        private static InteractionResult Succeeded(string message)
+        {
+            return new InteractionResult(true, message);
         }
     }
 }
