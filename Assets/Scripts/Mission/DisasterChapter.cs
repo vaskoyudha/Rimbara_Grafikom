@@ -120,10 +120,10 @@ namespace Rimbara.Mission
                 if (Progress == null) return string.Empty;
                 switch (Progress.Stage)
                 {
-                    case DisasterStage.Briefing: return "Datangi posko darurat. Tekan E untuk berbicara dengan koordinator misi.";
-                    case DisasterStage.Equipment: return "Ambil perlengkapan pemadaman di samping posko. Tekan E.";
+                    case DisasterStage.Briefing: return "Datangi koordinator di posko darurat. Ia membutuhkan bantuanmu untuk memulai misi pertama.";
+                    case DisasterStage.Equipment: return "Ambil perlengkapan pemadaman di samping posko.";
                     case DisasterStage.StopTheFlames: return "Bidik api yang ditandai dan tahan KLIK KIRI. Api padam: " + Progress.Fires + " / " + Progress.FireGoal + ".";
-                    case DisasterStage.CleanTheWasteland: return "Tekan E di dekat puing bertanda untuk menyiapkan lahan. Dibersihkan: " + Progress.Debris + " / " + Progress.DebrisGoal + ".";
+                    case DisasterStage.CleanTheWasteland: return "Bersihkan puing bertanda untuk menyiapkan lahan. Dibersihkan: " + Progress.Debris + " / " + Progress.DebrisGoal + ".";
                     default: return "Kembali ke koordinator. Lahan siap dipulihkan; bab selanjutnya masih dalam pengembangan.";
                 }
             }

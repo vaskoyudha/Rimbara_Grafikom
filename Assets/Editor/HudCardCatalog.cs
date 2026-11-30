@@ -17,6 +17,8 @@ namespace Rimbara.Editor
             { "Volunteer card", HudSurface.Window },
             { "Equipment card", HudSurface.Window },
             { "Mission strip", HudSurface.Inset },
+            { "Mission card", HudSurface.Window },
+            { "Welcome card", HudSurface.Window },
             { "Restoration counters", HudSurface.Window },
             { "Interaction prompt", HudSurface.Tooltip },
             { "Feedback toast", HudSurface.Tooltip },

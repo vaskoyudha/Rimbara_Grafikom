@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1913096285539065778}
   - component: {fileID: 6848854820800691475}
   - component: {fileID: 5156576680884617511}
+  - component: {fileID: 8689051650422574928}
   m_Layer: 8
   m_Name: PF_DeadBranch
   m_TagString: Untagged
@@ -90,3 +91,22 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!205 &8689051650422574928
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7446143671138450253}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.00024998817, y: -0.00016301894, z: 0.002199984}
+  m_Size: 0.0043869517
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5156576680884617511}
+  m_Enabled: 1

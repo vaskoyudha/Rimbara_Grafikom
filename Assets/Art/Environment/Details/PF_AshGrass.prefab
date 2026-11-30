@@ -459,6 +459,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8779073477595662168}
+  - component: {fileID: 2066567243178478019}
   m_Layer: 8
   m_Name: PF_AshGrass
   m_TagString: Untagged
@@ -486,3 +487,26 @@ Transform:
   - {fileID: 6869145250636826516}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &2066567243178478019
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8868093038560478529}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.5997478, y: 0.19714728, z: 0.04122129}
+  m_Size: 1.3106353
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 4595172375948821370}
+    - renderer: {fileID: 3233642246420878411}
+    - renderer: {fileID: 2115019072268697285}
+    - renderer: {fileID: 2600637500128509711}
+    - renderer: {fileID: 663480434804025573}
+  m_Enabled: 1

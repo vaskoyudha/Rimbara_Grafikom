@@ -99,6 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5233648319577161376}
+  - component: {fileID: 4127791288485820627}
   m_Layer: 8
   m_Name: PF_DryWeed
   m_TagString: Untagged
@@ -126,6 +127,29 @@ Transform:
   - {fileID: 8726507739270762083}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &4127791288485820627
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1597252058869530875}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.97701484, y: 0.028973587, z: 0.0343384}
+  m_Size: 2.125253
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 5763120151480688013}
+    - renderer: {fileID: 1640318246758164555}
+    - renderer: {fileID: 4884224012735177802}
+    - renderer: {fileID: 4727667483855672465}
+    - renderer: {fileID: 7181682815066284344}
+  m_Enabled: 1
 --- !u!1 &2737413188580887382
 GameObject:
   m_ObjectHideFlags: 0

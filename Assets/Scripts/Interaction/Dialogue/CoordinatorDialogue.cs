@@ -22,7 +22,16 @@ namespace Rimbara.Interaction
             hud = view;
         }
 
-        public override string GetPrompt(VolunteerActor actor) => "[E]  Bicara dengan koordinator misi";
+        public override string GetPrompt(VolunteerActor actor)
+        {
+            if (chapter == null || chapter.Progress == null) return "[E]  Bicara dengan koordinator misi";
+            switch (chapter.Progress.Stage)
+            {
+                case DisasterStage.Briefing: return "[E]  Dengar pengarahan koordinator";
+                case DisasterStage.RecoveryReady: return "[E]  Laporkan hasil ke koordinator";
+                default: return "[E]  Mengobrol dengan koordinator";
+            }
+        }
         public override InteractionResult Interact(VolunteerActor actor)
         {
             if (!InRange(actor)) return new InteractionResult(false, "Dekati koordinator.");

@@ -18,7 +18,7 @@ namespace Rimbara.Editor
 {
     public static class RestoredMapBuilder
     {
-        public const string RootName = "Storyline - Restored zone and ending (editable)";
+        public const string RootName = "Alur Cerita - Zona Restorasi dan Akhir (editable)";
         private const string Folder = "Assets/Settings/RestoredMap";
         private static TMP_FontAsset font;
         [MenuItem("RIMBARA/Storyline/Add Restored zone and ending")]

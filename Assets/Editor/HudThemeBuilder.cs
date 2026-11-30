@@ -2087,6 +2087,143 @@ namespace Rimbara.UI
             return field;
         }
 
+        /// <summary>
+        /// Adds the storyline-only HUD nodes: the top-right mission card and the
+        /// post-cinematic welcome layer. Idempotent; safe to re-run on the
+        /// prefab without touching the scene.
+        /// </summary>
+        public static void EnsureStorylineNodes(Transform root, UiKit kit)
+        {
+            if (root == null || kit == null) return;
+            Transform safe = root.Find("Safe area") ?? root;
+
+            // The screen-level heading card was a misread; the mission title
+            // belongs in the progress panel's top-border badge instead.
+            Transform staleHeading = safe.Find("Mission heading");
+            if (staleHeading != null) UnityEngine.Object.DestroyImmediate(staleHeading.gameObject);
+            Transform progressHeader = FindNode(root, "Progress header label");
+            if (progressHeader != null && progressHeader.TryGetComponent(out TMP_Text headerText))
+            {
+                headerText.enableAutoSizing = true;
+                headerText.fontSizeMin = 11f;
+                headerText.fontSizeMax = 18f;
+            }
+
+            Transform mission = EnsureRectImage(safe, "Mission card", kit.Window, Color.white, safe.childCount);
+            mission.SetAsLastSibling();
+            var missionImage = mission.GetComponent<Image>();
+            missionImage.type = Image.Type.Sliced;
+            missionImage.raycastTarget = false;
+            var missionRect = (RectTransform)mission;
+            missionRect.anchorMin = missionRect.anchorMax = new Vector2(1f, 1f);
+            missionRect.pivot = new Vector2(1f, 1f);
+            missionRect.anchoredPosition = new Vector2(0f, -18f);
+            missionRect.sizeDelta = new Vector2(428f, 116f);
+            if (mission.GetComponent<HudSurfaceTag>() == null)
+                mission.gameObject.AddComponent<HudSurfaceTag>().surface = HudSurface.Window;
+
+            EnsureTextChild(mission, "Mission card number",
+                "PROLOG  <sprite name=\"diamond\" tint=1>  POSKO DARURAT", kit, 12f, 1.4f, kit.Gold, FontStyles.Bold);
+            PositionTopLeft(mission.Find("Mission card number") as RectTransform, 18f, -12f, 392f, 18f);
+            EnsureTextChild(mission, "Mission card title", "KEDATANGAN", kit, 20f, 1f, kit.Cream, FontStyles.Bold);
+            PositionTopLeft(mission.Find("Mission card title") as RectTransform, 18f, -34f, 392f, 28f);
+            EnsureTextChild(mission, "Mission card description",
+                "Datangi posko darurat. Tekan E untuk berbicara dengan koordinator.", kit, 12f, 0.2f, kit.Parchment);
+            Transform description = mission.Find("Mission card description");
+            PositionTopLeft(description as RectTransform, 18f, -64f, 392f, 44f);
+            var descriptionText = description.GetComponent<TMP_Text>();
+            descriptionText.textWrappingMode = TextWrappingModes.Normal;
+            descriptionText.overflowMode = TextOverflowModes.Truncate;
+            descriptionText.lineSpacing = 0f;
+
+            Transform layer = EnsureEmptyRect(root, "Welcome layer", root.childCount);
+            layer.SetAsLastSibling();
+            StretchFull((RectTransform)layer);
+            EnsureCanvasGroup(layer).alpha = 0f;
+
+            Transform scrim = EnsureRectImage(layer, "Welcome scrim", null,
+                new Color(0.015f, 0.03f, 0.025f, 0.94f), 0);
+            StretchFull((RectTransform)scrim);
+            var scrimImage = scrim.GetComponent<Image>();
+            scrimImage.enabled = true;
+            scrimImage.raycastTarget = true;
+            var scrimButton = scrim.GetComponent<Button>();
+            if (scrimButton == null) scrimButton = scrim.gameObject.AddComponent<Button>();
+            scrimButton.transition = Selectable.Transition.None;
+            scrimButton.targetGraphic = scrimImage;
+
+            Transform card = EnsureRectImage(layer, "Welcome card", kit.Window, Color.white, 1);
+            var cardRect = (RectTransform)card;
+            cardRect.anchorMin = cardRect.anchorMax = new Vector2(0.5f, 0.5f);
+            cardRect.pivot = new Vector2(0.5f, 0.5f);
+            cardRect.anchoredPosition = Vector2.zero;
+            cardRect.sizeDelta = new Vector2(760f, 420f);
+            card.GetComponent<Image>().type = Image.Type.Sliced;
+            if (card.GetComponent<HudSurfaceTag>() == null)
+                card.gameObject.AddComponent<HudSurfaceTag>().surface = HudSurface.Window;
+            EnsureCanvasGroup(card).alpha = 0f;
+
+            Transform greeting = EnsureEmptyRect(card, "Welcome greeting", 0);
+            StretchFull((RectTransform)greeting);
+            EnsureCanvasGroup(greeting).alpha = 0f;
+
+            EnsureTextChild(greeting, "Welcome eyebrow", "PROGRAM RELAWAN PEMULIHAN HUTAN",
+                kit, 13f, 2f, kit.Gold, FontStyles.Bold);
+            Transform eyebrow = greeting.Find("Welcome eyebrow");
+            PositionTopCenter(eyebrow as RectTransform, new Vector2(700f, 24f), -36f);
+            eyebrow.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
+            EnsureTextChild(greeting, "Welcome title", "SELAMAT DATANG,\nRELAWAN", kit, 40f, 2f, kit.Cream, FontStyles.Bold);
+            Transform title = greeting.Find("Welcome title");
+            PositionTopCenter(title as RectTransform, new Vector2(700f, 104f), -70f);
+            title.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
+            EnsureTextChild(greeting, "Welcome body",
+                "Hutan Arunika menunggu uluran tanganmu.\nTemui koordinator di posko darurat untuk memulai misi pertama.",
+                kit, 18f, 0.2f, kit.Parchment);
+            Transform body = greeting.Find("Welcome body");
+            PositionTopCenter(body as RectTransform, new Vector2(660f, 80f), -196f);
+            var bodyText = body.GetComponent<TMP_Text>();
+            bodyText.alignment = TextAlignmentOptions.Center;
+            bodyText.textWrappingMode = TextWrappingModes.Normal;
+
+            Transform logo = EnsureEmptyRect(card, "Welcome logo", 1);
+            StretchFull((RectTransform)logo);
+            EnsureCanvasGroup(logo).alpha = 0f;
+            EnsureTextChild(logo, "Welcome logo title", "RIMBARA", kit, 64f, 5f, kit.Gold, FontStyles.Bold);
+            Transform logoTitle = logo.Find("Welcome logo title");
+            PositionTopCenter(logoTitle as RectTransform, new Vector2(700f, 100f), -112f);
+            logoTitle.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
+            EnsureTextChild(logo, "Welcome logo subtitle", "DARI ABU MENUJU KEHIDUPAN",
+                kit, 18f, 2.4f, kit.Cream, FontStyles.Bold);
+            Transform logoSubtitle = logo.Find("Welcome logo subtitle");
+            PositionTopCenter(logoSubtitle as RectTransform, new Vector2(700f, 30f), -232f);
+            logoSubtitle.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
+
+            Transform skip = EnsureRectImage(layer, "Welcome skip", kit.ButtonSecondaryNormal, Color.white, 2);
+            var skipRect = (RectTransform)skip;
+            skipRect.anchorMin = skipRect.anchorMax = new Vector2(0.5f, 0f);
+            skipRect.pivot = new Vector2(0.5f, 0f);
+            skipRect.anchoredPosition = new Vector2(0f, 54f);
+            skipRect.sizeDelta = new Vector2(320f, 46f);
+            var skipButton = skip.GetComponent<Button>();
+            if (skipButton == null) skipButton = skip.gameObject.AddComponent<Button>();
+            ApplyButton(skipButton, skip.GetComponent<Image>(), kit, false);
+            EnsureTextChild(skip, "Welcome skip label",
+                "LEWATI  <sprite name=\"diamond\" tint=1>  SPASI", kit, 15f, 1.2f, kit.Cream, FontStyles.Bold);
+            var skipLabelRect = (RectTransform)skip.Find("Welcome skip label");
+            skipLabelRect.anchorMin = Vector2.zero;
+            skipLabelRect.anchorMax = Vector2.one;
+            skipLabelRect.offsetMin = new Vector2(12f, 6f);
+            skipLabelRect.offsetMax = new Vector2(-12f, -6f);
+            skipLabelRect.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
+        }
+
+        private static CanvasGroup EnsureCanvasGroup(Transform target)
+        {
+            CanvasGroup group = target.GetComponent<CanvasGroup>();
+            if (group == null) group = target.gameObject.AddComponent<CanvasGroup>();
+            return group;
+        }
+
         private static void PositionTopCenter(RectTransform rect, Vector2 size, float topY)
         {
             if (rect == null) return;

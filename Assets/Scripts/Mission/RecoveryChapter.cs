@@ -77,10 +77,10 @@ namespace Rimbara.Mission
             : Progress.Stage == RecoveryStage.Ecosystem ? "KEMBALIKAN KEHIDUPAN"
             : Progress.Stage >= RecoveryStage.EcosystemDebrief ? "KESEMPATAN KEDUA" : "AWAL PEMULIHAN";
         public string Instruction => Progress.Stage == RecoveryStage.Planting
-            ? "Ambil bibit di persemaian. Tekan E untuk menggali dan menanam. Bidik setiap bibit, lalu tahan KLIK KIRI untuk menyiram."
+            ? "Ambil bibit di persemaian. Bidik setiap bibit, lalu tahan KLIK KIRI untuk menyiram."
             : Progress.Stage == RecoveryStage.Ecosystem ? "Kumpulkan " + Progress.WasteGoal + " sampah di kedua tepian sungai. Gunakan jembatan untuk menyeberang, lalu pulihkan habitat bertanda."
             : Progress.Stage == RecoveryStage.Complete ? "Zona Pemulihan selesai. Zona Hutan Pulih masih dalam pengembangan."
-            : "Temui Petugas Hutan untuk pengarahan berikutnya. Tekan E untuk berbicara.";
+            : "Temui Petugas Hutan untuk pengarahan berikutnya.";
 
         private void OnDestroy() { if (Progress != null) Progress.Changed -= Notify; }
     }

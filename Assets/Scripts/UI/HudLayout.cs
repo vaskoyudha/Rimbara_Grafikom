@@ -16,6 +16,7 @@ namespace Rimbara.UI
             { "Volunteer card", r => TopLeft(r, new Vector2(356f, 124f), new Vector2(18f, -18f)) },
             { "Equipment card", r => BottomCenter(r, new Vector2(296f, 98f), new Vector2(0f, 14f)) },
             { "Mission strip", r => TopCenter(r, new Vector2(600f, 92f), new Vector2(0f, -160f)) },
+            { "Mission card", r => TopRight(r, new Vector2(428f, 116f), new Vector2(0f, -18f)) },
             { "Restoration counters", r => TopRight(r, new Vector2(428f, 214f), new Vector2(0f, -18f)) },
             { "Next destination", r => TopCenter(r, new Vector2(480f, 148f), new Vector2(0f, -6f)) },
             { "Interaction prompt", r => BottomCenter(r, new Vector2(580f, 54f), new Vector2(0f, 124f)) },

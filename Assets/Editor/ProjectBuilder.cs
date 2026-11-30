@@ -59,7 +59,7 @@ namespace Rimbara.Editor
             Transform zoneB = Group("Zone B - seedling nursery and planting clearings", world);
             Transform zoneC = Group("Zone C - remaining fires", world);
 
-            var systems = new GameObject("Game systems - profiles, missions and flow");
+            var systems = new GameObject("Sistem Permainan - Profil, Misi, dan Alur");
             GameState state = systems.AddComponent<GameState>();
             state.Configure(full);
             MissionSystem missions = systems.AddComponent<MissionSystem>();
@@ -458,7 +458,7 @@ namespace Rimbara.Editor
 
         private static GameAudio CreateAudio(GameState state, MissionSystem missions, WaterSprayer water)
         {
-            Transform root = Group("Audio - original procedural soundscape");
+            Transform root = Group("Audio - Suara Latar Prosedural");
             AudioSource wind = AudioSource(Group("Forest wind", root).gameObject, AudioFactory.Clip("ForestWind"), true, 0.25f);
             AudioSource birds = AudioSource(Group("Returning birds", root).gameObject, AudioFactory.Clip("ForestBirds"), true, 0.04f);
             AudioSource spray = AudioSource(Group("Water tool loop", root).gameObject, AudioFactory.Clip("WaterSpray"), true, 0.42f);

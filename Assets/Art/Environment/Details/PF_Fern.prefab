@@ -189,6 +189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8748846177792483146}
+  - component: {fileID: 7584323214830309702}
   m_Layer: 8
   m_Name: PF_Fern
   m_TagString: Untagged
@@ -215,6 +216,28 @@ Transform:
   - {fileID: 3570201812038097519}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &7584323214830309702
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6450910411607999432}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: -0.45812201, y: 0.18333718, z: 0.44013897}
+  m_Size: 1.9725301
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 225700662679791310}
+    - renderer: {fileID: 3229707024514294787}
+    - renderer: {fileID: 5158548514434712348}
+    - renderer: {fileID: 8497613481040172352}
+  m_Enabled: 1
 --- !u!1 &6679708282139452838
 GameObject:
   m_ObjectHideFlags: 0

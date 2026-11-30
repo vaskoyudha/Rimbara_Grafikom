@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.aelstraz.prefabscattertool": {
+      "version": "https://github.com/Aelstraz/PrefabScatterTool.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "efdb322a1dd4662a301356d78457d6206efcb824"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 1,

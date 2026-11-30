@@ -16,7 +16,7 @@ namespace Rimbara.Editor
     // One-time additive authoring. Never regenerates Disaster or opens kit demos.
     public static class RecoveryMapBuilder
     {
-        public const string RootName = "Storyline - Recovery zone (editable)";
+        public const string RootName = "Alur Cerita - Zona Pemulihan (editable)";
         private const string Folder = "Assets/Settings/RecoveryMap";
         private static Material wood;
         private static Material soil;

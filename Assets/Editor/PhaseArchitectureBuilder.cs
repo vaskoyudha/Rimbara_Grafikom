@@ -125,8 +125,8 @@ namespace Rimbara.Editor
             VolumeProfile recoveryProfile = LoadOrCreateProfile(VolumeRecoveryPath, ConfigureRecovery);
             VolumeProfile restoredProfile = LoadOrCreateProfile(VolumeRestoredPath, ConfigureRestored);
 
-            GameObject host = GameObject.Find("Phase Volumes");
-            if (host == null) host = new GameObject("Phase Volumes");
+            GameObject host = GameObject.Find("Volume Fase");
+            if (host == null) host = new GameObject("Volume Fase");
 
             Volume disaster = EnsureVolume(host.transform, "Disaster Volume", disasterProfile);
             Volume recovery = EnsureVolume(host.transform, "Recovery Volume", recoveryProfile);

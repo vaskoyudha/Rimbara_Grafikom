@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7642596068030311502}
   - component: {fileID: 2744278160425069024}
+  - component: {fileID: 7261923453735978056}
   m_Layer: 8
   m_Name: tree_detailed_7_1
   m_TagString: Untagged
@@ -56,6 +57,25 @@ CapsuleCollider:
   m_Height: 6.39
   m_Direction: 1
   m_Center: {x: 0, y: 3.195, z: 0}
+--- !u!205 &7261923453735978056
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131442864644394983}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0, y: 3.6, z: 0}
+  m_Size: 7.0999994
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3187664875175540200}
+  m_Enabled: 1
 --- !u!1001 &4322692518684748140
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141,6 +161,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6b2599b9de7f6e84f9f0fd7bc5fa1139, type: 3}
+--- !u!23 &3187664875175540200 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 6b2599b9de7f6e84f9f0fd7bc5fa1139, type: 3}
+  m_PrefabInstance: {fileID: 4322692518684748140}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4357215648855363207 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6b2599b9de7f6e84f9f0fd7bc5fa1139, type: 3}

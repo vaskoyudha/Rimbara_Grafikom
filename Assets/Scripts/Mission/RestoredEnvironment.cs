@@ -12,6 +12,8 @@ namespace Rimbara.Mission
         [SerializeField] private Terrain terrain;
         [SerializeField] private TerrainLayer restoredLayer;
         [SerializeField] private TerrainData restoredTerrain;
+        [SerializeField] private Terrain outerTerrain;
+        [SerializeField] private TerrainData restoredOuterTerrain;
         [SerializeField] private Renderer river;
         [SerializeField] private Material riverMaterial;
         [SerializeField] private Renderer outerGround;
@@ -24,6 +26,8 @@ namespace Rimbara.Mission
         [SerializeField] private PhaseDefinition phase;
         private TerrainData originalTerrain;
         private TerrainData runtimeTerrain;
+        private TerrainData originalOuterTerrain;
+        private TerrainData runtimeOuterTerrain;
         private Material originalSky;
         private Material originalOuterGround;
         private Material runtimeOuterGround;
@@ -48,6 +52,7 @@ namespace Rimbara.Mission
         private Material previewRiverMaterial;
         private Material previewOuterGroundMaterial;
         private TerrainData previewTerrainData;
+        private TerrainData previewOuterTerrainData;
         private void Awake()
         {
             if (chapter == null || restoredVisuals == null || charredRenderers == null || youngTrees == null || terrain == null
@@ -140,6 +145,7 @@ namespace Rimbara.Mission
             }
             terrain.terrainData = runtimeTerrain;
             terrain.GetComponent<TerrainCollider>().terrainData = runtimeTerrain;
+            ApplyOuterTerrain(restoredLayers);
             if (outerGround != null)
             {
                 if (!outerGroundApplied) { originalOuterGround = outerGround.sharedMaterial; outerGroundApplied = true; }
@@ -223,7 +229,7 @@ namespace Rimbara.Mission
 
                 Transform root = r.transform;
                 for (Transform p = r.transform; p != null; p = p.parent)
-                    if (p.name.StartsWith("Marker ")) root = p;
+                    if (p.name.StartsWith("Marker")) root = p;
                 foreach (Renderer rr in root.GetComponentsInChildren<Renderer>(true))
                     if (!found.Contains(rr)) found.Add(rr);
             }
@@ -233,14 +239,14 @@ namespace Rimbara.Mission
         private static bool IsUnderRecoveryZone(Transform transform)
         {
             for (Transform current = transform; current != null; current = current.parent)
-                if (current.name.StartsWith("Storyline - Recovery zone")) return true;
+                if (current.name.StartsWith("Alur Cerita - Zona Pemulihan")) return true;
             return false;
         }
 
         private static bool IsUnderRestoredZone(Transform transform)
         {
             for (Transform current = transform; current != null; current = current.parent)
-                if (current.name.StartsWith("Storyline - Restored zone")) return true;
+                if (current.name.StartsWith("Alur Cerita - Zona Restorasi")) return true;
             return false;
         }
 
@@ -275,6 +281,8 @@ namespace Rimbara.Mission
             previewRiverMaterial = river.sharedMaterial;
             previewOuterGroundMaterial = outerGround != null ? outerGround.sharedMaterial : null;
             previewTerrainData = terrain.terrainData;
+            ResolveOuterTerrain();
+            previewOuterTerrainData = outerTerrain != null ? outerTerrain.terrainData : null;
             previewSaved = true;
         }
 
@@ -311,6 +319,56 @@ namespace Rimbara.Mission
                 terrain.terrainData = previewTerrainData;
                 terrain.GetComponent<TerrainCollider>().terrainData = previewTerrainData;
             }
+            TerrainData restoreOuter = previewOuterTerrainData != null ? previewOuterTerrainData : originalOuterTerrain;
+            if (outerTerrain != null && restoreOuter != null)
+            {
+                if (runtimeOuterTerrain != null) { DestroyTerrainData(runtimeOuterTerrain); runtimeOuterTerrain = null; }
+                outerTerrain.terrainData = restoreOuter;
+                TerrainCollider outerCollider = outerTerrain.GetComponent<TerrainCollider>();
+                if (outerCollider != null) outerCollider.terrainData = restoreOuter;
+            }
+            previewOuterTerrainData = null;
+        }
+
+        private void ApplyOuterTerrain(TerrainLayer[] greenLayers)
+        {
+            ResolveOuterTerrain();
+            if (outerTerrain == null) return;
+            if (originalOuterTerrain == null) originalOuterTerrain = outerTerrain.terrainData;
+            if (originalOuterTerrain == null || greenLayers == null || greenLayers.Length == 0) return;
+
+            TerrainData data;
+            if (restoredOuterTerrain != null)
+            {
+                data = restoredOuterTerrain;
+            }
+            else
+            {
+                if (runtimeOuterTerrain == null)
+                {
+                    runtimeOuterTerrain = Instantiate(originalOuterTerrain);
+                    runtimeOuterTerrain.name = originalOuterTerrain.name + " (Restored Runtime)";
+                    runtimeOuterTerrain.terrainLayers = greenLayers;
+                    int resolution = Mathf.Max(2, runtimeOuterTerrain.alphamapResolution);
+                    int green = greenLayers.Length - 1;
+                    var greenMap = new float[resolution, resolution, greenLayers.Length];
+                    for (int z = 0; z < resolution; z++)
+                        for (int x = 0; x < resolution; x++)
+                            greenMap[z, x, green] = 1f;
+                    runtimeOuterTerrain.SetAlphamaps(0, 0, greenMap);
+                }
+                data = runtimeOuterTerrain;
+            }
+            outerTerrain.terrainData = data;
+            TerrainCollider collider = outerTerrain.GetComponent<TerrainCollider>();
+            if (collider != null) collider.terrainData = data;
+        }
+
+        private void ResolveOuterTerrain()
+        {
+            if (outerTerrain != null) return;
+            GameObject outer = GameObject.Find("Outer Horizon Ground Terrain");
+            if (outer != null) outerTerrain = outer.GetComponent<Terrain>();
         }
 
         private bool OwnsRuntimeTerrain => runtimeTerrain != null && runtimeTerrain != restoredTerrain;
@@ -352,6 +410,13 @@ namespace Rimbara.Mission
             if (RenderSettings.skybox == sky) RenderSettings.skybox = originalSky;
             if (outerGroundApplied && outerGround != null) outerGround.sharedMaterial = originalOuterGround;
             if (runtimeOuterGround != null) { OuterGroundBlendMaterial.Release(runtimeOuterGround); runtimeOuterGround = null; }
+            if (outerTerrain != null && originalOuterTerrain != null)
+            {
+                outerTerrain.terrainData = originalOuterTerrain;
+                TerrainCollider outerCollider = outerTerrain.GetComponent<TerrainCollider>();
+                if (outerCollider != null) outerCollider.terrainData = originalOuterTerrain;
+            }
+            if (runtimeOuterTerrain != null) { DestroyTerrainData(runtimeOuterTerrain); runtimeOuterTerrain = null; }
             if (OwnsRuntimeTerrain) DestroyTerrainData(runtimeTerrain);
             if (phaseController != null && phaseController.Applied) phaseController.Revert();
         }

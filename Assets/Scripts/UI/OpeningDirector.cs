@@ -151,7 +151,7 @@ namespace Rimbara.UI
             overlay.SetActive(false);
             skip.gameObject.SetActive(false);
             ReleaseCamera();
-            flow.EndOpeningCinematic();
+            flow.BeginWelcome();
         }
 
         private void ReleaseCamera()

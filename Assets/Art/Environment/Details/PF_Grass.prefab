@@ -459,6 +459,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8610157975040205689}
+  - component: {fileID: 4869404213054697271}
   m_Layer: 8
   m_Name: PF_Grass
   m_TagString: Untagged
@@ -492,6 +493,35 @@ Transform:
   - {fileID: 2387445812184961976}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!205 &4869404213054697271
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4165860931399592141}
+  serializedVersion: 2
+  m_LocalReferencePoint: {x: 0.010394275, y: 0.027531587, z: -0.050578654}
+  m_Size: 0.35209936
+  m_FadeMode: 0
+  m_AnimateCrossFading: 0
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.01
+    fadeTransitionWidth: 0
+    renderers:
+    - renderer: {fileID: 3605703232586089127}
+    - renderer: {fileID: 32170407750782801}
+    - renderer: {fileID: 2895972423424837113}
+    - renderer: {fileID: 7874997908192460418}
+    - renderer: {fileID: 4344277328243183538}
+    - renderer: {fileID: 8306484895308268478}
+    - renderer: {fileID: 5054798816150909689}
+    - renderer: {fileID: 6396363856569913874}
+    - renderer: {fileID: 532525132168084111}
+    - renderer: {fileID: 6168466285126541975}
+    - renderer: {fileID: 1376091460781932716}
+  m_Enabled: 1
 --- !u!1 &4554404164196756244
 GameObject:
   m_ObjectHideFlags: 0
