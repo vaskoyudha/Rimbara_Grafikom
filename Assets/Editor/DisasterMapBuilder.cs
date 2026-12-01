@@ -368,7 +368,17 @@ namespace Rimbara.Editor
             foreach (Transform tree in roadTrees)
             {
                 GroundFallenTree(tree.gameObject);
-                if (tree.GetComponentInChildren<DebrisPickup>(true) != null) continue;
+                DebrisPickup existing = tree.GetComponentInChildren<DebrisPickup>(true);
+                if (existing != null)
+                {
+                    SerializedObject data = new SerializedObject(existing);
+                    data.FindProperty("chapter").objectReferenceValue = chapter;
+                    data.FindProperty("burntVisual").objectReferenceValue = tree.gameObject;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    EditorUtility.SetDirty(existing);
+                    added++;
+                    continue;
+                }
                 tree.gameObject.layer = 10;
                 foreach (Collider collider in tree.GetComponentsInChildren<Collider>(true)) collider.enabled = false;
                 float surfaceY = tree.position.y;
