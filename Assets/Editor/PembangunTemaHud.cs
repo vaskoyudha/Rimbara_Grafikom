@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using Rimbara.Inventory;
 using Rimbara.Player;
 using TMPro;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 namespace Rimbara.UI
@@ -477,7 +479,7 @@ namespace Rimbara.UI
         {
             Transform map = FindNode(canvas.transform, "Arunika field map");
             Transform gameplay = FindNode(canvas.transform, "Gameplay HUD");
-            if (map == null || kit.WorldMap == null) return;
+            if (map == null) return;
 
             var toggleBtn = map.GetComponent<Button>() ?? map.gameObject.AddComponent<Button>();
             toggleBtn.transition = Selectable.Transition.None;
@@ -513,70 +515,14 @@ namespace Rimbara.UI
                 if (t != null) t.gameObject.SetActive(false);
             }
 
-            // Solid dark ground backing behind rotated map corners
-            Transform backdropT = EnsureRectImage(coords, "Radar map backdrop", null, new Color(0.08f, 0.06f, 0.045f, 1f), 0);
-            StretchFull(backdropT as RectTransform);
-
-            Transform mapImgT = EnsureRectImage(coords, "Radar topdown image", kit.WorldMap, Color.white, 1);
-            var mapImg = mapImgT.GetComponent<Image>();
-            mapImg.preserveAspect = false;
-
-            Transform gpsT = EnsureRectImage(coords, "Radar GPS route", null, new Color(0.95f, 0.72f, 0.22f, 0.82f), 2);
-            gpsT.gameObject.SetActive(false);
-
-            Transform blipsT = EnsureEmptyRect(coords, "Radar secondary blips", 3);
-            StretchFull(blipsT as RectTransform);
-
-            Transform targetT = coords.Find("Destination dot");
-            if (targetT == null) targetT = EnsureRectImage(coords, "Destination dot", kit.RadarBlipDiamond, new Color(0.95f, 0.72f, 0.22f, 1f), 4);
-            targetT.SetSiblingIndex(4);
-            var targetImg = targetT.GetComponent<Image>();
-            if (kit.RadarBlipDiamond != null) targetImg.sprite = kit.RadarBlipDiamond;
-            targetImg.color = new Color(0.95f, 0.72f, 0.22f, 1f);
-            targetImg.raycastTarget = false;
-            (targetT as RectTransform).sizeDelta = new Vector2(15f, 15f);
-
-            Transform fovT = EnsureRectImage(coords, "Radar FOV cone", kit.RadarFov, Color.white, 5);
-            var fovRect = fovT as RectTransform;
-            fovRect.anchorMin = fovRect.anchorMax = new Vector2(0.5f, 0.5f);
-            fovRect.pivot = new Vector2(0.5f, 0f);
-            fovRect.anchoredPosition = Vector2.zero;
-            fovRect.sizeDelta = new Vector2(88f, 88f);
-
-            Transform playerT = coords.Find("Volunteer dot");
-            if (playerT == null) playerT = EnsureRectImage(coords, "Volunteer dot", kit.RadarChevron, Color.white, 6);
-            playerT.SetSiblingIndex(6);
-            var playerImg = playerT.GetComponent<Image>();
-            if (kit.RadarChevron != null) playerImg.sprite = kit.RadarChevron;
-            playerImg.color = Color.white;
-            playerImg.raycastTarget = false;
-            (playerT as RectTransform).sizeDelta = new Vector2(18f, 18f);
-
-            Transform bezelT = EnsureRectImage(coords, "Radar bezel frame", kit.RadarBezel, Color.white, 7);
+            // Radar hanya menampilkan gambar kamera, jadi cukup bezel di atasnya.
+            Transform bezelT = EnsureRectImage(coords, "Radar bezel frame", kit.RadarBezel, Color.white, 1);
             StretchFull(bezelT as RectTransform);
-            var bezelImg = bezelT.GetComponent<Image>();
-            bezelImg.type = Image.Type.Sliced;
-
-            Transform northT = EnsureRectImage(coords, "Radar north badge", kit.RadarBlipDot, new Color(0.11f, 0.08f, 0.05f, 0.96f), 8);
-            var northRect = northT as RectTransform;
-            northRect.anchorMin = northRect.anchorMax = new Vector2(0.5f, 0.5f);
-            northRect.pivot = new Vector2(0.5f, 0.5f);
-            northRect.sizeDelta = new Vector2(18f, 18f);
-            EnsureTextChild(northT, "North U text", "U", kit, 10f, 0f, kit.Gold, FontStyles.Bold);
-            var northLabel = northT.Find("North U text") as RectTransform;
-            if (northLabel != null)
-            {
-                StretchFull(northLabel);
-                northLabel.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
-            }
+            bezelT.GetComponent<Image>().type = Image.Type.Sliced;
 
             var controller = map.GetComponent<MapController>() ?? map.gameObject.AddComponent<MapController>();
-            controller.ConfigureMinimap(
-                kit.WorldMin, kit.WorldSize, kit.RadarBlipDot,
-                coords as RectTransform, mapImgT as RectTransform,
-                playerT as RectTransform, fovRect,
-                targetT as RectTransform, gpsT as RectTransform,
-                northRect, blipsT as RectTransform);
+
+            EnsureRadarCamera(canvas.transform.root, coords);
 
             if (gameplay == null) return;
             Transform overlayT = gameplay.Find("Arunika tactical map");
@@ -620,54 +566,126 @@ namespace Rimbara.UI
             surfaceRect.sizeDelta = new Vector2(560f, 560f);
             if (surfaceT.GetComponent<RectMask2D>() == null) surfaceT.gameObject.AddComponent<RectMask2D>();
 
-            Transform fullImgT = EnsureRectImage(surfaceT, "Tactical topdown image", kit.WorldMap, Color.white, 0);
-            StretchFull(fullImgT as RectTransform);
+            // Peta besar memakai RenderTexture yang sama dengan minimap.
+            Transform tacticalLiveT = surfaceT.Find("Tactical live image");
+            if (tacticalLiveT == null)
+            {
+                var liveGo = new GameObject("Tactical live image", typeof(RectTransform), typeof(RawImage));
+                liveGo.layer = 5;
+                liveGo.transform.SetParent(surfaceT, false);
+                tacticalLiveT = liveGo.transform;
+            }
+            var tacticalRaw = tacticalLiveT.GetComponent<RawImage>();
+            if (tacticalRaw == null) tacticalRaw = tacticalLiveT.gameObject.AddComponent<RawImage>();
+            tacticalRaw.texture = EnsureRadarTexture();
+            tacticalRaw.raycastTarget = false;
+            StretchFull(tacticalLiveT as RectTransform);
 
-            Transform fullGpsT = EnsureRectImage(surfaceT, "Tactical GPS route", null, new Color(0.95f, 0.72f, 0.22f, 0.85f), 1);
-            fullGpsT.gameObject.SetActive(false);
-
-            Transform fullBlipsT = EnsureEmptyRect(surfaceT, "Tactical secondary blips", 2);
-            StretchFull(fullBlipsT as RectTransform);
-
-            Transform fullTargetT = EnsureRectImage(surfaceT, "Tactical target dot", kit.RadarBlipDiamond, new Color(0.95f, 0.72f, 0.22f, 1f), 3);
-            (fullTargetT as RectTransform).sizeDelta = new Vector2(20f, 20f);
-
-            Transform fullFovT = EnsureRectImage(surfaceT, "Tactical FOV cone", kit.RadarFov, Color.white, 4);
-            var fullFovRect = fullFovT as RectTransform;
-            fullFovRect.anchorMin = fullFovRect.anchorMax = new Vector2(0.5f, 0.5f);
-            fullFovRect.pivot = new Vector2(0.5f, 0f);
-            fullFovRect.sizeDelta = new Vector2(96f, 96f);
-
-            Transform fullPlayerT = EnsureRectImage(surfaceT, "Tactical player chevron", kit.RadarChevron, Color.white, 5);
-            (fullPlayerT as RectTransform).sizeDelta = new Vector2(22f, 22f);
-
-            Transform fullBezelT = EnsureRectImage(surfaceT, "Tactical bezel frame", kit.RadarBezel, Color.white, 6);
+            Transform fullBezelT = EnsureRectImage(surfaceT, "Tactical bezel frame", kit.RadarBezel, Color.white, 1);
             StretchFull(fullBezelT as RectTransform);
             fullBezelT.GetComponent<Image>().type = Image.Type.Sliced;
 
-            EnsureTextChild(overlayGo.transform, "Tactical map legend",
-                "<color=#FFF4D2>▲</color> Relawan   <color=#F2B838><sprite name=\"diamond\" tint=1></color> Tujuan   <color=#EB5738>●</color> Api   <color=#7AC75C>●</color> Tugas   <color=#8CD6F2>●</color> NPC   |   [M] Tutup",
+            EnsureTextChild(overlayGo.transform, "Tactical map hint", "TEKAN [M] UNTUK MENUTUP",
                 kit, 13.5f, 0.4f, kit.Cream, FontStyles.Normal);
-            var legendRect = overlayGo.transform.Find("Tactical map legend") as RectTransform;
-            if (legendRect != null)
+            var hintRect = overlayGo.transform.Find("Tactical map hint") as RectTransform;
+            if (hintRect != null)
             {
-                legendRect.anchorMin = new Vector2(0f, 0f);
-                legendRect.anchorMax = new Vector2(1f, 0f);
-                legendRect.pivot = new Vector2(0.5f, 0f);
-                legendRect.anchoredPosition = new Vector2(0f, 26f);
-                legendRect.sizeDelta = new Vector2(-60f, 24f);
-                var lTxt = legendRect.GetComponent<TMP_Text>();
-                if (kit.SeparatorSprite != null) lTxt.spriteAsset = kit.SeparatorSprite;
-                lTxt.richText = true;
-                lTxt.alignment = TextAlignmentOptions.Center;
+                hintRect.anchorMin = new Vector2(0f, 0f);
+                hintRect.anchorMax = new Vector2(1f, 0f);
+                hintRect.pivot = new Vector2(0.5f, 0f);
+                hintRect.anchoredPosition = new Vector2(0f, 26f);
+                hintRect.sizeDelta = new Vector2(-60f, 24f);
+                hintRect.GetComponent<TMP_Text>().alignment = TextAlignmentOptions.Center;
             }
 
             overlayGo.SetActive(false);
-            controller.ConfigureExpandedMap(
-                overlayGo, surfaceRect,
-                fullPlayerT as RectTransform, fullFovRect,
-                fullTargetT as RectTransform, fullGpsT as RectTransform,
-                fullBlipsT as RectTransform);
+            controller.Configure(overlayGo);
+        }
+
+        /// <summary>
+        /// Membuat kamera minimap seperti di video Brackeys: kamera ortografis
+        /// menghadap ke bawah, merender dunia ke RenderTexture, lalu hasilnya
+        /// ditampilkan oleh RawImage di radar kanan bawah.
+        /// </summary>
+        public static void EnsureRadarCamera(Transform root, Transform coords)
+        {
+            if (root == null || coords == null) return;
+
+            RenderTexture texture = EnsureRadarTexture();
+            if (texture == null) return;
+
+            Transform liveT = coords.Find("Radar live image");
+            if (liveT == null)
+            {
+                var liveGo = new GameObject("Radar live image", typeof(RectTransform), typeof(RawImage));
+                liveGo.layer = 5;
+                liveGo.transform.SetParent(coords, false);
+                liveT = liveGo.transform;
+            }
+            var raw = liveT.GetComponent<RawImage>();
+            if (raw == null) raw = liveT.gameObject.AddComponent<RawImage>();
+            raw.texture = texture;
+            raw.color = Color.white;
+            raw.raycastTarget = false;
+            raw.maskable = true;
+            StretchFull(liveT as RectTransform);
+            // RawImage paling bawah supaya bezel tetap menutupi pinggirnya.
+            liveT.SetSiblingIndex(0);
+
+            Transform cameraT = root.Find("Radar minimap camera");
+            if (cameraT == null)
+            {
+                var cameraGo = new GameObject("Radar minimap camera", typeof(Camera));
+                cameraGo.transform.SetParent(root, false);
+                cameraT = cameraGo.transform;
+            }
+            cameraT.localPosition = new Vector3(0f, 80f, 0f);
+            cameraT.localRotation = Quaternion.Euler(90f, 0f, 0f);
+
+            var minimapCamera = cameraT.GetComponent<Camera>();
+            if (minimapCamera == null) minimapCamera = cameraT.gameObject.AddComponent<Camera>();
+            minimapCamera.orthographic = true;
+            minimapCamera.orthographicSize = 28f;
+            minimapCamera.nearClipPlane = 1f;
+            minimapCamera.farClipPlane = 200f;
+            minimapCamera.clearFlags = CameraClearFlags.SolidColor;
+            minimapCamera.backgroundColor = new Color(0.11f, 0.09f, 0.07f, 1f);
+            minimapCamera.cullingMask = ~((1 << 5) | (1 << 9) | (1 << 11));
+            minimapCamera.allowHDR = false;
+            minimapCamera.allowMSAA = false;
+            minimapCamera.depth = -20f;
+            minimapCamera.targetTexture = texture;
+
+            var renderData = cameraT.GetComponent<UniversalAdditionalCameraData>();
+            if (renderData == null) renderData = cameraT.gameObject.AddComponent<UniversalAdditionalCameraData>();
+            renderData.renderShadows = false;
+            renderData.renderPostProcessing = false;
+            renderData.antialiasing = AntialiasingMode.None;
+            renderData.requiresDepthOption = CameraOverrideOption.Off;
+            renderData.requiresColorOption = CameraOverrideOption.Off;
+            renderData.renderType = CameraRenderType.Base;
+
+            if (cameraT.GetComponent<Minimap>() == null) cameraT.gameObject.AddComponent<Minimap>();
+        }
+
+        // Membuat (atau memakai ulang) asset RenderTexture untuk minimap.
+        private static RenderTexture EnsureRadarTexture()
+        {
+            const string path = "Assets/UI/RadarMinimap.renderTexture";
+            var texture = AssetDatabase.LoadAssetAtPath<RenderTexture>(path);
+            if (texture != null) return texture;
+
+            texture = new RenderTexture(256, 256, 16, RenderTextureFormat.ARGB32)
+            {
+                name = "RadarMinimap",
+                antiAliasing = 1,
+                useMipMap = false,
+                filterMode = FilterMode.Bilinear,
+                wrapMode = TextureWrapMode.Clamp
+            };
+            AssetDatabase.CreateAsset(texture, path);
+            AssetDatabase.SaveAssets();
+            return texture;
         }
 
         private static void EnsureEquipmentCard(Canvas canvas, UiKit kit)

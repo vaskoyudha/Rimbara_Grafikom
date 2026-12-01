@@ -189,9 +189,13 @@ namespace Rimbara.UI
             }
             if (waypointArrow != null)
                 waypointArrow.UpdateDirection(actor.transform.position, rig.ViewCamera != null ? rig.ViewCamera.transform : null, guide.Destination);
-            view.PlayerDot.anchoredPosition = MapPosition(actor.transform.position);
-            view.TargetDot.gameObject.SetActive(guide.Destination != null);
-            if (guide.Destination != null) view.TargetDot.anchoredPosition = MapPosition(guide.Destination.position);
+            if (view.PlayerDot != null)
+                view.PlayerDot.anchoredPosition = MapPosition(actor.transform.position);
+            if (view.TargetDot != null)
+            {
+                view.TargetDot.gameObject.SetActive(guide.Destination != null);
+                if (guide.Destination != null) view.TargetDot.anchoredPosition = MapPosition(guide.Destination.position);
+            }
             bool aimed = sprayer.AimedFire != null && missions.Stage == MissionStage.StopTheFire && !sprayer.AimedFire.Extinguished;
             view.FireProgress.SetActive(aimed);
             if (aimed) view.FireFill.fillAmount = sprayer.AimedFire.SuppressionFraction;

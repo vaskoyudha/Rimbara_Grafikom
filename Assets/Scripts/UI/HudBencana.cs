@@ -150,18 +150,18 @@ namespace Rimbara.UI
                 else { view.Pause.SetActive(false); UpdateDialogue(); }
             }
             if (flow.Mode != ScreenMode.Playing && flow.Mode != ScreenMode.Paused) return;
-            bool useMap = radar != null && radar.HasWorldMap;
-            if (!useMap) view.PlayerDot.anchoredPosition = MapPosition(rig.transform.position);
+            bool useMap = radar != null;
+            if (!useMap && view.PlayerDot != null) view.PlayerDot.anchoredPosition = MapPosition(rig.transform.position);
             bool recovering = recovery != null && recovery.Active;
             Transform target = recovering ? recovery.Destination(rig.transform.position) : chapter.Destination(rig.transform.position);
-            if (!useMap) view.TargetDot.gameObject.SetActive(target != null);
+            if (!useMap && view.TargetDot != null) view.TargetDot.gameObject.SetActive(target != null);
             string destination = target == null ? (recovering ? recovery.Title : chapter.Title)
                 : (recovering ? recovery.DestinationLabel(target) : chapter.DestinationLabel(target));
             view.Waypoint.text = destination.ToUpperInvariant();
             if (waypointDistance != null)
                 waypointDistance.text = target == null ? string.Empty
                     : Vector3.Distance(rig.transform.position, target.position).ToString("0") + " M";
-            if (target != null && !useMap)
+            if (target != null && !useMap && view.TargetDot != null)
                 view.TargetDot.anchoredPosition = MapPosition(target.position);
             if (restored != null && restored.Active)
             {
@@ -169,7 +169,7 @@ namespace Rimbara.UI
                 view.Waypoint.text = restored.DestinationLabel.ToUpperInvariant();
                 if (waypointDistance != null)
                     waypointDistance.text = Vector3.Distance(rig.transform.position, target.position).ToString("0") + " M";
-                if (!useMap) view.TargetDot.anchoredPosition = MapPosition(target.position);
+                if (!useMap && view.TargetDot != null) view.TargetDot.anchoredPosition = MapPosition(target.position);
             }
             if (waypointArrow != null)
                 waypointArrow.UpdateDirection(rig.transform.position, rig.ViewCamera != null ? rig.ViewCamera.transform : null, target);

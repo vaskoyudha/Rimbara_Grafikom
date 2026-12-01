@@ -105,7 +105,6 @@ namespace Rimbara.Editor
             kit.IconWater = LoadIcon("Icon_Water");
             kit.VolunteerPortrait = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/UI/VolunteerPortrait.png");
 
-            kit.WorldMap = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.MapPath);
             kit.RadarBezel = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.BezelPath);
             kit.RadarChevron = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.ChevronPath);
             kit.RadarFov = AssetDatabase.LoadAssetAtPath<Sprite>(TopDownMapBaker.FovPath);

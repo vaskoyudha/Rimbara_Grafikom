@@ -59,6 +59,14 @@ On Windows with PowerShell, the equivalent wrappers are
   the other scenes are text YAML.
 - `Assets/UI/FantasticUiKit.asset` is generated and gitignored. After a fresh
   clone, run `RIMBARA/UI/Build Fantastic theme` before relying on the UI kit.
+- The bottom-right radar is display-only: the HUD prefab owns a `Radar minimap
+  camera` (orthographic, height 80, 256² `RadarMinimap.renderTexture`) and a
+  `Radar live image` RawImage inside `Map coordinates`; `Minimap` follows the
+  player like the Brackeys tutorial. It disables global fog only for its own
+  camera pass — scene fog ends at 50 m and would otherwise blank the RT. The
+  [M] tactical map reuses that same RenderTexture at a larger size; no 2D markers
+  remain and the baked `ArunikaTopDownMap` is retired. `PembangunTemaHud.EnsureRadarCamera`
+  re-authors the camera and RawImages when the HUD is rebuilt.
 
 ## Code layout
 

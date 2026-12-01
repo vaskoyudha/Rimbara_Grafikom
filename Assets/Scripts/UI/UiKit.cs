@@ -36,7 +36,6 @@ namespace Rimbara.UI
         public Sprite CardSurface;
 
         [Header("Radar Map")]
-        public Sprite WorldMap;
         public Sprite RadarBezel;
         public Sprite RadarChevron;
         public Sprite RadarFov;
