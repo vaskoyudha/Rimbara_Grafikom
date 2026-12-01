@@ -87,5 +87,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc99b227a8831dd64be47f721ede5705, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Rimbara::Rimbara.UI.HudSurfaceTag
+  m_EditorClassIdentifier: Rimbara::Rimbara.UI.TagPermukaanHud
   surface: 4

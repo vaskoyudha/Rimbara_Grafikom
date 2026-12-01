@@ -62,7 +62,7 @@ namespace Rimbara.Diagnostics
         private VolunteerActor actor;
         private InteractionDetector detector;
         private WaterSprayer water;
-        private RimbaraHud hud;
+        private HudUtama hud;
         private WorldGuide guide;
         private GameAudio audioSystem;
         private SeedlingPickup[] seeds;
@@ -478,7 +478,7 @@ namespace Rimbara.Diagnostics
             missions = FindFirstObjectByType<MissionSystem>();
             flow = FindFirstObjectByType<GameFlow>();
             rig = FindFirstObjectByType<VolunteerRig>();
-            hud = FindFirstObjectByType<RimbaraHud>();
+            hud = FindFirstObjectByType<HudUtama>();
             guide = FindFirstObjectByType<WorldGuide>();
             audioSystem = FindFirstObjectByType<GameAudio>();
             if (state == null || missions == null || flow == null || rig == null || hud == null || guide == null || audioSystem == null)
@@ -495,7 +495,7 @@ namespace Rimbara.Diagnostics
         private IEnumerator RunDisaster()
         {
             DisasterChapter chapter = missions.DisasterChapter;
-            DisasterHud storyHud = FindFirstObjectByType<DisasterHud>();
+            HudBencana storyHud = FindFirstObjectByType<HudBencana>();
             CoordinatorDialogue coordinator = FindFirstObjectByType<CoordinatorDialogue>();
             EquipmentPickup equipment = FindFirstObjectByType<EquipmentPickup>();
             DebrisPickup[] piles = FindObjectsByType<DebrisPickup>(FindObjectsSortMode.None).OrderBy(p => p.ObjectId).ToArray();
@@ -672,7 +672,7 @@ namespace Rimbara.Diagnostics
                 && !resetRestored.Progress.HasSeedling && !FindFirstObjectByType<RestoredEnvironment>().Applied);
         }
 
-        private IEnumerator RunRecovery(RecoveryChapter recovery, DisasterHud storyHud)
+        private IEnumerator RunRecovery(RecoveryChapter recovery, HudBencana storyHud)
         {
             profileName = "From Ashes / Disaster + Recovery / local fixtures and physical corridors";
             RecoveryProgress p = recovery.Progress;
@@ -836,7 +836,7 @@ namespace Rimbara.Diagnostics
             }
         }
 
-        private IEnumerator RunRestored(RestoredChapter restored, DisasterHud storyHud)
+        private IEnumerator RunRestored(RestoredChapter restored, HudBencana storyHud)
         {
             profileName = "From Ashes / Three zones / physical final route and riverbanks";
             RestoredProgress p = restored.Progress;
@@ -994,13 +994,13 @@ namespace Rimbara.Diagnostics
                 "player=" + rig.transform.position + " target=" + target.position + " focus=" + (detector.Focused == null ? "none" : detector.Focused.name));
         }
 
-        private IEnumerator WaitForDialogue(DisasterHud storyHud)
+        private IEnumerator WaitForDialogue(HudBencana storyHud)
         {
             for (float until = Time.realtimeSinceStartup + 8f; storyHud.DialogueRevealing && Time.realtimeSinceStartup < until;)
                 yield return null;
         }
 
-        private IEnumerator AdvanceDialogue(DisasterHud storyHud)
+        private IEnumerator AdvanceDialogue(HudBencana storyHud)
         {
             int before = storyHud.DialoguePage;
             for (int attempt = 0; attempt < 3; attempt++)

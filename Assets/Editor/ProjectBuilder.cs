@@ -138,8 +138,8 @@ namespace Rimbara.Editor
             guide.Configure(state, missions, player.transform, seeds, beds, fires, inspectionBeacon, postBeacon, seedBeacons, bedBeacons);
             guide.ConfigureFireMarkers(fireBeacons);
             GameAudio sounds = CreateAudio(state, missions, water);
-            HudReferences hud = HudFactory.Create(AssetCatalog.Font, AssetCatalog.Rounded, AssetCatalog.Circle);
-            hud.Canvas.gameObject.AddComponent<RimbaraHud>().Configure(hud, state, missions, flow, actor,
+            ReferensiHud hud = PabrikHud.Create(AssetCatalog.Font, AssetCatalog.Rounded, AssetCatalog.Circle);
+            hud.Canvas.gameObject.AddComponent<HudUtama>().Configure(hud, state, missions, flow, actor,
                 player.GetComponent<InteractionDetector>(), water, guide, rig, sounds);
 
             AssetDatabase.SaveAssets();

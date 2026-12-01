@@ -3,15 +3,18 @@ using UnityEngine;
 
 namespace Rimbara.UI
 {
-    public enum HudSurface { Window, Parchment, Popup, Tooltip, Inset, Card }
+    public enum PermukaanHud { Window, Parchment, Popup, Tooltip, Inset, Card, Map }
 
-    public enum HudFill { Restoration, Water }
+    public enum IsianHud { Restoration, Water }
+
+    /// <summary>Visual weight of an action: one primary per screen.</summary>
+    public enum PeranTombolHud { Primary, Secondary, Destructive }
 
     /// <summary>
     /// Runtime-safe HUD styling helpers. Authoring/builders live in the
-    /// editor-only <c>Rimbara.Editor.HudThemeBuilder</c>.
+    /// editor-only <c>Rimbara.Editor.PembangunTemaHud</c>.
     /// </summary>
-    public static class HudTheme
+    public static class TemaHud
     {
         /// <summary>Green tint for the new-game plate; keeps the shared gilded border.</summary>
         public static readonly Color StartButtonTint = new Color(0.60f, 1f, 0.60f, 1f);

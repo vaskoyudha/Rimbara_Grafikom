@@ -20,7 +20,7 @@ namespace Rimbara.UI
         private RectTransform rect;
         private RectTransform parentRect;
         private CanvasGroup group;
-        private DisasterHud hud;
+        private HudBencana hud;
         private GameFlow flow;
         private Camera viewCamera;
 
@@ -51,7 +51,7 @@ namespace Rimbara.UI
         private void LateUpdate()
         {
             if (flow == null) flow = FindFirstObjectByType<GameFlow>();
-            if (hud == null) hud = FindFirstObjectByType<DisasterHud>();
+            if (hud == null) hud = FindFirstObjectByType<HudBencana>();
             if (viewCamera == null)
             {
                 VolunteerRig rig = FindFirstObjectByType<VolunteerRig>();

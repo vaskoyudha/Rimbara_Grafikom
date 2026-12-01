@@ -8,8 +8,8 @@ namespace Rimbara.UI
     /// colour and padding.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class HudSurfaceTag : MonoBehaviour
+    public sealed class TagPermukaanHud : MonoBehaviour
     {
-        public HudSurface surface = HudSurface.Window;
+        public PermukaanHud surface = PermukaanHud.Window;
     }
 }

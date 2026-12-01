@@ -17,7 +17,7 @@ namespace Rimbara.Editor
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play mode before localizing the authored scene.");
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             Scene scene = EditorSceneManager.OpenScene(StorylineBuilder.ScenePath, OpenSceneMode.Single);
-            RimbaraHud hud = UnityEngine.Object.FindFirstObjectByType<RimbaraHud>();
+            HudUtama hud = UnityEngine.Object.FindFirstObjectByType<HudUtama>();
             IndonesianText.ApplyStaticLabels(hud.View.Canvas.transform);
             foreach (TextMeshPro text in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<TextMeshPro>(true)))
             {
@@ -31,7 +31,7 @@ namespace Rimbara.Editor
 
         public static void Verify()
         {
-            RimbaraHud hud = UnityEngine.Object.FindFirstObjectByType<RimbaraHud>();
+            HudUtama hud = UnityEngine.Object.FindFirstObjectByType<HudUtama>();
             TMP_Text[] labels = hud.View.Canvas.GetComponentsInChildren<TMP_Text>(true);
             string[] mismatches = labels.Where(t => IndonesianText.Labels.TryGetValue(t.name, out string expected) && t.text != expected)
                 .Select(t => t.name).ToArray();

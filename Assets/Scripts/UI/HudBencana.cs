@@ -10,13 +10,13 @@ using UnityEngine.UI;
 namespace Rimbara.UI
 {
     [DefaultExecutionOrder(220)]
-    public sealed class DisasterHud : MonoBehaviour
+    public sealed class HudBencana : MonoBehaviour
     {
         [SerializeField] private DisasterChapter chapter;
         [SerializeField] private GameFlow flow;
         [SerializeField] private VolunteerRig rig;
         [SerializeField] private WaterSprayer sprayer;
-        [SerializeField] private HudReferences view;
+        [SerializeField] private ReferensiHud view;
         [SerializeField] private GameObject dialoguePanel;
         [SerializeField] private TMP_Text dialogueText;
         [SerializeField] private Button dialogueNext;
@@ -84,7 +84,7 @@ namespace Rimbara.UI
         public bool DialogueRevealing => revealing;
 
         public void Configure(DisasterChapter owner, GameFlow gameFlow, VolunteerRig player, WaterSprayer water,
-            HudReferences references, GameObject panel, TMP_Text text, Button next)
+            ReferensiHud references, GameObject panel, TMP_Text text, Button next)
         {
             chapter = owner; flow = gameFlow; rig = player; sprayer = water;
             view = references; dialoguePanel = panel; dialogueText = text; dialogueNext = next;
@@ -126,10 +126,10 @@ namespace Rimbara.UI
             if (view != null && view.Waypoint != null && view.Waypoint.transform.parent != null)
             {
                 waypointRoot = view.Waypoint.transform.parent.gameObject;
-                HudTheme.ApplyReadableShadow(view.Waypoint, 0.25f);
+                TemaHud.ApplyReadableShadow(view.Waypoint, 0.25f);
                 waypointArrow = view.Waypoint.transform.parent.GetComponentInChildren<WaypointArrow3D>(true);
                 waypointDistance = view.WaypointDistance;
-                if (waypointDistance != null) HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
+                if (waypointDistance != null) TemaHud.ApplyReadableShadow(waypointDistance, 0.25f);
             }
             if (view != null && view.Gameplay != null)
             {

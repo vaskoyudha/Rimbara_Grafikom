@@ -37,7 +37,7 @@ namespace Rimbara.Editor
             MissionSystem missions = Find<MissionSystem>();
             GameFlow flow = Find<GameFlow>();
             VolunteerRig rig = Find<VolunteerRig>();
-            RimbaraHud hud = Find<RimbaraHud>();
+            HudUtama hud = Find<HudUtama>();
             var chapter = state.gameObject.AddComponent<DisasterChapter>();
             missions.ConfigureDisaster(chapter);
             // The CLI week1 profile would hide one of the authored chapter fires.
@@ -125,7 +125,7 @@ namespace Rimbara.Editor
                     || r.name.Contains("water pack") || r.name.Contains("pack band"))).ToArray());
             chapter.gameObject.AddComponent<DisasterAtmosphere>().Configure(chapter,
                 UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None).FirstOrDefault(l => l.type == LightType.Directional));
-            DisasterHud storyHud = hud.gameObject.AddComponent<DisasterHud>();
+            HudBencana storyHud = hud.gameObject.AddComponent<HudBencana>();
             Transform panel = DialoguePanel(hud.View, out TMP_Text text, out Button next);
             storyHud.Configure(chapter, flow, rig, Find<WaterSprayer>(), hud.View, panel.gameObject, text, next);
             coordinator.AddComponent<CoordinatorDialogue>().Configure(chapter, storyHud, ring);
@@ -171,7 +171,7 @@ namespace Rimbara.Editor
             throw new InvalidOperationException("No clear interaction location near " + desired + ". Place it manually.");
         }
 
-        private static Transform DialoguePanel(HudReferences view, out TMP_Text text, out Button next)
+        private static Transform DialoguePanel(ReferensiHud view, out TMP_Text text, out Button next)
         {
             GameObject panel = new GameObject("Coordinator dialogue", typeof(RectTransform), typeof(Image));
             var rect = panel.GetComponent<RectTransform>();
@@ -185,7 +185,7 @@ namespace Rimbara.Editor
             UiKit kit = AssetDatabase.LoadAssetAtPath<UiKit>("Assets/UI/FantasticUiKit.asset");
             if (kit != null)
             {
-                HudThemeBuilder.ApplyPanel(background, kit, HudSurface.Window);
+                PembangunTemaHud.ApplyPanel(background, kit, PermukaanHud.Window);
                 background.raycastTarget = true;
             }
             text = new GameObject("Dialogue text", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TMP_Text>();
@@ -198,7 +198,7 @@ namespace Rimbara.Editor
             if (kit != null)
             {
                 Image nextImage = next.GetComponent<Image>();
-                if (nextImage != null) HudThemeBuilder.ApplyButton(next, nextImage, kit, true);
+                if (nextImage != null) PembangunTemaHud.ApplyButton(next, nextImage, kit, true);
             }
             RectTransform button = next.GetComponent<RectTransform>(); button.anchorMin = button.anchorMax = new Vector2(1f, 0f);
             button.pivot = new Vector2(0.5f, 0.5f); button.anchoredPosition = new Vector2(-152f, 52f); button.sizeDelta = new Vector2(240f, 56f);
@@ -211,7 +211,7 @@ namespace Rimbara.Editor
             return rect;
         }
 
-        private static void RewriteText(HudReferences view)
+        private static void RewriteText(ReferensiHud view)
         {
             IndonesianText.ApplyStaticLabels(view.Canvas.transform);
         }
@@ -246,7 +246,7 @@ namespace Rimbara.Editor
                 throw new InvalidOperationException("Fire targets must stay inside the terrain with an eight metre margin.");
             if (authoredFires.Any(a => authoredFires.Any(b => a != b && Vector3.Distance(a.transform.position, b.transform.position) < 10f)))
                 throw new InvalidOperationException("Fire targets must be spread at least ten metres apart.");
-            if (Find<DisasterHud>() == null || Find<CoordinatorDialogue>() == null || Find<EquipmentPickup>() == null)
+            if (Find<HudBencana>() == null || Find<CoordinatorDialogue>() == null || Find<EquipmentPickup>() == null)
                 throw new InvalidOperationException("Missing chapter UI or interactions.");
             string[] ids = UnityEngine.Object.FindObjectsByType<DebrisPickup>(FindObjectsSortMode.None).Select(d => d.ObjectId).ToArray();
             if (ids.Any(string.IsNullOrWhiteSpace) || ids.Distinct().Count() != ids.Length)

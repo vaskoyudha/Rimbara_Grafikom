@@ -10,11 +10,11 @@ namespace Rimbara.Editor
 {
     /// <summary>
     /// One-time authoring pass that stores every HUD lookup as a serialized
-    /// reference in RimbaraHud.prefab, so runtime code never searches by name.
+    /// reference in HudUtama.prefab, so runtime code never searches by name.
     /// </summary>
-    public static class HudReferenceWirer
+    public static class PenghubungReferensiHud
     {
-        private const string PrefabPath = "Assets/UI/RimbaraHud.prefab";
+        private const string PrefabPath = "Assets/UI/HudUtama.prefab";
 
         [MenuItem("RIMBARA/UI/Wire HUD references")]
         public static void Wire()
@@ -25,11 +25,11 @@ namespace Rimbara.Editor
             {
                 Transform root = contents.transform;
                 int wired = 0;
-                foreach (RimbaraHud hud in contents.GetComponentsInChildren<RimbaraHud>(true))
+                foreach (HudUtama hud in contents.GetComponentsInChildren<HudUtama>(true))
                     wired += WireView(new SerializedObject(hud), root);
-                foreach (DisasterHud hud in contents.GetComponentsInChildren<DisasterHud>(true))
+                foreach (HudBencana hud in contents.GetComponentsInChildren<HudBencana>(true))
                     wired += WireView(new SerializedObject(hud), root);
-                foreach (QuickSlotHud slots in contents.GetComponentsInChildren<QuickSlotHud>(true))
+                foreach (HudSlotCepat slots in contents.GetComponentsInChildren<HudSlotCepat>(true))
                     wired += WireSlots(slots);
                 wired += WireAudio(contents);
                 wired += WireTextCatalog(contents);
@@ -90,7 +90,7 @@ namespace Rimbara.Editor
             return wired;
         }
 
-        private static int WireSlots(QuickSlotHud hud)
+        private static int WireSlots(HudSlotCepat hud)
         {
             var owner = new SerializedObject(hud);
             SerializedProperty icons = owner.FindProperty("icons");

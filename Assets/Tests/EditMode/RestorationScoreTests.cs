@@ -14,9 +14,9 @@ namespace Rimbara.Tests
             return new ProgressSnapshot(seedlings, trees, fires, 5, 5, 2);
         }
 
-        private static HudReferences References()
+        private static ReferensiHud References()
         {
-            return new HudReferences
+            return new ReferensiHud
             {
                 Seedlings = Text("seedlings"),
                 Trees = Text("trees"),
@@ -109,10 +109,10 @@ namespace Rimbara.Tests
         [Test]
         public void WriteCountersBindsScoreToHudReferences()
         {
-            HudReferences view = References();
+            ReferensiHud view = References();
             RestorationScoreView model = RestorationScoreView.From(Snapshot(3, 2, 1), MissionStage.SeedsOfHope, "BENIH HARAPAN", "Tanam bibit.");
 
-            RimbaraHud.WriteCounters(view, model);
+            HudUtama.WriteCounters(view, model);
 
             StringAssert.Contains("3 / 5", view.Seedlings.text);
             StringAssert.Contains("dibawa 1", view.Seedlings.text);
@@ -126,10 +126,10 @@ namespace Rimbara.Tests
         [Test]
         public void WriteMissionBindsBannerFromViewModel()
         {
-            HudReferences view = References();
+            ReferensiHud view = References();
             RestorationScoreView model = RestorationScoreView.From(Snapshot(0, 0, 0), MissionStage.StopTheFire, "PADAMKAN API", "Dekati titik api.");
 
-            RimbaraHud.WriteMission(view, model);
+            HudUtama.WriteMission(view, model);
 
             Assert.That(view.MissionNumber.text, Is.EqualTo("MISI LAPANGAN    03 / 05"));
             Assert.That(view.MissionTitle.text, Is.EqualTo("PADAMKAN API"));

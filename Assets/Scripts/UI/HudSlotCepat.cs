@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Rimbara.UI
 {
-    public sealed class QuickSlotHud : MonoBehaviour
+    public sealed class HudSlotCepat : MonoBehaviour
     {
         [SerializeField] private Image[] icons;
         [SerializeField] private GameObject[] selected;

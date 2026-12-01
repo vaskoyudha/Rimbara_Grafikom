@@ -37,7 +37,7 @@ namespace Rimbara.Editor
             DisasterChapter disaster = UnityEngine.Object.FindFirstObjectByType<DisasterChapter>();
             var chapter = disaster.gameObject.AddComponent<RecoveryChapter>();
             var root = new GameObject(RootName);
-            font = UnityEngine.Object.FindFirstObjectByType<RimbaraHud>().View.MissionDescription.font;
+            font = UnityEngine.Object.FindFirstObjectByType<HudUtama>().View.MissionDescription.font;
             // A kit palette atlas cannot be mapped coherently onto a Unity cube.
             wood = Material("Recovery timber", new Color(0.28f, 0.17f, 0.08f));
             soil = Material("Prepared planting soil", new Color(0.29f, 0.20f, 0.12f));
@@ -58,7 +58,7 @@ namespace Rimbara.Editor
             guideModel.transform.localPosition = Vector3.zero;
             guideModel.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             Shape(PrimitiveType.Cube, "Ranger green badge", ranger.transform, ranger.transform.position + new Vector3(0f, 1.35f, -0.22f), new Vector3(0.25f, 0.14f, 0.025f), Material("Ranger badge", new Color(0.2f, 0.5f, 0.18f)));
-            ranger.AddComponent<RangerDialogue>().Configure(chapter, UnityEngine.Object.FindFirstObjectByType<DisasterHud>(), Beacon("PETUGAS HUTAN", ranger.transform, 2.25f), Ring(ranger.transform));
+            ranger.AddComponent<RangerDialogue>().Configure(chapter, UnityEngine.Object.FindFirstObjectByType<HudBencana>(), Beacon("PETUGAS HUTAN", ranger.transform, 2.25f), Ring(ranger.transform));
             var seeds = new RecoverySeedling[5];
             for (int i = 0; i < seeds.Length; i++)
             {
@@ -129,7 +129,7 @@ namespace Rimbara.Editor
             ParticleSystem smoke = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<ParticleSystem>(true)).First(p => p.name == "Low wildfire smoke drifting over forest");
             root.AddComponent<RecoveryEnvironment>().Configure(chapter, pool.GetComponent<Renderer>(), dullWater, cleanWater, wildlife.gameObject, smoke, RenderSettings.sun);
             foreach (Transform marker in root.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Recovery beacon - "))) marker.gameObject.SetActive(false);
-            IndonesianText.ApplyStaticLabels(UnityEngine.Object.FindFirstObjectByType<RimbaraHud>().View.Canvas.transform);
+            IndonesianText.ApplyStaticLabels(UnityEngine.Object.FindFirstObjectByType<HudUtama>().View.Canvas.transform);
             Physics.SyncTransforms();
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
             VerifyRecovery();

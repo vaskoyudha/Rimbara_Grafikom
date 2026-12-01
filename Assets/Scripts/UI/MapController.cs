@@ -104,7 +104,7 @@ namespace Rimbara.UI
         private DisasterChapter chapter;
         private RecoveryChapter recovery;
         private RestoredChapter restored;
-        private DisasterHud hud;
+        private HudBencana hud;
 
         private FirePoint[] fires;
         private DebrisPickup[] debris;
@@ -474,7 +474,7 @@ namespace Rimbara.UI
             if (chapter == null) chapter = FindFirstObjectByType<DisasterChapter>();
             if (recovery == null && chapter != null) recovery = chapter.Recovery;
             if (restored == null && recovery != null) restored = recovery.Restored;
-            if (hud == null) hud = FindFirstObjectByType<DisasterHud>();
+            if (hud == null) hud = FindFirstObjectByType<HudBencana>();
         }
 
         private void CacheWorldActors()

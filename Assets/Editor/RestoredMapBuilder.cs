@@ -90,7 +90,7 @@ namespace Rimbara.Editor
                 animal.gameObject.AddComponent<RestoredAmbientMotion>().Configure(new Vector3(1.8f, 0.3f, 0f), 0.7f);
             }
 
-            RimbaraHud hud = UnityEngine.Object.FindFirstObjectByType<RimbaraHud>(); font = hud.View.MissionDescription.font;
+            HudUtama hud = UnityEngine.Object.FindFirstObjectByType<HudUtama>(); font = hud.View.MissionDescription.font;
             Transform objectives = Group("02 - Final promise and viewpoint", root);
             GameObject elder = Target("Village elder - restored chapter", objectives, Ground(-4f, -29f));
             GameObject elderModel = UnityEngine.Object.Instantiate(model.gameObject, elder.transform);
@@ -99,7 +99,7 @@ namespace Rimbara.Editor
             // Distinct clothing overlay and grey cap without touching the shared model.
             Shape(PrimitiveType.Capsule, "Elder outer robe", elder.transform, elder.transform.position + Vector3.up * 0.65f, new Vector3(0.5f, 0.43f, 0.34f), Mat("Elder robe", new Color(0.28f, 0.4f, 0.24f)));
             Shape(PrimitiveType.Sphere, "Elder grey cap", elder.transform, elder.transform.position + Vector3.up * 1.8f, new Vector3(0.27f, 0.13f, 0.27f), Mat("Elder cap", new Color(0.65f, 0.63f, 0.56f)));
-            elder.AddComponent<ElderDialogue>().Configure(chapter, UnityEngine.Object.FindFirstObjectByType<DisasterHud>(), Beacon("TETUA DESA", elder.transform, 2.35f), Ring(elder.transform));
+            elder.AddComponent<ElderDialogue>().Configure(chapter, UnityEngine.Object.FindFirstObjectByType<HudBencana>(), Beacon("TETUA DESA", elder.transform, 2.35f), Ring(elder.transform));
             GameObject bed = Target("Final tree - village restoration bed", objectives, Ground(-4f, -22f));
             Shape(PrimitiveType.Cylinder, "Prepared final planting soil", bed.transform, bed.transform.position + Vector3.up * 0.02f, new Vector3(1.6f, 0.025f, 1.6f), Mat("Final soil", new Color(0.26f, 0.19f, 0.1f)));
             GameObject wet = Shape(PrimitiveType.Cylinder, "Watered final soil", bed.transform, bed.transform.position + Vector3.up * 0.04f, new Vector3(1.6f, 0.02f, 1.6f), Mat("Final moist soil", new Color(0.14f, 0.2f, 0.09f)));
@@ -217,7 +217,7 @@ namespace Rimbara.Editor
                 .Where(r => r != null && !r.GetComponentsInParent<Transform>(true).Any(t => t.name.StartsWith("Fallen charred tree "))).ToArray();
             charred.arraySize = kept.Length; for (int i = 0; i < kept.Length; i++) charred.GetArrayElementAtIndex(i).objectReferenceValue = kept[i];
             environment.ApplyModifiedPropertiesWithoutUndo();
-            font = UnityEngine.Object.FindFirstObjectByType<RimbaraHud>().View.MissionDescription.font;
+            font = UnityEngine.Object.FindFirstObjectByType<HudUtama>().View.MissionDescription.font;
             Transform plaque = visuals.Find("02 - Final promise and viewpoint/Viewpoint physical plaque");
             TextMeshPro plaqueText = plaque.GetComponentInChildren<TextMeshPro>();
             plaqueText.text = "HUTAN ARUNIKA\nTITIK PANDANG"; plaqueText.fontSize = 1.3f; plaqueText.textWrappingMode = TextWrappingModes.Normal;

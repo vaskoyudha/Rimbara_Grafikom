@@ -165,8 +165,7 @@ MonoBehaviour:
   - Key: Help back label
     Value: KEMBALI KE MENU
   - Key: Controls text
-    Value: WASD gerak  /  SHIFT lari  /  SPASI lompat  /  E interaksi  /  KLIK KIRI
-      air  /  ESC jeda
+    Value: WASD Gerak  /  SHIFT Lari  /  SPASI Lompat  /  E Interaksi  /  KLIK KIRI Siram  /  ESC Jeda
   - Key: Map title
     Value: ARUNIKA  <sprite name="diamond" tint=1>  PETA
   - Key: Pause eyebrow

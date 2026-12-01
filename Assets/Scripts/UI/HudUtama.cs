@@ -7,9 +7,9 @@ using UnityEngine;
 namespace Rimbara.UI
 {
     [DefaultExecutionOrder(200)]
-    public sealed class RimbaraHud : MonoBehaviour
+    public sealed class HudUtama : MonoBehaviour
     {
-        [SerializeField] private HudReferences view;
+        [SerializeField] private ReferensiHud view;
         [SerializeField] private GameState state;
         [SerializeField] private MissionSystem missions;
         [SerializeField] private GameFlow flow;
@@ -22,9 +22,9 @@ namespace Rimbara.UI
         private float toastUntil;
         private WaypointArrow3D waypointArrow;
         private TMPro.TMP_Text waypointDistance;
-        public HudReferences View => view;
+        public ReferensiHud View => view;
 
-        public void Configure(HudReferences references, GameState gameState, MissionSystem missionSystem,
+        public void Configure(ReferensiHud references, GameState gameState, MissionSystem missionSystem,
             GameFlow gameFlow, VolunteerActor volunteer, InteractionDetector interaction, WaterSprayer water,
             WorldGuide worldGuide, VolunteerRig player, GameAudio sounds)
         {
@@ -98,10 +98,10 @@ namespace Rimbara.UI
             }
             if (view.Waypoint != null && view.Waypoint.transform.parent != null)
             {
-                HudTheme.ApplyReadableShadow(view.Waypoint, 0.25f);
+                TemaHud.ApplyReadableShadow(view.Waypoint, 0.25f);
                 waypointArrow = view.Waypoint.transform.parent.GetComponentInChildren<WaypointArrow3D>(true);
                 waypointDistance = view.WaypointDistance;
-                if (waypointDistance != null) HudTheme.ApplyReadableShadow(waypointDistance, 0.25f);
+                if (waypointDistance != null) TemaHud.ApplyReadableShadow(waypointDistance, 0.25f);
             }
         }
 
@@ -230,7 +230,7 @@ namespace Rimbara.UI
             WriteMission(view, model);
         }
 
-        public static void WriteCounters(HudReferences target, RestorationScoreView model)
+        public static void WriteCounters(ReferensiHud target, RestorationScoreView model)
         {
             RestorationScore score = model.Score;
             target.Seedlings.text = "BIBIT   <b>" + score.Seedlings + " / " + score.SeedlingGoal + "</b>"
@@ -242,7 +242,7 @@ namespace Rimbara.UI
             target.BriefingTargets.text = score.SeedlingGoal + " BIBIT LOKAL   /   " + score.TreeGoal + " POHON   /   " + score.FireGoal + " TITIK API";
         }
 
-        public static void WriteMission(HudReferences target, RestorationScoreView model)
+        public static void WriteMission(ReferensiHud target, RestorationScoreView model)
         {
             target.MissionNumber.text = "MISI LAPANGAN    " + model.MissionNumber.ToString("00") + " / " + model.ChapterCount.ToString("00");
             target.MissionTitle.text = model.MissionTitle;

@@ -9,7 +9,7 @@ namespace Rimbara.UI
     /// Pads and spaces the contents of the small HUD panels so text never
     /// crowds the ornate frames and the counters stay legible.
     /// </summary>
-    public static class HudContentLayout
+    public static class TataLetakKontenHud
     {
         private static readonly Dictionary<string, float> CenteredCards = new Dictionary<string, float>
         {

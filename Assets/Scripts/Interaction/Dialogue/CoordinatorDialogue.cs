@@ -7,7 +7,7 @@ namespace Rimbara.Interaction
     public sealed class CoordinatorDialogue : InteractableBehaviour
     {
         [SerializeField] private DisasterChapter chapter;
-        [SerializeField] private DisasterHud hud;
+        [SerializeField] private HudBencana hud;
         public override bool Available => chapter.Recovery == null || !chapter.Recovery.Active;
         private void Update()
         {
@@ -15,7 +15,7 @@ namespace Rimbara.Interaction
             if (beacon != null) beacon.gameObject.SetActive(Available);
         }
 
-        public void Configure(DisasterChapter owner, DisasterHud view, GameObject ring)
+        public void Configure(DisasterChapter owner, HudBencana view, GameObject ring)
         {
             SetIdentity("disaster-coordinator", ring);
             chapter = owner;

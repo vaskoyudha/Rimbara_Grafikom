@@ -7,10 +7,10 @@ namespace Rimbara.Interaction
     public sealed class RangerDialogue : InteractableBehaviour
     {
         [SerializeField] private RecoveryChapter chapter;
-        [SerializeField] private DisasterHud hud;
+        [SerializeField] private HudBencana hud;
         [SerializeField] private GameObject beacon;
         public override bool Available => chapter.Active && chapter.Progress.Stage != RecoveryStage.Complete;
-        public void Configure(RecoveryChapter owner, DisasterHud ui, GameObject marker, GameObject ring)
+        public void Configure(RecoveryChapter owner, HudBencana ui, GameObject marker, GameObject ring)
         { SetIdentity("recovery-ranger", ring); chapter = owner; hud = ui; beacon = marker; }
         private void Update() { beacon.SetActive(Available && chapter.Progress.Stage != RecoveryStage.Planting && chapter.Progress.Stage != RecoveryStage.Ecosystem); }
         public override string GetPrompt(VolunteerActor actor) => "[E]  Bicara dengan Petugas Hutan";

@@ -107,13 +107,13 @@ namespace Rimbara.UI
             if (canContinue)
             {
                 SetMainMenuButtonBounds(newGameButton, 446f, -222f, 216f, 58f);
-                ApplyMenuButtonSprites(newGameButton, primaryNormal, primaryHover, primaryPressed, primaryDisabled, creamTextColor, HudTheme.StartButtonTint);
+                ApplyMenuButtonSprites(newGameButton, primaryNormal, primaryHover, primaryPressed, primaryDisabled, creamTextColor, TemaHud.StartButtonTint);
                 if (label != null) label.text = "MULAI BARU";
             }
             else
             {
                 SetMainMenuButtonBounds(newGameButton, 58f, -222f, 604f, 58f);
-                ApplyMenuButtonSprites(newGameButton, primaryNormal, primaryHover, primaryPressed, primaryDisabled, creamTextColor, HudTheme.StartButtonTint);
+                ApplyMenuButtonSprites(newGameButton, primaryNormal, primaryHover, primaryPressed, primaryDisabled, creamTextColor, TemaHud.StartButtonTint);
                 if (label != null) label.text = IndonesianText.Labels["Start restoration label"];
             }
         }

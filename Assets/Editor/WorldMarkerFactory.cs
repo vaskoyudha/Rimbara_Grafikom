@@ -38,6 +38,7 @@ namespace Rimbara.Editor
         private const string BeamTexturePath = Folder + "/MarkerPillarGradient.png";
         private const string HaloTexturePath = Folder + "/MarkerHalo.png";
         private const string QuadMeshPath = Folder + "/MarkerQuad.asset";
+        private const string LabelPlatePath = Folder + "/MarkerLabelPlate.png";
 
         private static readonly HashSet<string> Generated = new HashSet<string>();
 
@@ -63,6 +64,7 @@ namespace Rimbara.Editor
             TMP_Text labelText = FindLabel(root.transform);
             if (labelText == null)
                 labelText = EnvironmentFactory.WorldText("Marker", root.transform, new Vector3(0f, iconHeight + 0.78f, 0f), Color.white, 2.4f, 9f);
+            EnsureLabelBacking(labelText);
 
             GameObject beam = MarkerObject("Marker pillar", root.transform, BeamMesh(), null);
             beam.transform.localPosition = Vector3.zero;
@@ -124,6 +126,7 @@ namespace Rimbara.Editor
                 labelText = EnvironmentFactory.WorldText(style.Label, root.transform, new Vector3(0f, iconHeight + 0.78f, 0f), style.Color, 2.4f, 9f);
             StyleLabel(labelText, style, iconHeight);
             labelText.gameObject.name = "Label - " + style.Label;
+            EnsureLabelBacking(labelText);
 
             string key = Key(style.Color);
             Material beamMaterial = AdditiveMaterial("Marker beam " + key, style.Color, LoadTexture(BeamTexturePath), 0.55f);
@@ -171,6 +174,125 @@ namespace Rimbara.Editor
                 PrefabUtility.RecordPrefabInstancePropertyModifications(transform.gameObject);
             foreach (Component component in root.GetComponentsInChildren<Component>(true))
                 if (component != null) PrefabUtility.RecordPrefabInstancePropertyModifications(component);
+        }
+
+        private static void EnsureLabelBacking(TMP_Text label)
+        {
+            if (label == null) return;
+
+            Transform backingT = label.transform.Find("Label backing");
+            if (backingT == null)
+            {
+                var go = new GameObject("Label backing", typeof(SpriteRenderer), typeof(WorldLabelBacking));
+                go.layer = 2;
+                go.transform.SetParent(label.transform, false);
+                backingT = go.transform;
+                backingT.localPosition = new Vector3(0f, 0f, 0.02f);
+                backingT.localRotation = Quaternion.identity;
+            }
+
+            Sprite plateSprite = LabelPlateSprite();
+            if (plateSprite == null) return;
+
+            var renderer = backingT.GetComponent<SpriteRenderer>();
+            if (renderer == null) return;
+            renderer.sprite = plateSprite;
+            renderer.drawMode = SpriteDrawMode.Sliced;
+            renderer.size = new Vector2(2.4f, 0.62f);
+            renderer.sortingOrder = -1;
+            renderer.color = Color.white;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+
+            var backing = backingT.GetComponent<WorldLabelBacking>();
+            if (backing == null) backing = backingT.gameObject.AddComponent<WorldLabelBacking>();
+            var serialized = new SerializedObject(backing);
+            serialized.FindProperty("label").objectReferenceValue = label;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static Sprite LabelPlateSprite()
+        {
+            if (!Generated.Contains(LabelPlatePath))
+            {
+                if (!File.Exists(LabelPlatePath)) WriteLabelPlate(LabelPlatePath);
+                AssetDatabase.ImportAsset(LabelPlatePath, ImportAssetOptions.ForceUpdate);
+                var importer = AssetImporter.GetAtPath(LabelPlatePath) as TextureImporter;
+                if (importer != null)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.spriteBorder = new Vector4(32f, 32f, 32f, 32f);
+                    importer.spritePixelsPerUnit = 128f;
+                    var settings = new TextureImporterSettings();
+                    importer.ReadTextureSettings(settings);
+                    settings.spriteMeshType = SpriteMeshType.FullRect;
+                    importer.SetTextureSettings(settings);
+                    importer.alphaIsTransparency = true;
+                    importer.wrapMode = TextureWrapMode.Clamp;
+                    importer.mipmapEnabled = false;
+                    importer.filterMode = FilterMode.Bilinear;
+                    importer.SaveAndReimport();
+                }
+                Generated.Add(LabelPlatePath);
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(LabelPlatePath);
+        }
+
+        private static void WriteLabelPlate(string path)
+        {
+            const int width = 128;
+            const int height = 64;
+            const float radius = 30f;
+            const float border = 2f;
+            var tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            var pixels = new Color32[width * height];
+            float cx = (width - 1) * 0.5f;
+            float cy = (height - 1) * 0.5f;
+            float halfW = width * 0.5f - 1f;
+            float halfH = height * 0.5f - 1f;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float qx = Mathf.Abs(x - cx) - (halfW - radius);
+                    float qy = Mathf.Abs(y - cy) - (halfH - radius);
+                    float outside = Mathf.Sqrt(Mathf.Max(qx, 0f) * Mathf.Max(qx, 0f) + Mathf.Max(qy, 0f) * Mathf.Max(qy, 0f));
+                    float inside = Mathf.Min(Mathf.Max(qx, qy), 0f);
+                    float sd = outside + inside - radius;
+                    Color32 color;
+                    if (sd > 0.5f)
+                        color = new Color32(0, 0, 0, 0);
+                    else if (sd > -border)
+                        color = new Color32(201, 154, 63, 200);
+                    else
+                        color = new Color32(18, 14, 11, 238);
+                    pixels[y * width + x] = color;
+                }
+            }
+            tex.SetPixels32(pixels);
+            tex.Apply();
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+        }
+
+        /// <summary>Rebuilds the shared Marker.prefab so every instance inherits the label plate.</summary>
+        [MenuItem("RIMBARA/World/Rebuild marker prefab")]
+        public static void RebuildSharedPrefab()
+        {
+            string path = Folder + "/Marker.prefab";
+            if (!File.Exists(path)) return;
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                BuildVisuals(root, 1f);
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+            AssetDatabase.SaveAssets();
         }
 
         private static void SetMaterial(Transform root, string name, Material material)

@@ -7,10 +7,10 @@ namespace Rimbara.Interaction
     public sealed class ElderDialogue : InteractableBehaviour
     {
         [SerializeField] private RestoredChapter chapter;
-        [SerializeField] private DisasterHud hud;
+        [SerializeField] private HudBencana hud;
         [SerializeField] private GameObject beacon;
         public override bool Available => chapter.EnvironmentReady && chapter.Progress.Stage < RestoredStage.Ending;
-        public void Configure(RestoredChapter owner, DisasterHud ui, GameObject marker, GameObject ring)
+        public void Configure(RestoredChapter owner, HudBencana ui, GameObject marker, GameObject ring)
         { SetIdentity("restored-elder", ring); chapter = owner; hud = ui; beacon = marker; }
         private void Update() { beacon.SetActive(Available && chapter.Progress.Stage == RestoredStage.ElderBriefing); }
         public override string GetPrompt(VolunteerActor actor) => "[E]  Bicara dengan Tetua Desa";

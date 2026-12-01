@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Rimbara.UI
 {
     [Serializable]
-    public sealed class HudReferences
+    public sealed class ReferensiHud
     {
         public Canvas Canvas;
         public GameObject Gameplay;

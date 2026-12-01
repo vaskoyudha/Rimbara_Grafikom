@@ -99,7 +99,7 @@ namespace Rimbara.Editor
             Check("URP renderer assigned", GraphicsSettings.defaultRenderPipeline is UniversalRenderPipelineAsset);
             Check("Paintable terrain with three surface layers", transforms.Select(t => t.GetComponent<Terrain>())
                 .Any(t => t != null && t.terrainData != null && t.terrainData.terrainLayers.Length == 3));
-            RimbaraHud hud = transforms.Select(t => t.GetComponent<RimbaraHud>()).FirstOrDefault(c => c != null);
+            HudUtama hud = transforms.Select(t => t.GetComponent<HudUtama>()).FirstOrDefault(c => c != null);
             Check("TextMeshPro HUD and restoration bar", hud != null && hud.View != null && hud.View.MissionTitle != null
                 && hud.View.Seedlings != null && hud.View.Trees != null && hud.View.Fires != null && hud.View.RestorationFill.sprite != null);
             Check("Generated UI panel and map sprites are opaque", AssetCatalog.HasOpaqueCenter("Assets/UI/RoundedPanel.png")

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Rimbara.Tests
 {
-    public sealed class HudLayoutTests
+    public sealed class TataLetakHudTests
     {
         private static RectTransform NewRect()
         {
@@ -16,11 +16,11 @@ namespace Rimbara.Tests
         public void TopLeftUsesTopLeftAnchorsAndMargin()
         {
             RectTransform rect = NewRect();
-            HudLayout.TopLeft(rect, new Vector2(480f, 196f));
+            TataLetakHud.TopLeft(rect, new Vector2(480f, 196f));
             Assert.That(rect.anchorMin, Is.EqualTo(new Vector2(0f, 1f)));
             Assert.That(rect.anchorMax, Is.EqualTo(new Vector2(0f, 1f)));
             Assert.That(rect.pivot, Is.EqualTo(new Vector2(0f, 1f)));
-            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(HudLayout.Margin, -HudLayout.Margin)));
+            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(TataLetakHud.Margin, -TataLetakHud.Margin)));
             Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(480f, 196f)));
             Object.DestroyImmediate(rect.gameObject);
         }
@@ -29,10 +29,10 @@ namespace Rimbara.Tests
         public void BottomRightUsesBottomRightAnchors()
         {
             RectTransform rect = NewRect();
-            HudLayout.BottomRight(rect, new Vector2(200f, 230f));
+            TataLetakHud.BottomRight(rect, new Vector2(200f, 230f));
             Assert.That(rect.anchorMin, Is.EqualTo(new Vector2(1f, 0f)));
             Assert.That(rect.pivot, Is.EqualTo(new Vector2(1f, 0f)));
-            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(-HudLayout.Margin, HudLayout.Margin)));
+            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(-TataLetakHud.Margin, TataLetakHud.Margin)));
             Object.DestroyImmediate(rect.gameObject);
         }
 
@@ -41,8 +41,8 @@ namespace Rimbara.Tests
         {
             var go = new GameObject("Volunteer card", typeof(RectTransform));
             var rect = go.GetComponent<RectTransform>();
-            HudLayout.TopLeft(rect, new Vector2(484f, 250f));
-            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(HudLayout.Margin, -HudLayout.Margin)));
+            TataLetakHud.TopLeft(rect, new Vector2(484f, 250f));
+            Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(TataLetakHud.Margin, -TataLetakHud.Margin)));
             Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(484f, 250f)));
             Object.DestroyImmediate(go);
         }
@@ -52,7 +52,7 @@ namespace Rimbara.Tests
         {
             var go = new GameObject("Mission strip", typeof(RectTransform));
             var rect = go.GetComponent<RectTransform>();
-            HudLayout.TopCenter(rect, new Vector2(600f, 92f), new Vector2(0f, -160f));
+            TataLetakHud.TopCenter(rect, new Vector2(600f, 92f), new Vector2(0f, -160f));
             Assert.That(rect.anchoredPosition, Is.EqualTo(new Vector2(0f, -160f)));
             Assert.That(rect.sizeDelta, Is.EqualTo(new Vector2(600f, 92f)));
             Object.DestroyImmediate(go);

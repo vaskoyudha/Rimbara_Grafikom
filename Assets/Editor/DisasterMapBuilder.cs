@@ -335,7 +335,7 @@ namespace Rimbara.Editor
             data.FindProperty("recoveryRadius").floatValue = 100f;
             data.FindProperty("recoveryFloor").floatValue = -10f;
             data.ApplyModifiedPropertiesWithoutUndo();
-            UnityEngine.Object.FindFirstObjectByType<DisasterHud>().ConfigureMap(new Vector2(0f, 3f), new Vector2(60f, 60f));
+            UnityEngine.Object.FindFirstObjectByType<HudBencana>().ConfigureMap(new Vector2(0f, 3f), new Vector2(60f, 60f));
             // Other volunteers gather at the post; the village itself stays quiet.
             Transform npc = chapter.Coordinator.Find("Coordinator visual - Ch42");
             if (npc != null)
@@ -439,7 +439,7 @@ namespace Rimbara.Editor
             chapter.GetComponent<DisasterAtmosphere>().ConfigureSmoke(particles);
             CinemachineCamera overview = UnityEngine.Object.FindObjectsByType<CinemachineCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(c => c.name.Contains("overview"));
             overview.transform.position = new Vector3(30f, 24f, -44f); overview.transform.LookAt(new Vector3(0f, 2f, 2f));
-            foreach (TMP_Text label in UnityEngine.Object.FindFirstObjectByType<RimbaraHud>().View.Canvas.GetComponentsInChildren<TMP_Text>(true))
+            foreach (TMP_Text label in UnityEngine.Object.FindFirstObjectByType<HudUtama>().View.Canvas.GetComponentsInChildren<TMP_Text>(true))
                 if (label.name == "Map title") label.text = "ARUNIKA / DISASTER";
             Physics.SyncTransforms();
         }

@@ -275519,7 +275519,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6c6d8583acf02541a789d14cdecc609, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Rimbara::Rimbara.UI.RimbaraHud
+  m_EditorClassIdentifier: Rimbara::Rimbara.UI.HudUtama
   view:
     Canvas: {fileID: 1932478042}
     Gameplay: {fileID: 814731639}

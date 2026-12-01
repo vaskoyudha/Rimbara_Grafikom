@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Rimbara.UI
 {
-    public static class HudLayout
+    public static class TataLetakHud
     {
         public const float ReferenceWidth = 1920f;
         public const float ReferenceHeight = 1080f;

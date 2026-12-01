@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Rimbara.Editor
 {
-    internal static class HudFactory
+    internal static class PabrikHud
     {
         private static readonly Color Ink = new Color(0.045f, 0.10f, 0.08f, 0.94f);
         private static readonly Color Light = new Color(0.90f, 0.95f, 0.88f);
@@ -20,7 +20,7 @@ namespace Rimbara.Editor
         private static Sprite circle;
         private static UiKit kit;
 
-        public static HudReferences Create(TMP_FontAsset typeface, Sprite roundedSprite, Sprite circleSprite)
+        public static ReferensiHud Create(TMP_FontAsset typeface, Sprite roundedSprite, Sprite circleSprite)
         {
             UiKit loaded = UnityEditor.AssetDatabase.LoadAssetAtPath<UiKit>("Assets/UI/FantasticUiKit.asset");
             if (loaded == null)
@@ -28,20 +28,20 @@ namespace Rimbara.Editor
             return Create(typeface, roundedSprite, circleSprite, loaded);
         }
 
-        public static HudReferences Create(TMP_FontAsset typeface, Sprite roundedSprite, Sprite circleSprite, UiKit uiKit)
+        public static ReferensiHud Create(TMP_FontAsset typeface, Sprite roundedSprite, Sprite circleSprite, UiKit uiKit)
         {
             font = typeface;
             kit = uiKit;
             rounded = roundedSprite;
             circle = circleSprite;
-            var references = new HudReferences();
+            var references = new ReferensiHud();
             GameObject canvasObject = new GameObject("UI - RIMBARA", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.layer = 5;
             references.Canvas = canvasObject.GetComponent<Canvas>();
             references.Canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(HudLayout.ReferenceWidth, HudLayout.ReferenceHeight);
+            scaler.referenceResolution = new Vector2(TataLetakHud.ReferenceWidth, TataLetakHud.ReferenceHeight);
             scaler.matchWidthOrHeight = 0.5f;
             GameObject events = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             events.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
@@ -53,7 +53,7 @@ namespace Rimbara.Editor
 
             Image equipment = Panel(hud, "Equipment card", new Vector2(-541f, 187f), new Vector2(320f, 124f), Ink);
             BuildEquipmentCard(equipment.transform);
-            equipment.gameObject.AddComponent<QuickSlotHud>();
+            equipment.gameObject.AddComponent<HudSlotCepat>();
 
             Image missionStrip = Panel(hud, "Mission strip", Vector2.zero, new Vector2(600f, 92f), Ink);
             references.MissionNumber = Label(missionStrip.transform, "Mission number", new Vector2(18f, -10f), new Vector2(564f, 18f), "MISI LAPANGAN    01 / 05", 12f, Muted);
@@ -179,8 +179,8 @@ namespace Rimbara.Editor
             references.VictoryMenu = Button(victory.transform, "Victory return menu", new Vector2(384f, -524f), new Vector2(210f, 58f), "MENU", false);
             Button victoryQuit = Button(victory.transform, "Victory quit", new Vector2(612f, -524f), new Vector2(142f, 58f), "QUIT", false);
             references.Quit = new[] { menuQuit, pauseQuit, victoryQuit };
-            HudCardCatalog.Tag(references.Canvas);
-            HudThemeBuilder.Apply(references.Canvas, kit);
+            KatalogKartuHud.Tag(references.Canvas);
+            PembangunTemaHud.Apply(references.Canvas, kit);
             references.NameEntry = FindNode(canvasObject.transform, "Name entry screen")?.gameObject;
             references.NameInput = FindNode(canvasObject.transform, "Name input")?.GetComponent<TMP_InputField>();
             references.NameConfirm = FindNode(canvasObject.transform, "Name confirm")?.GetComponent<Button>();

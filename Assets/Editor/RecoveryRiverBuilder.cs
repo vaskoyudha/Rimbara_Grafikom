@@ -88,7 +88,7 @@ namespace Rimbara.Editor
                 Transform beacon = Group("Recovery beacon - SAMPAH SUNGAI", target.transform);
                 GameObject label = new GameObject("Label - SAMPAH SUNGAI", typeof(RectTransform), typeof(TextMeshPro));
                 label.transform.SetParent(beacon, false); label.transform.localPosition = Vector3.up * 1.4f;
-                TextMeshPro text = label.GetComponent<TextMeshPro>(); text.font = UnityEngine.Object.FindFirstObjectByType<RimbaraHud>().View.MissionDescription.font;
+                TextMeshPro text = label.GetComponent<TextMeshPro>(); text.font = UnityEngine.Object.FindFirstObjectByType<HudUtama>().View.MissionDescription.font;
                 text.text = "SAMPAH SUNGAI " + (i + 1).ToString("00"); text.fontSize = 1.5f; text.color = EnvironmentFactory.Amber;
                 text.alignment = TextAlignmentOptions.Center; text.rectTransform.sizeDelta = new Vector2(4f, 0.5f); label.AddComponent<Billboard>();
                 label.layer = 2; beacon.gameObject.SetActive(false);

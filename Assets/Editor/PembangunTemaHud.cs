@@ -7,12 +7,17 @@ using UnityEngine.UI;
 
 namespace Rimbara.UI
 {
-    public static class HudThemeBuilder
+    public static class PembangunTemaHud
     {
         private static readonly HashSet<string> PrimaryButtons = new HashSet<string>
         {
-            "Start restoration", "Continue button", "Enter Arunika", "Zone A begin", "Resume mission", "Play again", "Help back", "Dialogue next",
+            "Start restoration", "Enter Arunika", "Zone A begin", "Resume mission", "Play again", "Help back", "Dialogue next",
             "Name confirm"
+        };
+
+        private static readonly HashSet<string> DestructiveButtons = new HashSet<string>
+        {
+            "Menu quit", "Pause quit", "Victory quit"
         };
 
         /// <summary>Buttons styled by ApplyCustomButtonStyle — skip them in the generic ApplyButton loop.</summary>
@@ -71,7 +76,7 @@ namespace Rimbara.UI
             if (scaler != null)
             {
                 scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = new Vector2(HudLayout.ReferenceWidth, HudLayout.ReferenceHeight);
+                scaler.referenceResolution = new Vector2(TataLetakHud.ReferenceWidth, TataLetakHud.ReferenceHeight);
                 scaler.matchWidthOrHeight = 0.5f;
             }
 
@@ -82,7 +87,7 @@ namespace Rimbara.UI
 
             foreach (UnityEngine.UI.Image image in canvas.GetComponentsInChildren<UnityEngine.UI.Image>(true))
             {
-                HudSurfaceTag tag = image.GetComponent<HudSurfaceTag>();
+                TagPermukaanHud tag = image.GetComponent<TagPermukaanHud>();
                 if (tag != null)
                 {
                     ApplyPanel(image, kit, tag.surface);
@@ -131,19 +136,22 @@ namespace Rimbara.UI
                 }
                 else if (image.name == "Restoration bar fill")
                 {
-                    ApplyFill(image, kit, HudFill.Restoration);
+                    ApplyFill(image, kit, IsianHud.Restoration);
                 }
                 else if (image.name == "Water contact fill")
                 {
-                    ApplyFill(image, kit, HudFill.Water);
+                    ApplyFill(image, kit, IsianHud.Water);
                 }
             }
 
             foreach (Button button in canvas.GetComponentsInChildren<Button>(true))
             {
                 if (CustomStyledButtons.Contains(button.name)) continue;
+                // Cards that are also click targets (the minimap) keep their tier
+                // surface instead of being repainted as a secondary button.
+                if (button.GetComponent<TagPermukaanHud>() != null) continue;
                 Image image = button.GetComponent<Image>();
-                if (image != null) ApplyButton(button, image, kit, PrimaryButtons.Contains(button.name));
+                if (image != null) ApplyButton(button, image, kit, RoleFor(button.name));
             }
 
             // The new-game action keeps the same gilded plate as the other primary
@@ -154,7 +162,7 @@ namespace Rimbara.UI
                 ApplyCustomButtonStyle(startButton, kit.ButtonPrimaryNormal, kit.ButtonPrimaryHover,
                     kit.ButtonPrimaryPressed, kit.Cream);
                 if (startButton.TryGetComponent(out Image startImage))
-                    startImage.color = HudTheme.StartButtonTint;
+                    startImage.color = TemaHud.StartButtonTint;
             }
 
             // The briefing back action uses the same gilded kit plate as the
@@ -177,8 +185,9 @@ namespace Rimbara.UI
                     && text.transform.parent.GetComponent<Button>() != null;
                 if (isButtonLabel)
                 {
-                    text.font = kit.HeadingFont;
-                    text.fontStyle = FontStyles.SmallCaps;
+                    text.font = kit.BodyFont != null ? kit.BodyFont : kit.HeadingFont;
+                    text.fontStyle = FontStyles.Normal;
+                    text.characterSpacing = 0f;
                     text.color = kit.Cream;
                     continue;
                 }
@@ -192,7 +201,7 @@ namespace Rimbara.UI
                 else text.color = kit.Parchment;
 
                 if (text.name == "Waypoint instruction" || text.name == "Waypoint distance")
-                    HudTheme.ApplyReadableShadow(text, 0.25f);
+                    TemaHud.ApplyReadableShadow(text, 0.25f);
 
                 if (CenteredText.Contains(text.name))
                 {
@@ -211,32 +220,88 @@ namespace Rimbara.UI
                 }
             }
 
-            HudLayout.Apply(canvas);
-            HudContentLayout.Apply(canvas);
+            TataLetakHud.Apply(canvas);
+            TataLetakKontenHud.Apply(canvas);
             LayoutPause(canvas);
         }
 
-        public static void ApplyPanel(Image image, UiKit kit, HudSurface surface)
+        public static void ApplyPanel(Image image, UiKit kit, PermukaanHud surface)
         {
-            image.sprite = surface switch
+            if (image == null) return;
+
+            switch (surface)
             {
-                HudSurface.Parchment => kit.ParchmentPanel,
-                HudSurface.Popup => kit.Popup,
-                HudSurface.Tooltip => kit.Tooltip,
-                HudSurface.Inset => kit.Inset,
-                HudSurface.Card => kit.CardSurface != null ? kit.CardSurface : kit.Inset,
-                _ => kit.Window
-            };
-            image.type = Image.Type.Sliced;
-            image.pixelsPerUnitMultiplier = 1f;
-            image.color = surface == HudSurface.Card
-                ? new Color(0.78f, 0.76f, 0.74f, 1f)
-                : Color.white;
+                case PermukaanHud.Map:
+                    image.sprite = kit.ButtonSecondaryNormal != null ? kit.ButtonSecondaryNormal : kit.Inset;
+                    image.type = Image.Type.Sliced;
+                    image.pixelsPerUnitMultiplier = 1f;
+                    image.color = Color.white;
+                    break;
+
+                default:
+                    image.sprite = surface switch
+                    {
+                        PermukaanHud.Parchment => kit.ParchmentPanel,
+                        PermukaanHud.Popup => kit.Popup,
+                        PermukaanHud.Tooltip => kit.Tooltip,
+                        PermukaanHud.Inset => kit.Inset,
+                        PermukaanHud.Card => kit.CardSurface != null ? kit.CardSurface : kit.Inset,
+                        _ => kit.Window
+                    };
+                    image.type = Image.Type.Sliced;
+                    image.pixelsPerUnitMultiplier = 1f;
+                    image.color = surface == PermukaanHud.Card
+                        ? new Color(0.78f, 0.76f, 0.74f, 1f)
+                        : Color.white;
+                    break;
+            }
+        }
+
+        private static PeranTombolHud RoleFor(string name)
+        {
+            if (DestructiveButtons.Contains(name)) return PeranTombolHud.Destructive;
+            if (PrimaryButtons.Contains(name)) return PeranTombolHud.Primary;
+            return PeranTombolHud.Secondary;
         }
 
         public static void ApplyButton(Button button, Image image, UiKit kit, bool primary)
         {
-            image.sprite = primary ? kit.ButtonPrimaryNormal : kit.ButtonSecondaryNormal;
+            ApplyButton(button, image, kit, primary ? PeranTombolHud.Primary : PeranTombolHud.Secondary);
+        }
+
+        public static void ApplyButton(Button button, Image image, UiKit kit, PeranTombolHud role)
+        {
+            if (button == null || image == null) return;
+
+            // Authored buttons keep the art they shipped with. The theme only
+            // skins buttons it creates from scratch, so hand-picked menu plates
+            // (and their hover states) are never flattened to the generic kit.
+            if (image.sprite != null) return;
+
+            Sprite normal, hover, pressed, disabled;
+            if (role == PeranTombolHud.Primary)
+            {
+                normal = kit.ButtonPrimaryNormal;
+                hover = kit.ButtonPrimaryHover;
+                pressed = kit.ButtonPrimaryPressed;
+                disabled = kit.ButtonPrimaryDisabled;
+            }
+            else if (role == PeranTombolHud.Destructive)
+            {
+                normal = kit.ButtonAccentNormal != null ? kit.ButtonAccentNormal : kit.ButtonPrimaryNormal;
+                hover = normal;
+                pressed = kit.ButtonAccentPressed != null ? kit.ButtonAccentPressed : normal;
+                disabled = normal;
+            }
+            else
+            {
+                normal = kit.ButtonSecondaryNormal != null ? kit.ButtonSecondaryNormal : kit.ButtonPrimaryNormal;
+                hover = kit.ButtonSecondaryHover != null ? kit.ButtonSecondaryHover : normal;
+                pressed = kit.ButtonSecondaryPressed != null ? kit.ButtonSecondaryPressed : normal;
+                disabled = kit.ButtonSecondaryDisabled != null ? kit.ButtonSecondaryDisabled : normal;
+            }
+
+            image.sprite = normal;
             image.type = Image.Type.Sliced;
             image.color = Color.white;
             image.raycastTarget = true;
@@ -244,16 +309,21 @@ namespace Rimbara.UI
             button.transition = Selectable.Transition.SpriteSwap;
             button.spriteState = new SpriteState
             {
-                highlightedSprite = primary ? kit.ButtonPrimaryHover : kit.ButtonSecondaryHover,
-                pressedSprite = primary ? kit.ButtonPrimaryPressed : kit.ButtonSecondaryPressed,
-                selectedSprite = primary ? kit.ButtonPrimaryHover : kit.ButtonSecondaryHover,
-                disabledSprite = primary ? kit.ButtonPrimaryDisabled : kit.ButtonSecondaryDisabled
+                highlightedSprite = hover != null ? hover : normal,
+                pressedSprite = pressed != null ? pressed : normal,
+                selectedSprite = hover != null ? hover : normal,
+                disabledSprite = disabled != null ? disabled : normal
             };
+
+            SetOutlineVisible(button.transform, role == PeranTombolHud.Secondary);
+            if (role == PeranTombolHud.Secondary) EnsureButtonOutline(button.transform, kit);
+
             TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
             if (label != null)
             {
-                label.font = kit.HeadingFont;
-                label.fontStyle = FontStyles.SmallCaps;
+                label.font = kit.BodyFont != null ? kit.BodyFont : kit.HeadingFont;
+                label.fontStyle = FontStyles.Normal;
+                label.characterSpacing = 0f;
                 label.color = kit.Cream;
             }
             // Sprite swaps alone read weakly on the leather plate, so every themed
@@ -262,9 +332,55 @@ namespace Rimbara.UI
                 button.gameObject.AddComponent<ButtonHoverAnimation>();
         }
 
-        public static void ApplyFill(Image image, UiKit kit, HudFill fill)
+        private static void SetOutlineVisible(Transform button, bool visible)
         {
-            image.sprite = fill == HudFill.Water ? kit.BarManaFill : kit.BarXpFill;
+            if (button == null) return;
+            string[] names = { "Secondary outline top", "Secondary outline bottom", "Secondary outline left", "Secondary outline right" };
+            foreach (string name in names)
+            {
+                Transform edge = button.Find(name);
+                if (edge != null) edge.gameObject.SetActive(visible);
+            }
+        }
+
+        /// <summary>A 1 px gold rim makes the secondary action read as outlined, not filled.</summary>
+        private static void EnsureButtonOutline(Transform button, UiKit kit)
+        {
+            if (button == null) return;
+            Color color = new Color(kit.Gold.r, kit.Gold.g, kit.Gold.b, 0.55f);
+            OutlineEdge(button, "Secondary outline top", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, 2f), color);
+            OutlineEdge(button, "Secondary outline bottom", new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 1f), color);
+            OutlineEdge(button, "Secondary outline left", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(0f, 0.5f), new Vector2(1f, 0f), color);
+            OutlineEdge(button, "Secondary outline right", new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(1f, 0.5f), new Vector2(1f, 0f), color);
+        }
+
+        private static void OutlineEdge(Transform parent, string name, Vector2 min, Vector2 max, Vector2 pivot, Vector2 size, Color color)
+        {
+            Transform edgeT = parent.Find(name);
+            if (edgeT == null)
+            {
+                var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+                go.layer = 5;
+                go.transform.SetParent(parent, false);
+                edgeT = go.transform;
+            }
+
+            var rect = (RectTransform)edgeT;
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.pivot = pivot;
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = size;
+
+            var image = edgeT.GetComponent<Image>();
+            image.sprite = null;
+            image.color = color;
+            image.raycastTarget = false;
+        }
+
+        public static void ApplyFill(Image image, UiKit kit, IsianHud fill)
+        {
+            image.sprite = fill == IsianHud.Water ? kit.BarManaFill : kit.BarXpFill;
             image.type = Image.Type.Filled;
             image.fillMethod = Image.FillMethod.Horizontal;
             image.color = Color.white;
@@ -326,7 +442,7 @@ namespace Rimbara.UI
                     UnityEngine.UI.Image.Type.Simple, Color.white, counters.childCount - 1, true);
                 EnsureImageChild(counters, "Counter icon 2", kit.IconFire,
                     UnityEngine.UI.Image.Type.Simple, Color.white, counters.childCount - 1, true);
-                EnsureTopBorderBadge(counters, "Progress header badge", "Progress header label", "PROGRESS", 156f, kit);
+                EnsureTopBorderBadge(counters, "Progress header badge", "Progress header label", "KEMAJUAN", 156f, kit);
             }
 
             Transform waypoint = FindNode(canvas.transform, "Next destination");
@@ -341,6 +457,12 @@ namespace Rimbara.UI
                 if (arrowGo.GetComponent<WaypointArrow3D>() == null) arrowGo.AddComponent<WaypointArrow3D>();
                 var raw = arrowGo.GetComponent<UnityEngine.UI.RawImage>();
                 raw.raycastTarget = false;
+
+                // The world marker already names the destination; keep only the
+                // distance and compass arrow in the HUD so the location is not
+                // printed twice.
+                Transform instruction = waypoint.Find("Waypoint instruction");
+                if (instruction != null) instruction.gameObject.SetActive(false);
             }
 
             Transform dialogue = FindNode(canvas.transform, "Coordinator dialogue");
@@ -367,10 +489,21 @@ namespace Rimbara.UI
             Transform mapHint = map.Find("Map M hint");
             if (mapHint != null) mapHint.gameObject.SetActive(false);
 
-            EnsureTopBorderBadge(map, "Map header badge", "Map header label", "MAP", 120f, kit);
+            EnsureTopBorderBadge(map, "Map header badge", "Map header label", "PETA", 110f, kit);
 
             Transform coords = map.Find("Map coordinates");
             if (coords == null) return;
+
+            // Fill the bezel instead of leaving a dark band under the PETA tab.
+            var coordsRect = coords as RectTransform;
+            if (coordsRect != null)
+            {
+                float side = Mathf.Max(160f, (map as RectTransform).rect.width - 16f);
+                coordsRect.anchorMin = coordsRect.anchorMax = new Vector2(0f, 1f);
+                coordsRect.pivot = new Vector2(0f, 1f);
+                coordsRect.anchoredPosition = new Vector2(8f, -8f);
+                coordsRect.sizeDelta = new Vector2(side, side);
+            }
             if (coords.GetComponent<RectMask2D>() == null) coords.gameObject.AddComponent<RectMask2D>();
 
             string[] legacyNodes = { "Zone A", "Zone B", "Zone C", "Trail", "A label", "B label", "C label" };
@@ -452,7 +585,7 @@ namespace Rimbara.UI
             overlayGo.layer = 5;
             if (overlayT == null) overlayGo.transform.SetParent(gameplay, false);
             var overlayBg = overlayGo.GetComponent<Image>();
-            ApplyPanel(overlayBg, kit, HudSurface.Window);
+            ApplyPanel(overlayBg, kit, PermukaanHud.Window);
             overlayBg.raycastTarget = true;
 
             EnsureTextChild(overlayGo.transform, "Tactical map title", "PETA TAKTIS ARUNIKA", kit, 22f, 2.2f, kit.Gold, FontStyles.Bold);
@@ -784,7 +917,7 @@ namespace Rimbara.UI
                 badgeLabel.alignment = TextAlignmentOptions.Center;
                 badgeLabel.raycastTarget = false;
                 StretchFull(badgeLabel.rectTransform);
-                HudTheme.ApplyReadableShadow(badgeLabel, 0.2f);
+                TemaHud.ApplyReadableShadow(badgeLabel, 0.2f);
             }
             badgeT.SetAsLastSibling();
         }
@@ -846,7 +979,7 @@ namespace Rimbara.UI
             rect.sizeDelta = new Vector2(204f, 46f);
 
             var bg = go.GetComponent<UnityEngine.UI.Image>();
-            ApplyPanel(bg, kit, HudSurface.Inset);
+            ApplyPanel(bg, kit, PermukaanHud.Inset);
             bg.color = new Color(1f, 1f, 1f, 0.94f);
             bg.raycastTarget = false;
 
@@ -887,7 +1020,7 @@ namespace Rimbara.UI
             label.color = kit.Cream;
             label.raycastTarget = false;
             label.text = "<b><size=13><color=#C99A3F>" + DialogueCopy.CoordinatorName + "</color></size></b>\n<size=10.5><color=#FFF0CC>" + DialogueCopy.CoordinatorSpeaker + "</color></size>";
-            HudTheme.ApplyReadableShadow(label, 0.16f);
+            TemaHud.ApplyReadableShadow(label, 0.16f);
 
             Transform beacon = coordinator.transform.Find("Beacon - MISSION COORDINATOR");
             var nameplate = go.GetComponent<NpcNameplate2D>() ?? go.AddComponent<NpcNameplate2D>();
@@ -927,19 +1060,7 @@ namespace Rimbara.UI
                 var btn = go.GetComponent<UnityEngine.UI.Button>();
                 var img = go.GetComponent<UnityEngine.UI.Image>();
                 btn.onClick = new UnityEngine.UI.Button.ButtonClickedEvent();
-                if (i == 0)
-                {
-                    ApplyButton(btn, img, kit, true);
-                }
-                else
-                {
-                    ApplyCustomButtonStyle(
-                        btn,
-                        kit.ButtonAccentNormal != null ? kit.ButtonAccentNormal : kit.ButtonPrimaryNormal,
-                        kit.ButtonAccentNormal != null ? kit.ButtonAccentNormal : kit.ButtonPrimaryNormal,
-                        kit.ButtonAccentPressed != null ? kit.ButtonAccentPressed : kit.ButtonPrimaryPressed,
-                        kit.Cream);
-                }
+                ApplyButton(btn, img, kit, i == 0 ? PeranTombolHud.Primary : PeranTombolHud.Secondary);
                 if (go.GetComponent<ButtonHoverAnimation>() == null)
                     go.AddComponent<ButtonHoverAnimation>();
 
@@ -947,8 +1068,8 @@ namespace Rimbara.UI
                 if (label != null)
                 {
                     label.name = "Choice " + i + " text";
-                    label.font = kit.HeadingFont != null ? kit.HeadingFont : kit.BodyFont;
-                    label.fontStyle = FontStyles.SmallCaps;
+                    label.font = kit.BodyFont != null ? kit.BodyFont : kit.HeadingFont;
+                    label.fontStyle = FontStyles.Normal;
                     label.color = kit.Cream;
                     label.enableAutoSizing = true;
                     label.fontSizeMin = 11f;
@@ -1067,7 +1188,6 @@ namespace Rimbara.UI
                 EnsureImageChild(mainMenuCard, "Menu story inset", kit.CardInset != null ? kit.CardInset : kit.Tooltip,
                     Image.Type.Sliced, new Color(1f, 1f, 1f, 0.92f), 4);
                 PositionTopCenter(mainMenuCard.Find("Menu story inset") as RectTransform, new Vector2(604f, 130f), -76f);
-
                 Transform scopeInset = mainMenuCard.Find("Menu scope inset");
                 if (scopeInset != null) scopeInset.gameObject.SetActive(false);
 
@@ -1079,11 +1199,17 @@ namespace Rimbara.UI
                     var storyText = story.GetComponent<TMP_Text>();
                     if (storyText != null)
                     {
+                        storyText.font = kit.BodyFont != null ? kit.BodyFont : kit.HeadingFont;
+                        storyText.fontStyle = FontStyles.Normal;
                         storyText.enableAutoSizing = true;
-                        storyText.fontSizeMin = 13f;
-                        storyText.fontSizeMax = 17f;
-                        storyText.fontSize = 17f;
-                        storyText.alignment = TextAlignmentOptions.Center;
+                        storyText.fontSizeMin = 15f;
+                        storyText.fontSizeMax = 19f;
+                        storyText.fontSize = 19f;
+                        storyText.characterSpacing = 0f;
+                        storyText.lineSpacing = 8f;
+                        storyText.alignment = TextAlignmentOptions.Left;
+                        storyText.textWrappingMode = TextWrappingModes.Normal;
+                        storyText.color = kit.Parchment;
                     }
                 }
 
@@ -1100,7 +1226,7 @@ namespace Rimbara.UI
                 }
 
                 continueBtn = EnsureStyledButton(mainMenuCard, "Continue button",
-                    IndonesianText.Labels["Continue button label"], kit, true);
+                    IndonesianText.Labels["Continue button label"], kit, PeranTombolHud.Secondary);
                 var continueRect = continueBtn.GetComponent<RectTransform>();
                 PositionTopLeft(continueRect, 58f, -222f, 374f, 58f);
                 FixButtonLabel(continueRect, 18f);
@@ -1109,38 +1235,28 @@ namespace Rimbara.UI
                 var controlsBtn = mainMenuCard.Find("Controls button") as RectTransform;
                 var quitBtn = mainMenuCard.Find("Menu quit") as RectTransform;
                 achievementsOpenBtn = EnsureStyledButton(mainMenuCard, "Achievements button",
-                    IndonesianText.Labels["Achievements button label"], kit, false);
-                ApplyCustomButtonStyle(
-                    achievementsOpenBtn,
-                    kit.ButtonAccentNormal != null ? kit.ButtonAccentNormal : kit.ButtonPrimaryNormal,
-                    kit.ButtonAccentNormal != null ? kit.ButtonAccentNormal : kit.ButtonPrimaryNormal,
-                    kit.ButtonAccentPressed != null ? kit.ButtonAccentPressed : kit.ButtonPrimaryPressed,
-                    kit.Cream);
+                    IndonesianText.Labels["Achievements button label"], kit, PeranTombolHud.Secondary);
                 var achievementsRect = achievementsOpenBtn.GetComponent<RectTransform>();
                 PositionTopLeft(achievementsRect, 58f, -292f, 604f, 50f);
                 FixButtonLabel(achievementsRect, 16f);
 
                 settingsOpenBtn = EnsureStyledButton(mainMenuCard, "Settings button",
-                    IndonesianText.Labels["Settings button label"], kit, false);
+                    IndonesianText.Labels["Settings button label"], kit, PeranTombolHud.Secondary);
                 var settingsRect = settingsOpenBtn.GetComponent<RectTransform>();
-
-                Sprite cardNormal = kit.CardInset != null ? kit.CardInset : kit.Tooltip;
-                Sprite cardHover = kit.Tooltip != null ? kit.Tooltip : cardNormal;
-                Sprite cardPressed = kit.Inset != null ? kit.Inset : cardNormal;
 
                 if (controlsBtn != null)
                 {
                     PositionTopLeft(controlsBtn, 58f, -356f, 192f, 46f);
-                    ApplyCustomButtonStyle(controlsBtn.GetComponent<Button>(), cardNormal, cardHover, cardPressed, kit.Parchment);
+                    ApplyButton(controlsBtn.GetComponent<Button>(), controlsBtn.GetComponent<Image>(), kit, PeranTombolHud.Secondary);
                     FixButtonLabel(controlsBtn, 14f);
                 }
                 PositionTopLeft(settingsRect, 264f, -356f, 192f, 46f);
-                ApplyCustomButtonStyle(settingsOpenBtn, cardNormal, cardHover, cardPressed, kit.Parchment);
+                ApplyButton(settingsOpenBtn, settingsOpenBtn.GetComponent<Image>(), kit, PeranTombolHud.Secondary);
                 FixButtonLabel(settingsRect, 14f);
                 if (quitBtn != null)
                 {
                     PositionTopLeft(quitBtn, 470f, -356f, 192f, 46f);
-                    ApplyCustomButtonStyle(quitBtn.GetComponent<Button>(), cardNormal, cardHover, cardPressed, kit.Parchment);
+                    ApplyButton(quitBtn.GetComponent<Button>(), quitBtn.GetComponent<Image>(), kit, PeranTombolHud.Destructive);
                     FixButtonLabel(quitBtn, 14f);
                 }
 
@@ -1160,7 +1276,7 @@ namespace Rimbara.UI
                 cardGo.transform.SetParent(zoneLayer.transform, false);
                 zoneCardT = cardGo.transform;
             }
-            ApplyPanel(zoneCardT.GetComponent<Image>(), kit, HudSurface.Window);
+            ApplyPanel(zoneCardT.GetComponent<Image>(), kit, PermukaanHud.Window);
             zoneCardT.GetComponent<Image>().raycastTarget = true;
 
             EnsureTextChild(zoneCardT, "Zone select eyebrow", IndonesianText.Labels["Zone select eyebrow"],
@@ -1227,7 +1343,7 @@ namespace Rimbara.UI
                 cardGo.transform.SetParent(settingsLayer.transform, false);
                 settingsCardT = cardGo.transform;
             }
-            ApplyPanel(settingsCardT.GetComponent<Image>(), kit, HudSurface.Window);
+            ApplyPanel(settingsCardT.GetComponent<Image>(), kit, PermukaanHud.Window);
             settingsCardT.GetComponent<Image>().raycastTarget = true;
 
             EnsureTextChild(settingsCardT, "Settings eyebrow", IndonesianText.Labels["Settings eyebrow"],
@@ -1405,7 +1521,7 @@ namespace Rimbara.UI
                 cardGo.transform.SetParent(achLayer.transform, false);
                 achCardT = cardGo.transform;
             }
-            ApplyPanel(achCardT.GetComponent<Image>(), kit, HudSurface.Window);
+            ApplyPanel(achCardT.GetComponent<Image>(), kit, PermukaanHud.Window);
             achCardT.GetComponent<Image>().raycastTarget = true;
 
             EnsureTextChild(achCardT, "Achievements eyebrow", IndonesianText.Labels["Achievements eyebrow"], kit, 13f, 2.2f, kit.Gold, FontStyles.Bold);
@@ -1506,7 +1622,7 @@ namespace Rimbara.UI
                 cardGo.transform.SetParent(nameLayer.transform, false);
                 nameCardT = cardGo.transform;
             }
-            ApplyPanel(nameCardT.GetComponent<Image>(), kit, HudSurface.Window);
+            ApplyPanel(nameCardT.GetComponent<Image>(), kit, PermukaanHud.Window);
             nameCardT.GetComponent<Image>().raycastTarget = true;
             var nameCardRect = nameCardT as RectTransform;
             nameCardRect.anchorMin = nameCardRect.anchorMax = new Vector2(0.5f, 0.5f);
@@ -1551,20 +1667,14 @@ namespace Rimbara.UI
             FixButtonLabel(nameConfirmRect, 16f);
 
             Button nameBackBtn = EnsureStyledButton(nameCardT, "Name back",
-                IndonesianText.Labels["Name entry back label"], kit, false);
-            ApplyCustomButtonStyle(
-                nameBackBtn,
-                kit.ButtonAccentNormal != null ? kit.ButtonAccentNormal : kit.ButtonSecondaryNormal,
-                kit.ButtonAccentNormal != null ? kit.ButtonAccentNormal : kit.ButtonSecondaryHover,
-                kit.ButtonAccentPressed != null ? kit.ButtonAccentPressed : kit.ButtonSecondaryPressed,
-                kit.Cream);
+                IndonesianText.Labels["Name entry back label"], kit, PeranTombolHud.Secondary);
             var nameBackRect = nameBackBtn.GetComponent<RectTransform>();
             PositionTopLeft(nameBackRect, 420f, -302f, 160f, 56f);
             FixButtonLabel(nameBackRect, 14f);
 
             nameLayer.SetActive(false);
 
-            // Wire MenuScreensController and HudReferences
+            // Wire MenuScreensController and ReferensiHud
             var menuController = canvas.GetComponent<MenuScreensController>() ?? canvas.gameObject.AddComponent<MenuScreensController>();
             menuController.Configure(
                 settingsVolSlider,
@@ -1585,7 +1695,7 @@ namespace Rimbara.UI
                 badgeStatusLabels);
             menuController.RefreshAchievements();
 
-            var hud = Object.FindFirstObjectByType<RimbaraHud>(FindObjectsInactive.Include);
+            var hud = Object.FindFirstObjectByType<HudUtama>(FindObjectsInactive.Include);
             if (hud != null && hud.View != null)
             {
                 hud.View.ZoneSelect = zoneLayer;
@@ -1891,6 +2001,11 @@ namespace Rimbara.UI
 
         private static Button EnsureStyledButton(Transform parent, string name, string copy, UiKit kit, bool primary)
         {
+            return EnsureStyledButton(parent, name, copy, kit, primary ? PeranTombolHud.Primary : PeranTombolHud.Secondary);
+        }
+
+        private static Button EnsureStyledButton(Transform parent, string name, string copy, UiKit kit, PeranTombolHud role)
+        {
             Transform existing = parent.Find(name);
             GameObject go;
             if (existing != null)
@@ -1910,7 +2025,7 @@ namespace Rimbara.UI
 
             var btn = go.GetComponent<Button>();
             var img = go.GetComponent<Image>();
-            ApplyButton(btn, img, kit, primary);
+            ApplyButton(btn, img, kit, role);
             if (go.GetComponent<ButtonHoverAnimation>() == null)
                 go.AddComponent<ButtonHoverAnimation>();
 
@@ -1918,12 +2033,13 @@ namespace Rimbara.UI
             if (txt != null)
             {
                 txt.text = copy;
-                txt.font = kit.HeadingFont;
-                txt.fontStyle = FontStyles.SmallCaps;
+                txt.font = kit.BodyFont != null ? kit.BodyFont : kit.HeadingFont;
+                txt.fontStyle = FontStyles.Normal;
+                txt.characterSpacing = 0f;
                 txt.enableAutoSizing = true;
-                txt.fontSizeMin = 11f;
-                txt.fontSizeMax = 15f;
-                txt.fontSize = 15f;
+                txt.fontSizeMin = 12f;
+                txt.fontSizeMax = 16f;
+                txt.fontSize = 16f;
                 txt.color = kit.Cream;
                 txt.alignment = TextAlignmentOptions.Center;
                 txt.raycastTarget = false;

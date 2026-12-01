@@ -70,7 +70,7 @@ namespace Rimbara.UI
             { "Control list", "WASD  Bergerak\nMOUSE  Putar kamera\nSHIFT  Berlari\nSPASI  Melompat\nE  Bicara, ambil, gali, tanam, bersihkan\nKLIK KIRI  Tahan untuk menyiram api atau bibit\nESC  Jeda atau tutup dialog" },
             { "Help tip", "Ikuti penanda amber dan peta. Dekati objek untuk berinteraksi. Bidik api atau bibit sebelum menyiram; penghalang bisa menahan air." },
             { "Help back label", "KEMBALI KE MENU" },
-            { "Controls text", "WASD gerak  /  SHIFT lari  /  SPASI lompat  /  E interaksi  /  KLIK KIRI air  /  ESC jeda" },
+            { "Controls text", "WASD Gerak  /  SHIFT Lari  /  SPASI Lompat  /  E Interaksi  /  KLIK KIRI Siram  /  ESC Jeda" },
             { "Map title", "ARUNIKA  <sprite name=\"diamond\" tint=1>  PETA" },
             { "Pause eyebrow", "MENU" },
             { "Pause title", "PERMAINAN DIJEDA" },

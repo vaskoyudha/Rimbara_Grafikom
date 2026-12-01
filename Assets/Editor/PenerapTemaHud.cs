@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 namespace Rimbara.Editor
 {
-    public static class HudThemeApplier
+    public static class PenerapTemaHud
     {
         [MenuItem("RIMBARA/UI/Apply Fantastic theme to open scene")]
         public static void ApplyToOpenScene()
@@ -23,8 +23,8 @@ namespace Rimbara.Editor
             if (canvas == null)
                 throw new InvalidOperationException("Open a scene that contains the UI - RIMBARA canvas.");
 
-            HudCardCatalog.Tag(canvas);
-            HudThemeBuilder.Apply(canvas, kit);
+            KatalogKartuHud.Tag(canvas);
+            PembangunTemaHud.Apply(canvas, kit);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             Debug.Log($"Fantastic theme applied to {scene.name}.");
@@ -35,7 +35,7 @@ namespace Rimbara.Editor
         {
             if (!Application.isPlaying) return;
             var flow = UnityEngine.Object.FindFirstObjectByType<Rimbara.Mission.GameFlow>();
-            var hud = UnityEngine.Object.FindFirstObjectByType<DisasterHud>();
+            var hud = UnityEngine.Object.FindFirstObjectByType<HudBencana>();
             var opening = UnityEngine.Object.FindFirstObjectByType<OpeningDirector>();
             if (opening != null) opening.MarkCompleted();
             if (flow != null)

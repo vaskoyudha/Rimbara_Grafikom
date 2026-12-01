@@ -59,7 +59,7 @@ namespace Rimbara.Mission
 
         private static void EnsureHudActive()
         {
-            RimbaraHud hud = FindFirstObjectByType<RimbaraHud>(FindObjectsInactive.Include);
+            HudUtama hud = FindFirstObjectByType<HudUtama>(FindObjectsInactive.Include);
             if (hud != null && !hud.gameObject.activeSelf) hud.gameObject.SetActive(true);
         }
 
