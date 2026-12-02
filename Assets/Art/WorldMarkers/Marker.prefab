@@ -335,13 +335,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 181289a459066b662860500fdd49ee5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Rimbara::Rimbara.World.MarkerBeacon
-  badge: {fileID: 0}
-  icon: {fileID: 0}
-  halo: {fileID: 0}
-  ringInner: {fileID: 0}
-  ringOuter: {fileID: 0}
-  pillar: {fileID: 0}
-  disc: {fileID: 0}
+  badge: {fileID: 3688946544062206650}
+  icon: {fileID: 7236787129212311230}
+  halo: {fileID: 2143781459474934276}
+  ringInner: {fileID: 6066544981549480537}
+  ringOuter: {fileID: 1086874728584168466}
+  pillar: {fileID: 7233902016734620450}
+  disc: {fileID: 4951778757927891202}
   bobAmplitude: 0.09
   bobSpeed: 1.6
   pulseSpeed: 1.9

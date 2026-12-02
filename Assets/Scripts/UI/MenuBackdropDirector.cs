@@ -1,22 +1,35 @@
 using Rimbara.Mission;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Playables;
 
 namespace Rimbara.UI
 {
     /// <summary>
-    /// Tours the camera through the three authored restoration zones behind the front-end
-    /// screens, so the first HUD opens on a living cinematic instead of a still view.
+    /// Memutar Timeline latar menu (loop) selama layar depan aktif, lalu
+    /// mengembalikan kendali kamera ke Cinemachine saat masuk gameplay.
     /// </summary>
+    /// <remarks>
+    /// Gerakan kamera di-authoring di Assets/Timelines/MenuBackdrop.playable
+    /// (Animation track). Track terikat ke Animator pada objek ini dan
+    /// menganimasikan transform lokal anak "Main Camera" (bukan root), supaya
+    /// Timeline tidak menerapkan konversi root motion yang menggeser pose.
+    /// Komponen ini mengatur kapan Timeline diputar, kepemilikan CinemachineBrain,
+    /// dan menyediakan timing untuk MenuPhaseMorph. Helper statis di bawah
+    /// dipertahankan untuk test dan validasi editor.
+    /// </remarks>
     [DefaultExecutionOrder(150)]
     public sealed class MenuBackdropDirector : MonoBehaviour
     {
+        // Mode layar depan yang memakai latar kamera sinematik ini.
         private static readonly ScreenMode[] BackdropModes =
         {
             ScreenMode.Menu, ScreenMode.NameEntry, ScreenMode.ZoneSelect, ScreenMode.Settings,
             ScreenMode.Achievements, ScreenMode.Briefing, ScreenMode.Controls
         };
 
+        // Referensi dan pengaturan tur kamera. zonePoses tetap dipakai untuk
+        // menghitung jumlah fase MenuPhaseMorph; posisi kamera ada di Timeline.
         [SerializeField] private GameFlow flow;
         [SerializeField] private Camera cameraView;
         [SerializeField] private CinemachineBrain brain;
@@ -24,29 +37,26 @@ namespace Rimbara.UI
         [SerializeField] private Transform[] zonePoses;
         [SerializeField] private float holdSeconds = 0f;
         [SerializeField] private float travelSeconds = 12f;
-        [SerializeField] private float driftAmplitude = 0.28f;
-        [SerializeField] private float driftSpeed = 0.32f;
-        [SerializeField] private float framingYaw = 0f;
+        [SerializeField] private PlayableDirector director;
 
         private bool active;
         private bool brainWasEnabled;
-        private float clock;
-        private Vector3[] cachedPositions;
-        private Quaternion[] cachedRotations;
 
         public bool IsActive => active;
-        public float Clock => clock;
+        public float Clock => director != null ? (float)director.time : 0f;
         public int PoseCount => zonePoses == null ? 0 : zonePoses.Length;
         public float HoldSeconds => holdSeconds;
         public float TravelSeconds => travelSeconds;
         public float SegmentSeconds => Mathf.Max(0f, holdSeconds) + Mathf.Max(0.0001f, travelSeconds);
         public float LoopSeconds => SegmentSeconds * Mathf.Max(1, PoseCount);
 
+        /// <summary>Total durasi satu putaran tur (jumlah pose x (diam + berpindah)).</summary>
         public static float CycleSeconds(int poseCount, float hold, float travel)
         {
             return Mathf.Max(1, poseCount) * (Mathf.Max(0f, hold) + Mathf.Max(0f, travel));
         }
 
+        /// <summary>True kalau mode layar termasuk yang memakai latar sinematik.</summary>
         public static bool IsBackdropMode(ScreenMode mode)
         {
             for (int i = 0; i < BackdropModes.Length; i++)
@@ -54,6 +64,10 @@ namespace Rimbara.UI
             return false;
         }
 
+        /// <summary>
+        /// Sampling pose lama; dipertahankan untuk test dan preview editor.
+        /// Runtime tidak lagi memakainya karena kamera digerakkan Timeline.
+        /// </summary>
         public static void SamplePose(Vector3[] positions, Quaternion[] rotations, float seconds,
             float hold, float travel, out Vector3 position, out Quaternion rotation)
         {
@@ -97,6 +111,7 @@ namespace Rimbara.UI
             rotation = Quaternion.Slerp(rotations[index], rotations[next], t);
         }
 
+        /// <summary>Menyimpan referensi scene yang sudah di-authoring (dipanggil builder/Editor).</summary>
         public void Configure(GameFlow gameFlow, Camera view, CinemachineBrain cameraBrain,
             CinemachineCamera overview, Transform[] poses)
         {
@@ -107,17 +122,21 @@ namespace Rimbara.UI
             zonePoses = poses;
         }
 
-        /// <summary>Positions the camera at a point in the tour. Used by editor preview and tests.</summary>
+        /// <summary>Menempatkan Timeline pada detik tertentu; dipakai preview Editor dan test.</summary>
         public void Preview(float seconds)
         {
-            clock = Mathf.Max(0f, seconds);
-            if (active) Sample(clock);
+            if (director == null) return;
+            director.time = Mathf.Clamp(seconds, 0f, LoopSeconds);
+            director.Evaluate();
         }
 
-        private bool CanRun => flow != null && cameraView != null && zonePoses != null && zonePoses.Length >= 2;
+        private bool CanRun => flow != null && cameraView != null && director != null;
 
         private void Awake()
         {
+            if (director == null) director = GetComponent<PlayableDirector>();
+            if (director == null) director = GetComponentInChildren<PlayableDirector>(true);
+            if (director != null) director.extrapolationMode = DirectorWrapMode.Loop;
             if (flow != null) flow.ModeChanged += Apply;
         }
 
@@ -135,6 +154,7 @@ namespace Rimbara.UI
         private void Apply(ScreenMode mode)
         {
             if (!CanRun) return;
+            // Aktif di layar menu; matikan lagi begitu masuk gameplay/pause.
             if (IsBackdropMode(mode))
             {
                 if (!active) Activate();
@@ -148,76 +168,35 @@ namespace Rimbara.UI
 
         private void Activate()
         {
+            // Simpan status brain dulu agar bisa dikembalikan persis seperti semula.
             active = true;
-            clock = 0f;
             brainWasEnabled = brain != null && brain.enabled;
             EnforceControl();
             if (cameraView != null) cameraView.enabled = true;
-            CachePoses();
-            Sample(clock);
+            if (director != null)
+            {
+                director.time = 0;
+                director.Play();
+            }
         }
 
+        // Pastikan hanya kamera tur ini yang mengendalikan view selama menu.
         private void EnforceControl()
         {
             if (brain != null) brain.enabled = false;
             if (overviewCamera != null) overviewCamera.enabled = false;
         }
 
+        // Kembalikan kendali kamera ke Cinemachine saat keluar dari layar menu.
         private void Deactivate()
         {
             if (!active) return;
             active = false;
+            if (director != null) director.Stop();
             if (brain != null) brain.enabled = brainWasEnabled;
         }
 
-        private void CachePoses()
-        {
-            int count = zonePoses.Length;
-            cachedPositions = new Vector3[count];
-            cachedRotations = new Quaternion[count];
-            for (int i = 0; i < count; i++)
-            {
-                cachedPositions[i] = zonePoses[i].position;
-                cachedRotations[i] = zonePoses[i].rotation * Quaternion.Euler(0f, framingYaw, 0f);
-            }
-        }
-
-        private void Update()
-        {
-            if (!active) return;
-            clock += Time.unscaledDeltaTime;
-            Sample(clock);
-        }
-
-        private void Sample(float seconds)
-        {
-            if (cachedPositions == null || cachedPositions.Length == 0 || cameraView == null) return;
-            SamplePose(cachedPositions, cachedRotations, seconds, holdSeconds, travelSeconds,
-                out Vector3 position, out Quaternion rotation);
-
-            float hold = Mathf.Max(0f, holdSeconds);
-            float travel = Mathf.Max(0.0001f, travelSeconds);
-            int count = cachedPositions.Length;
-            if (hold > 0f && count > 0)
-            {
-                float segment = hold + travel;
-                float local = Mathf.Repeat(Mathf.Max(0f, seconds), count * segment);
-                int index = Mathf.Clamp(Mathf.FloorToInt(local / segment), 0, count - 1);
-                float within = local - index * segment;
-                if (within <= hold)
-                {
-                    float window = Mathf.Sin(Mathf.PI * Mathf.Clamp01(within / hold));
-                    float phase = seconds * driftSpeed * Mathf.PI * 2f;
-                    Vector3 right = rotation * Vector3.right;
-                    Vector3 up = rotation * Vector3.up;
-                    position += right * (Mathf.Sin(phase) * driftAmplitude * window)
-                              + up * (Mathf.Cos(phase * 0.7f) * driftAmplitude * 0.5f * window);
-                }
-            }
-
-            cameraView.transform.SetPositionAndRotation(position, rotation);
-        }
-
+        /// <summary>Interpolasi Catmull-Rom untuk preview pose (dipakai test).</summary>
         private static Vector3 CatmullRom(Vector3 p0, Vector3 p1, Vector3 p2, Vector3 p3, float t)
         {
             float t2 = t * t;

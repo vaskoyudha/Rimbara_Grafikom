@@ -504,13 +504,6 @@ namespace Rimbara.Editor
             float surface = terrain.SampleHeight(anchor) + terrain.transform.position.y + 0.06f;
             proxy.position = new Vector3(anchor.x, surface, anchor.z);
         }
-        private static void AddTrunkCollider(GameObject tree)
-        {
-            var collider = tree.AddComponent<BoxCollider>();
-            Bounds bounds = BoundsOf(tree);
-            collider.center = tree.transform.InverseTransformPoint(bounds.center);
-            collider.size = new Vector3(0.3f, 3f, 0.3f);
-        }
         private static Bounds BoundsOf(GameObject go)
         {
             Renderer[] renderers = go.GetComponentsInChildren<Renderer>(true);
