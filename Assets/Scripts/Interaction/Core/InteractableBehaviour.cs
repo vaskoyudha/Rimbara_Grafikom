@@ -6,8 +6,10 @@ namespace Rimbara.Interaction
     {
         [SerializeField] protected string objectId;
         [SerializeField] private GameObject focusRing;
+
         private Vector3 focusRingBaseScale = Vector3.one;
         private bool focusRingScaleCaptured;
+
         public string ObjectId => objectId;
         public virtual Vector3 FocusPosition => transform.position + Vector3.up * 0.55f;
         public abstract bool Available { get; }
@@ -19,6 +21,7 @@ namespace Rimbara.Interaction
             objectId = id;
             focusRing = ring;
             if (focusRing == null) return;
+
             focusRingBaseScale = focusRing.transform.localScale;
             focusRingScaleCaptured = true;
             focusRing.SetActive(false);
@@ -27,6 +30,7 @@ namespace Rimbara.Interaction
         public void SetFocused(bool focused)
         {
             if (focusRing == null) return;
+
             CaptureFocusRingScale();
             focusRing.SetActive(focused && Available);
             if (!focused) focusRing.transform.localScale = focusRingBaseScale;
@@ -35,6 +39,7 @@ namespace Rimbara.Interaction
         public void SetFocusHighlight(float pulse)
         {
             if (focusRing == null) return;
+
             CaptureFocusRingScale();
             float scale = 1f + Mathf.Clamp01(pulse) * 0.12f;
             focusRing.transform.localScale = new Vector3(
@@ -46,6 +51,7 @@ namespace Rimbara.Interaction
         private void CaptureFocusRingScale()
         {
             if (focusRingScaleCaptured) return;
+
             focusRingBaseScale = focusRing.transform.localScale;
             focusRingScaleCaptured = true;
         }
@@ -53,6 +59,7 @@ namespace Rimbara.Interaction
         protected bool InRange(VolunteerActor actor)
         {
             if (actor == null || actor.State == null || !actor.State.SessionRunning) return false;
+
             Vector3 difference = actor.transform.position - transform.position;
             difference.y = 0f;
             float range = actor.State.Profile.InteractionRange;
